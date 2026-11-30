@@ -67,6 +67,14 @@ class VG_Ux_Builder {
 						'default'     => '',
 						'conditions'  => 'kildetype === "lenke"',
 					),
+					'video_id' => array(
+						'type'        => 'select',
+						'heading'     => 'Video',
+						'description' => 'Velg hvilken video som vises. Tomt felt bruker den første videoen koblet til siden.',
+						'default'     => '',
+						'conditions'  => 'kildetype === "koblet"',
+						'options'     => self::video_select_options(),
+					),
 				),
 			),
 			'avspilling_options' => array(
@@ -133,6 +141,18 @@ class VG_Ux_Builder {
 				),
 			),
 		);
+	}
+
+	private static function video_select_options() {
+		$options = array(
+			'' => 'Første video koblet til siden',
+		);
+
+		foreach (VG_Repository::get_published_select_options() as $id => $title) {
+			$options[(string) $id] = $title;
+		}
+
+		return $options;
 	}
 
 	private static function color_helpers() {

@@ -411,7 +411,7 @@ class VG_Settings {
 							<div class="vg-row">
 								<div>
 									<span class="vg-t">Videospiller</span>
-									<span class="vg-h">Samme spiller for en egendefinert lenke eller videoen koblet til siden. <code>kildetype="koblet"</code> bruker den koblede videoen.</span>
+									<span class="vg-h">Samme spiller for en egendefinert lenke eller en video fra biblioteket. <code>kildetype="koblet"</code> bruker første video knyttet til siden. <code>video_id="456"</code> velger konkret video når siden har flere.</span>
 								</div>
 								<code>[videogalleri_spiller]</code>
 							</div>

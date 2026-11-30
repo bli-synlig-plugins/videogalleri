@@ -442,6 +442,7 @@ class VG_Frontend {
 		$atts = shortcode_atts(array(
 			'kildetype'  => 'lenke',
 			'kilde'      => '',
+			'video_id'   => '',
 			'radius'     => '16',
 			'farge'      => '',
 			'autoplay'   => '',
@@ -468,7 +469,7 @@ class VG_Frontend {
 		self::enqueue_assets();
 
 		if ($mode === 'koblet') {
-			return self::render_linked_players($style);
+			return self::render_linked_players($style, (int) $atts['video_id']);
 		}
 
 		$raw = trim((string) $atts['kilde']);
@@ -481,10 +482,10 @@ class VG_Frontend {
 		)));
 	}
 
-	private static function render_linked_players(array $style) {
+	private static function render_linked_players(array $style, $video_id = 0) {
 		$post_id = is_singular() ? (int) get_the_ID() : 0;
 		$videos = self::resolve_embed_videos(array(
-			'video_id' => 0,
+			'video_id' => (int) $video_id,
 			'post_id'  => $post_id,
 		));
 		$empty = array_merge($style, array(
@@ -492,32 +493,22 @@ class VG_Frontend {
 			'empty_message' => 'Ingen video er koblet til denne siden.',
 		));
 
+		if ($video_id <= 0 && $videos) {
+			$videos = array_slice($videos, 0, 1);
+		}
+
 		if (empty($videos)) {
 			return self::render_player($empty);
 		}
 
-		$html = '';
-		$index = 0;
-		foreach ($videos as $video) {
-			$item = VG_Repository::format_item($video);
-			if (empty($item['video_url'])) {
-				continue;
-			}
-			$player = array_merge($style, array(
-				'source' => $item['video_url'],
-			));
-			if ($index > 0) {
-				$player['id'] = '';
-			}
-			$html .= self::render_player($player);
-			$index++;
-		}
-
-		if ($html === '') {
+		$item = VG_Repository::format_item($videos[0]);
+		if (empty($item['video_url'])) {
 			return self::render_player($empty);
 		}
 
-		return $html;
+		return self::render_player(array_merge($style, array(
+			'source' => $item['video_url'],
+		)));
 	}
 
 	private static function is_enabled($value) {

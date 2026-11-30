@@ -2,7 +2,7 @@
 
 WordPress-plugin for videogalleri med horisontal slider, frittstående videospiller og egne undersider per video. Støtte for YouTube, Vimeo og Kontainer. Videoer kan kobles til prosjekter, sider eller innlegg.
 
-**Versjon:** 1.3.4  
+**Versjon:** 1.3.5  
 **Forfatter:** Benjamin Pedersen
 
 ## Krav
@@ -36,13 +36,14 @@ Videoundersider bruker slug **`/video/{navn}/`**.
 | `[videogalleri_video]` | Embed for video koblet til gjeldende side/innlegg |
 | `[videogalleri_video video_id="456" tittel="ja" info="ja" lenke="ja"]` | Embed med valgfrie attributter |
 | `[videogalleri_spiller kilde="https://…"]` | Frittstående spiller. Videofiler får egen kontrollinje. |
-| `[videogalleri_spiller kildetype="koblet"]` | Samme spiller, med videoen som er koblet til siden. |
+| `[videogalleri_spiller kildetype="koblet"]` | Samme spiller, med første video koblet til siden. |
+| `[videogalleri_spiller kildetype="koblet" video_id="456"]` | Samme spiller, med en valgt video. |
 
 ## UX Builder
 
 Elementet **Videogalleri** finnes under **Content** (krever Flatsome UX Builder). Valgfritt filter på **prosjekt-ID**.
 
-Elementet **Videospiller** ligger samme sted. Kilden kan være en egendefinert YouTube-, Vimeo- eller Kontainer-lenke, eller videoen som er koblet til siden. Avrunding og kontrollfarge settes på elementet. Kontrollinjen (avspilling, tid, spoling, lyd og fullskjerm) gjelder videofiler. En iframe bruker leverandørens egne kontroller, men rammen kan fortsatt avrundes.
+Elementet **Videospiller** ligger samme sted. Kilden kan være en egendefinert YouTube-, Vimeo- eller Kontainer-lenke, eller en video fra biblioteket. Ved **Video koblet til siden** kan du velge konkret video i feltet **Video**. Tomt felt bruker den første videoen knyttet til siden. To spillere på samme side kan derfor peke på hver sin video. Avrunding og kontrollfarge settes på elementet. Kontrollinjen (avspilling, tid, spoling, lyd og fullskjerm) gjelder videofiler. En iframe bruker leverandørens egne kontroller, men rammen kan fortsatt avrundes.
 
 ## Lisens
 

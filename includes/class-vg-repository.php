@@ -640,6 +640,34 @@ class VG_Repository {
 	}
 
 	/**
+	 * Publiserte videoer til UX Builder-select: id => tittel.
+	 *
+	 * @return array<string, string>
+	 */
+	public static function get_published_select_options() {
+		$posts = get_posts(array(
+			'post_type'      => VG_POST_TYPE,
+			'posts_per_page' => -1,
+			'post_status'    => 'publish',
+			'orderby'        => array(
+				'menu_order' => 'ASC',
+				'title'      => 'ASC',
+			),
+		));
+
+		$options = array();
+		foreach ($posts as $post) {
+			if (self::parse_video_url(self::get_video_url($post->ID)) === null) {
+				continue;
+			}
+			$title = trim((string) $post->post_title);
+			$options[(string) $post->ID] = $title !== '' ? $title : ('#' . $post->ID);
+		}
+
+		return $options;
+	}
+
+	/**
 	 * @return WP_Post|null
 	 */
 	public static function get_video_post($video_id) {
