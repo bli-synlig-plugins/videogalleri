@@ -428,6 +428,7 @@ class VG_Frontend {
 
 	public static function shortcode_player($atts, $content = '') {
 		$atts = shortcode_atts(array(
+			'kildetype'  => 'lenke',
 			'kilde'      => '',
 			'radius'     => '16',
 			'farge'      => '',
@@ -438,15 +439,7 @@ class VG_Frontend {
 			'id'         => '',
 		), $atts, 'videogalleri_spiller');
 
-		$raw = trim((string) $atts['kilde']);
-		if ($raw === '') {
-			$raw = trim((string) $content);
-		}
-
-		self::enqueue_assets();
-
-		return self::render_player(array(
-			'source'   => $raw,
+		$style = array(
 			'radius'   => self::player_radius($atts['radius']),
 			'color'    => VG_Settings::sanitize_color($atts['farge']),
 			'autoplay' => self::is_enabled($atts['autoplay']),
@@ -454,7 +447,65 @@ class VG_Frontend {
 			'loop'     => self::is_enabled($atts['loop']),
 			'class'    => self::player_classes($atts['class']),
 			'id'       => self::player_id($atts['id']),
+		);
+		$mode = strtolower(trim((string) $atts['kildetype']));
+		if ($mode !== 'koblet') {
+			$mode = 'lenke';
+		}
+
+		self::enqueue_assets();
+
+		if ($mode === 'koblet') {
+			return self::render_linked_players($style);
+		}
+
+		$raw = trim((string) $atts['kilde']);
+		if ($raw === '') {
+			$raw = trim((string) $content);
+		}
+
+		return self::render_player(array_merge($style, array(
+			'source' => $raw,
+		)));
+	}
+
+	private static function render_linked_players(array $style) {
+		$post_id = is_singular() ? (int) get_the_ID() : 0;
+		$videos = self::resolve_embed_videos(array(
+			'video_id' => 0,
+			'post_id'  => $post_id,
 		));
+		$empty = array_merge($style, array(
+			'source'        => '',
+			'empty_message' => 'Ingen video er koblet til denne siden.',
+		));
+
+		if (empty($videos)) {
+			return self::render_player($empty);
+		}
+
+		$html = '';
+		$index = 0;
+		foreach ($videos as $video) {
+			$item = VG_Repository::format_item($video);
+			if (empty($item['video_url'])) {
+				continue;
+			}
+			$player = array_merge($style, array(
+				'source' => $item['video_url'],
+			));
+			if ($index > 0) {
+				$player['id'] = '';
+			}
+			$html .= self::render_player($player);
+			$index++;
+		}
+
+		if ($html === '') {
+			return self::render_player($empty);
+		}
+
+		return $html;
 	}
 
 	private static function is_enabled($value) {
@@ -512,7 +563,9 @@ class VG_Frontend {
 			$style .= ';--vg-accent:' . $config['color'];
 		}
 
-		if ($config['source'] === '') {
+		if ($config['source'] === '' && !empty($config['empty_message'])) {
+			$message = $config['empty_message'];
+		} elseif ($config['source'] === '') {
 			$message = 'Lim inn en videolenke eller Kontainer-kode for å vise videoen.';
 		} else {
 			$message = 'Lenken ble ikke gjenkjent. Bruk YouTube, Vimeo eller Kontainer.';

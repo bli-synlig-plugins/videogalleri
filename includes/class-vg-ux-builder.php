@@ -50,12 +50,22 @@ class VG_Ux_Builder {
 				'type'    => 'group',
 				'heading' => 'Innhold',
 				'options' => array(
+					'kildetype' => array(
+						'type'    => 'select',
+						'heading' => 'Kilde',
+						'default' => 'lenke',
+						'options' => array(
+							'lenke'  => 'Egendefinert lenke',
+							'koblet' => 'Video koblet til siden',
+						),
+					),
 					'kilde' => array(
 						'type'        => 'textarea',
 						'heading'     => 'Videolenke',
 						'description' => 'YouTube, Vimeo eller Kontainer. Du kan også lime inn iframe- eller video-kode. Kontainer-iframe, YouTube og Vimeo bruker sine egne kontroller. Avrunding gjelder likevel.',
 						'full_width'  => true,
 						'default'     => '',
+						'conditions'  => 'kildetype === "lenke"',
 					),
 				),
 			),

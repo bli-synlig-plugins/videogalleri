@@ -348,7 +348,7 @@ class VG_Settings {
 							<div class="vg-row">
 								<div>
 									<span class="vg-t">Videospiller</span>
-									<span class="vg-h">Frittstående spiller. Avrunding og kontrollfarge settes på elementet i UX Builder.</span>
+									<span class="vg-h">Samme spiller for en egendefinert lenke eller videoen koblet til siden. <code>kildetype="koblet"</code> bruker den koblede videoen.</span>
 								</div>
 								<code>[videogalleri_spiller]</code>
 							</div>
