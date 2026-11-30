@@ -335,23 +335,63 @@
 			media.addEventListener('volumechange', paintVolume);
 		}
 
+		function fullscreenElement() {
+			return document.fullscreenElement || document.webkitFullscreenElement || document.mozFullScreenElement || null;
+		}
+
+		function canFullscreen() {
+			return !!(
+				root.requestFullscreen ||
+				root.webkitRequestFullscreen ||
+				root.mozRequestFullScreen ||
+				(media && media.webkitEnterFullscreen)
+			);
+		}
+
+		function exitFullscreen() {
+			if (document.exitFullscreen) {
+				document.exitFullscreen();
+				return;
+			}
+			if (document.webkitExitFullscreen) {
+				document.webkitExitFullscreen();
+				return;
+			}
+			if (document.mozCancelFullScreen) {
+				document.mozCancelFullScreen();
+			}
+		}
+
+		function enterFullscreen() {
+			if (root.requestFullscreen) {
+				root.requestFullscreen();
+				return;
+			}
+			if (root.webkitRequestFullscreen) {
+				root.webkitRequestFullscreen();
+				return;
+			}
+			if (root.mozRequestFullScreen) {
+				root.mozRequestFullScreen();
+				return;
+			}
+			if (media && media.webkitEnterFullscreen) {
+				media.webkitEnterFullscreen();
+			}
+		}
+
 		if (full) {
-			full.addEventListener('click', function () {
-				var active = document.fullscreenElement || document.webkitFullscreenElement;
-				if (active === root) {
-					if (document.exitFullscreen) {
-						document.exitFullscreen();
-					} else if (document.webkitExitFullscreen) {
-						document.webkitExitFullscreen();
+			if (!canFullscreen()) {
+				full.hidden = true;
+			} else {
+				full.addEventListener('click', function () {
+					if (fullscreenElement() === root) {
+						exitFullscreen();
+						return;
 					}
-					return;
-				}
-				if (root.requestFullscreen) {
-					root.requestFullscreen();
-				} else if (root.webkitRequestFullscreen) {
-					root.webkitRequestFullscreen();
-				}
-			});
+					enterFullscreen();
+				});
+			}
 		}
 
 		root.addEventListener('pointerenter', function () {
