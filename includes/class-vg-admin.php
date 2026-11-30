@@ -100,6 +100,8 @@ class VG_Admin {
 		$url = VG_Repository::get_video_url($post->ID);
 		$video = VG_Repository::parse_video_url($url);
 		$duration = VG_Repository::format_duration(VG_Repository::get_duration($post->ID));
+		$in_gallery = VG_Repository::is_in_gallery($post->ID);
+		$button_label = (string) get_post_meta($post->ID, VG_META_LINK_LABEL, true);
 		?>
 		<p class="description" style="margin-top:0;">
 			Lim inn en YouTube-, Vimeo- eller Kontainer-lenke, eller Kontainer sin iframe- eller video-kode.
@@ -144,6 +146,36 @@ class VG_Admin {
 						rows="3"
 						placeholder="Kort beskrivelse som vises under videoen…"
 					><?php echo esc_textarea($info); ?></textarea>
+				</td>
+			</tr>
+			<tr>
+				<th scope="row">Galleri</th>
+				<td>
+					<label for="vg_in_gallery">
+						<input
+							type="checkbox"
+							name="vg_in_gallery"
+							id="vg_in_gallery"
+							value="1"
+							<?php checked($in_gallery); ?>
+						>
+						Vis i videogalleri
+					</label>
+					<p class="description">Vises i UX-elementet Videogalleri og i «Se flere videoer».</p>
+				</td>
+			</tr>
+			<tr>
+				<th scope="row"><label for="vg_link_label">Knappetekst</label></th>
+				<td>
+					<input
+						type="text"
+						name="vg_link_label"
+						id="vg_link_label"
+						class="regular-text"
+						value="<?php echo esc_attr($button_label); ?>"
+						placeholder="Les mer"
+					>
+					<p class="description">Tekst på lenkeknappen på videoundersiden. Tom bruker «Les mer».</p>
 				</td>
 			</tr>
 		</table>
@@ -229,6 +261,11 @@ class VG_Admin {
 
 		$info = isset($_POST['vg_info']) ? wp_unslash($_POST['vg_info']) : '';
 		VG_Repository::set_info($post_id, $info);
+
+		VG_Repository::set_in_gallery($post_id, !empty($_POST['vg_in_gallery']));
+
+		$button_label = isset($_POST['vg_link_label']) ? wp_unslash($_POST['vg_link_label']) : '';
+		VG_Repository::set_button_label($post_id, $button_label);
 
 		$type = isset($_POST['vg_link_type']) ? sanitize_key(wp_unslash($_POST['vg_link_type'])) : '';
 		$id   = isset($_POST['vg_link_id']) ? (int) $_POST['vg_link_id'] : 0;

@@ -51,6 +51,7 @@
 					$field.wpColorPicker('color', el.value);
 				}
 			}
+			paintRange(el);
 		});
 	}
 
@@ -90,9 +91,20 @@
 		});
 	});
 
+	function paintRange(el) {
+		if (!el || el.type !== 'range') {
+			return;
+		}
+		var out = root.querySelector('[data-range-for="' + el.id + '"]');
+		if (out) {
+			out.textContent = el.value + ' px';
+		}
+	}
+
 	root.addEventListener('input', function (event) {
 		var el = event.target;
 		if (el.getAttribute && el.getAttribute('data-field')) {
+			paintRange(el);
 			syncBar();
 		}
 	});

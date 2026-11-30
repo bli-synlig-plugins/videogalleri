@@ -9,6 +9,8 @@ class VG_Settings {
 	const OPTION_MORE_BG            = 'vg_more_bg';
 	const OPTION_PROJECT_BTN_COLOR  = 'vg_project_btn_color';
 	const OPTION_PROJECT_BTN_SIZE   = 'vg_project_btn_size';
+	const OPTION_PLAYER_RADIUS      = 'vg_player_radius';
+	const OPTION_PLAYER_COLOR       = 'vg_player_color';
 
 	public static function init() {
 		add_action('admin_menu', array(__CLASS__, 'register_page'));
@@ -109,6 +111,8 @@ class VG_Settings {
 			self::OPTION_MORE_BG           => self::sanitize_color(isset($raw[self::OPTION_MORE_BG]) ? $raw[self::OPTION_MORE_BG] : ''),
 			self::OPTION_PROJECT_BTN_COLOR => self::sanitize_button_color(isset($raw[self::OPTION_PROJECT_BTN_COLOR]) ? $raw[self::OPTION_PROJECT_BTN_COLOR] : ''),
 			self::OPTION_PROJECT_BTN_SIZE  => self::sanitize_button_size(isset($raw[self::OPTION_PROJECT_BTN_SIZE]) ? $raw[self::OPTION_PROJECT_BTN_SIZE] : ''),
+			self::OPTION_PLAYER_RADIUS     => self::sanitize_player_radius(isset($raw[self::OPTION_PLAYER_RADIUS]) ? $raw[self::OPTION_PLAYER_RADIUS] : ''),
+			self::OPTION_PLAYER_COLOR      => self::sanitize_color(isset($raw[self::OPTION_PLAYER_COLOR]) ? $raw[self::OPTION_PLAYER_COLOR] : ''),
 		);
 	}
 
@@ -119,6 +123,8 @@ class VG_Settings {
 			self::OPTION_MORE_BG           => self::get(self::OPTION_MORE_BG),
 			self::OPTION_PROJECT_BTN_COLOR => self::get(self::OPTION_PROJECT_BTN_COLOR),
 			self::OPTION_PROJECT_BTN_SIZE  => self::get(self::OPTION_PROJECT_BTN_SIZE),
+			self::OPTION_PLAYER_RADIUS     => (string) self::get_player_radius(),
+			self::OPTION_PLAYER_COLOR      => self::get(self::OPTION_PLAYER_COLOR),
 		);
 	}
 
@@ -151,6 +157,25 @@ class VG_Settings {
 		return array_key_exists($value, $allowed) ? $value : '';
 	}
 
+	public static function sanitize_player_radius($value) {
+		$value = (int) preg_replace('/[^0-9-]/', '', (string) $value);
+		if ($value < 0) {
+			return 0;
+		}
+		if ($value > 48) {
+			return 48;
+		}
+		return $value;
+	}
+
+	public static function get_player_radius() {
+		$stored = get_option(self::OPTION_PLAYER_RADIUS, null);
+		if ($stored === null || $stored === false || $stored === '') {
+			return 16;
+		}
+		return self::sanitize_player_radius($stored);
+	}
+
 	public static function get($key) {
 		$defaults = array(
 			self::OPTION_PLAY_COLOR        => '',
@@ -158,6 +183,8 @@ class VG_Settings {
 			self::OPTION_MORE_BG           => '',
 			self::OPTION_PROJECT_BTN_COLOR => 'primary',
 			self::OPTION_PROJECT_BTN_SIZE  => '',
+			self::OPTION_PLAYER_RADIUS     => '16',
+			self::OPTION_PLAYER_COLOR      => '',
 		);
 
 		if (!array_key_exists($key, $defaults)) {
@@ -165,6 +192,9 @@ class VG_Settings {
 		}
 
 		$value = get_option($key, $defaults[$key]);
+		if (is_int($value) || is_float($value)) {
+			return (string) $value;
+		}
 		return is_string($value) ? $value : $defaults[$key];
 	}
 
@@ -279,7 +309,40 @@ class VG_Settings {
 							</div>
 							<div class="vg-row">
 								<div>
-									<label class="vg-t" for="vg_project_btn_color">«Se prosjekt»-knapp – farge</label>
+									<label class="vg-t" for="vg_player_radius">Avrunding på spiller</label>
+									<span class="vg-h">Hjørneradius på videospilleren. 0–48 piksler.</span>
+								</div>
+								<div class="vg-range-wrap">
+									<input
+										type="range"
+										id="vg_player_radius"
+										class="vg-input vg-range"
+										min="0"
+										max="48"
+										step="1"
+										data-field="<?php echo esc_attr(self::OPTION_PLAYER_RADIUS); ?>"
+										value="<?php echo esc_attr($opts[self::OPTION_PLAYER_RADIUS]); ?>"
+									>
+									<span class="vg-range-value" data-range-for="vg_player_radius"><?php echo (int) $opts[self::OPTION_PLAYER_RADIUS]; ?> px</span>
+								</div>
+							</div>
+							<div class="vg-row">
+								<div>
+									<label class="vg-t" for="vg_player_color">Kontrollfarge</label>
+									<span class="vg-h">Farge på avspillingsknapp, fremdrift og spolepunkt. Gjelder videofiler. Tom bruker standard.</span>
+								</div>
+								<input
+									type="text"
+									id="vg_player_color"
+									class="vg-input vg-color-field"
+									data-field="<?php echo esc_attr(self::OPTION_PLAYER_COLOR); ?>"
+									value="<?php echo esc_attr($opts[self::OPTION_PLAYER_COLOR]); ?>"
+									data-default-color=""
+								>
+							</div>
+							<div class="vg-row">
+								<div>
+									<label class="vg-t" for="vg_project_btn_color">Lenkeknapp – farge</label>
 									<span class="vg-h">Bruker Flatsome sine knappefarger.</span>
 								</div>
 								<select id="vg_project_btn_color" class="vg-input" data-field="<?php echo esc_attr(self::OPTION_PROJECT_BTN_COLOR); ?>">
@@ -292,7 +355,7 @@ class VG_Settings {
 							</div>
 							<div class="vg-row">
 								<div>
-									<label class="vg-t" for="vg_project_btn_size">«Se prosjekt»-knapp – størrelse</label>
+									<label class="vg-t" for="vg_project_btn_size">Lenkeknapp – størrelse</label>
 									<span class="vg-h">Samme størrelser som Flatsome-knapper.</span>
 								</div>
 								<select id="vg_project_btn_size" class="vg-input" data-field="<?php echo esc_attr(self::OPTION_PROJECT_BTN_SIZE); ?>">

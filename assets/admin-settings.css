@@ -171,6 +171,27 @@
 	padding-right: 28px;
 }
 
+.vg-range-wrap {
+	display: flex;
+	align-items: center;
+	gap: 12px;
+	max-width: 420px;
+}
+
+.vg-admin input.vg-range {
+	padding: 0;
+	height: 28px;
+	accent-color: var(--vg-acc);
+}
+
+.vg-range-value {
+	flex-shrink: 0;
+	min-width: 3.5em;
+	color: var(--vg-mute);
+	font-size: 13px;
+	font-variant-numeric: tabular-nums;
+}
+
 .vg-input:focus,
 .vg-admin textarea:focus {
 	border-color: var(--vg-acc);

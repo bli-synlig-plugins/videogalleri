@@ -30,6 +30,29 @@ class VG_Repository {
 		}
 	}
 
+	public static function is_in_gallery($post_id) {
+		$value = get_post_meta($post_id, VG_META_IN_GALLERY, true);
+		return $value === '' || $value === '1';
+	}
+
+	public static function set_in_gallery($post_id, $show) {
+		update_post_meta($post_id, VG_META_IN_GALLERY, $show ? '1' : '0');
+	}
+
+	public static function get_button_label($post_id) {
+		$label = trim((string) get_post_meta($post_id, VG_META_LINK_LABEL, true));
+		return $label !== '' ? $label : 'Les mer';
+	}
+
+	public static function set_button_label($post_id, $label) {
+		$label = sanitize_text_field($label);
+		if ($label !== '') {
+			update_post_meta($post_id, VG_META_LINK_LABEL, $label);
+		} else {
+			delete_post_meta($post_id, VG_META_LINK_LABEL);
+		}
+	}
+
 	public static function get_video_url($post_id) {
 		return (string) get_post_meta($post_id, VG_META_VIDEO_URL, true);
 	}
@@ -666,6 +689,18 @@ class VG_Repository {
 			);
 		}
 
+		$meta_query[] = array(
+			'relation' => 'OR',
+			array(
+				'key'   => VG_META_IN_GALLERY,
+				'value' => '1',
+			),
+			array(
+				'key'     => VG_META_IN_GALLERY,
+				'compare' => 'NOT EXISTS',
+			),
+		);
+
 		$query_args = array(
 			'post_type'      => VG_POST_TYPE,
 			'posts_per_page' => $limit,
@@ -796,6 +831,7 @@ class VG_Repository {
 			'project_url'     => self::get_project_url($post->ID),
 			'link_type'       => self::get_link_type($post->ID),
 			'link_label'      => self::get_link_type_label(self::get_link_type($post->ID)),
+			'button_label'    => self::get_button_label($post->ID),
 			'linked'          => $linked ? array(
 				'id'    => $linked->ID,
 				'title' => $linked->post_title,

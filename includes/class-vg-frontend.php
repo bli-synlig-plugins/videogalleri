@@ -371,11 +371,23 @@ class VG_Frontend {
 
 	private static function render_single(array $item) {
 		$show_project = !empty($item['linked']) && $item['project_url'] !== '';
+		$button_label = isset($item['button_label']) && trim((string) $item['button_label']) !== ''
+			? $item['button_label']
+			: 'Les mer';
 
 		ob_start();
 		?>
 		<article class="vg-single">
-			<?php echo self::render_video_player($item); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
+			<?php echo self::render_player(array(
+				'source'   => isset($item['video_url']) ? $item['video_url'] : '',
+				'radius'   => VG_Settings::get_player_radius(),
+				'color'    => VG_Settings::get(VG_Settings::OPTION_PLAYER_COLOR),
+				'autoplay' => false,
+				'muted'    => false,
+				'loop'     => false,
+				'class'    => array(),
+				'id'       => '',
+			)); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
 
 			<div class="vg-single__content">
 				<h1 class="vg-single__title"><?php echo esc_html($item['title']); ?></h1>
@@ -386,7 +398,7 @@ class VG_Frontend {
 
 				<?php if ($show_project) : ?>
 					<a class="<?php echo esc_attr(VG_Settings::get_project_button_classes()); ?>" href="<?php echo esc_url($item['project_url']); ?>">
-						Se prosjekt
+						<?php echo esc_html($button_label); ?>
 					</a>
 				<?php endif; ?>
 			</div>

@@ -240,6 +240,11 @@ button.vg-slider__nav:disabled {
 	padding: 0 1rem;
 }
 
+.vg-single .vg-player {
+	margin-top: 0;
+	margin-bottom: 1.5rem;
+}
+
 .vg-single__video {
 	margin-bottom: 1.5rem;
 }
