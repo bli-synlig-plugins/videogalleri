@@ -380,6 +380,15 @@
 			}
 		}
 
+		function syncFullscreenClass() {
+			root.classList.toggle('is-fullscreen', fullscreenElement() === root);
+		}
+
+		document.addEventListener('fullscreenchange', syncFullscreenClass);
+		document.addEventListener('webkitfullscreenchange', syncFullscreenClass);
+		document.addEventListener('mozfullscreenchange', syncFullscreenClass);
+		syncFullscreenClass();
+
 		if (full) {
 			if (!canFullscreen()) {
 				full.hidden = true;
