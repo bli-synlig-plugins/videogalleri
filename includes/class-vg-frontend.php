@@ -370,10 +370,17 @@ class VG_Frontend {
 	}
 
 	private static function render_single(array $item) {
-		$show_project = !empty($item['linked']) && $item['project_url'] !== '';
-		$button_label = isset($item['button_label']) && trim((string) $item['button_label']) !== ''
-			? $item['button_label']
-			: 'Les mer';
+		$buttons = array();
+		foreach (isset($item['links']) ? $item['links'] : array() as $link) {
+			if (empty($link['show_button']) || empty($link['url']) || (isset($link['status']) && $link['status'] !== 'publish')) {
+				continue;
+			}
+			$label = trim((string) $link['label']);
+			$buttons[] = array(
+				'url'   => $link['url'],
+				'label' => $label !== '' ? $label : 'Les mer',
+			);
+		}
 
 		ob_start();
 		?>
@@ -396,10 +403,14 @@ class VG_Frontend {
 					<div class="vg-single__info"><?php echo nl2br(esc_html($item['info'])); ?></div>
 				<?php endif; ?>
 
-				<?php if ($show_project) : ?>
-					<a class="<?php echo esc_attr(VG_Settings::get_project_button_classes()); ?>" href="<?php echo esc_url($item['project_url']); ?>">
-						<?php echo esc_html($button_label); ?>
-					</a>
+				<?php if ($buttons) : ?>
+					<div class="vg-single__links">
+						<?php foreach ($buttons as $button) : ?>
+							<a class="<?php echo esc_attr(VG_Settings::get_project_button_classes()); ?>" href="<?php echo esc_url($button['url']); ?>">
+								<?php echo esc_html($button['label']); ?>
+							</a>
+						<?php endforeach; ?>
+					</div>
 				<?php endif; ?>
 			</div>
 		</article>

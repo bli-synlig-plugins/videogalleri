@@ -49,6 +49,9 @@ class VG_Admin {
 				'i18n'    => array(
 					'noResults' => 'Ingen treff. Prøv et annet søkeord.',
 					'loadError' => 'Kunne ikke søke. Prøv igjen.',
+					'add'       => 'Legg til',
+					'oneLink'   => '1 kobling',
+					'nLinks'    => '%d koblinger',
 				),
 			));
 		}
@@ -101,7 +104,6 @@ class VG_Admin {
 		$video = VG_Repository::parse_video_url($url);
 		$duration = VG_Repository::format_duration(VG_Repository::get_duration($post->ID));
 		$in_gallery = VG_Repository::is_in_gallery($post->ID);
-		$button_label = (string) get_post_meta($post->ID, VG_META_LINK_LABEL, true);
 		?>
 		<p class="description" style="margin-top:0;">
 			Lim inn en YouTube-, Vimeo- eller Kontainer-lenke, eller Kontainer sin iframe- eller video-kode.
@@ -164,84 +166,113 @@ class VG_Admin {
 					<p class="description">Vises i UX-elementet Videogalleri og i «Se flere videoer».</p>
 				</td>
 			</tr>
-			<tr>
-				<th scope="row"><label for="vg_link_label">Knappetekst</label></th>
-				<td>
-					<input
-						type="text"
-						name="vg_link_label"
-						id="vg_link_label"
-						class="regular-text"
-						value="<?php echo esc_attr($button_label); ?>"
-						placeholder="Les mer"
-					>
-					<p class="description">Tekst på lenkeknappen på videoundersiden. Tom bruker «Les mer».</p>
-				</td>
-			</tr>
 		</table>
 		<?php
 	}
 
 	public static function render_link_metabox($post) {
-		$link_type = VG_Repository::get_link_type($post->ID);
-		$link_id   = VG_Repository::get_link_id($post->ID);
-		$linked    = VG_Repository::get_linked_post($post->ID);
-		$selected  = $linked ? VG_Repository::format_linkable_post($linked) : null;
+		$links = VG_Repository::get_links($post->ID);
+		$count = count($links);
+		$types = VG_Repository::get_link_types();
 		?>
-		<p class="description" style="margin-top:0;">
-			Koble videoen til et prosjekt, en side eller et blogginnlegg.
-		</p>
-		<?php if ($linked) : ?>
-			<p class="description">
+		<div class="vg-links" data-vg-links>
+			<p class="description" style="margin-top:0;">
+				Koble videoen til ett eller flere prosjekter, sider eller blogginnlegg.
+				Hver kobling kan ha egen knapp på videosiden.
 				For å vise videoen i innholdet, bruk shortcoden
 				<code>[videogalleri_video]</code>
 				på siden eller i innlegget.
 			</p>
-		<?php endif; ?>
-		<table class="form-table vg-link-table" role="presentation">
-			<tr>
-				<th scope="row"><label for="vg_link_type">Innholdstype</label></th>
-				<td>
-					<select name="vg_link_type" id="vg_link_type" class="regular-text">
-						<option value="">— Velg type —</option>
-						<?php foreach (VG_Repository::get_link_types() as $value => $label) : ?>
-							<option value="<?php echo esc_attr($value); ?>" <?php selected($link_type, $value); ?>>
-								<?php echo esc_html($label); ?>
-							</option>
+
+			<div class="vg-links__head">
+				<span class="vg-links__heading">Koblet innhold</span>
+				<span class="vg-links__count" data-vg-links-count><?php echo esc_html(self::links_count_label($count)); ?></span>
+			</div>
+
+			<div class="vg-links__list" data-vg-links-list>
+				<?php foreach ($links as $index => $link) : ?>
+					<?php self::render_link_card($index, $link); ?>
+				<?php endforeach; ?>
+			</div>
+
+			<div class="vg-links__add">
+				<label class="vg-links__add-label" for="vg_links_type">Legg til innhold</label>
+				<div class="vg-links__add-row">
+					<select id="vg_links_type" class="vg-links__type" data-vg-links-type>
+						<?php foreach ($types as $value => $label) : ?>
+							<option value="<?php echo esc_attr($value); ?>"><?php echo esc_html($label); ?></option>
 						<?php endforeach; ?>
 					</select>
-				</td>
-			</tr>
-			<tr id="vg_link_post_row" <?php echo $link_type ? '' : 'style="display:none;"'; ?>>
-				<th scope="row"><label for="vg_link_search">Velg innhold</label></th>
-				<td>
-					<div class="vg-link-picker" data-vg-link-picker>
-						<input type="hidden" name="vg_link_id" id="vg_link_id" value="<?php echo esc_attr($link_id); ?>">
+					<input
+						type="search"
+						id="vg_links_search"
+						class="vg-links__search"
+						placeholder="Søk etter tittel…"
+						data-vg-links-search
+						autocomplete="off"
+					>
+				</div>
+				<p class="description" data-vg-links-hint>Skriv minst 2 tegn, eller velg fra listen.</p>
+				<div class="vg-links__results" data-vg-links-results hidden></div>
+			</div>
+		</div>
+		<template id="vg-link-card-template">
+			<?php self::render_link_card('__i__', array(
+				'type'        => '',
+				'id'          => 0,
+				'show_button' => true,
+				'label'       => '',
+				'title'       => '',
+				'subtitle'    => '',
+				'type_label'  => '',
+			)); ?>
+		</template>
+		<?php
+	}
 
-						<div class="vg-link-picker__selected" data-vg-link-selected <?php echo $selected ? '' : 'hidden'; ?>>
-							<div class="vg-link-picker__selected-body">
-								<strong data-vg-link-selected-title><?php echo $selected ? esc_html($selected['title']) : ''; ?></strong>
-								<span class="vg-link-picker__selected-sub" data-vg-link-selected-sub><?php echo ($selected && $selected['subtitle'] !== '') ? esc_html($selected['subtitle']) : ''; ?></span>
-							</div>
-							<button type="button" class="button-link-delete" data-vg-link-remove>Fjern</button>
-						</div>
+	private static function links_count_label($count) {
+		$count = (int) $count;
+		return $count === 1 ? '1 kobling' : $count . ' koblinger';
+	}
 
-						<div class="vg-link-picker__search-wrap" data-vg-link-search-wrap <?php echo $selected ? 'hidden' : ''; ?>>
-							<input
-								type="search"
-								id="vg_link_search"
-								class="vg-link-picker__search"
-								placeholder="Søk etter tittel…"
-								data-vg-link-search
-								autocomplete="off"
-							>
-							<p class="description" data-vg-link-hint>Skriv minst 2 tegn for å søke.</p>
-							<div class="vg-link-picker__results" data-vg-link-results hidden></div>
-						</div>
-					</div>
-				</td>
-			</tr>
-		</table>
+	private static function render_link_card($index, array $link) {
+		$show = !isset($link['show_button']) || $link['show_button'];
+		?>
+		<article class="vg-link-card" data-vg-link-card data-id="<?php echo esc_attr((string) $link['id']); ?>">
+			<input type="hidden" name="vg_links[<?php echo esc_attr((string) $index); ?>][type]" value="<?php echo esc_attr($link['type']); ?>" data-vg-link-type>
+			<input type="hidden" name="vg_links[<?php echo esc_attr((string) $index); ?>][id]" value="<?php echo esc_attr((string) $link['id']); ?>" data-vg-link-id>
+			<div class="vg-link-card__top">
+				<div class="vg-link-card__meta">
+					<strong class="vg-link-card__title" data-vg-link-title><?php echo esc_html($link['title']); ?></strong>
+					<?php if (!empty($link['subtitle'])) : ?>
+						<span class="vg-link-card__sub" data-vg-link-sub><?php echo esc_html($link['subtitle']); ?></span>
+					<?php else : ?>
+						<span class="vg-link-card__sub" data-vg-link-sub hidden></span>
+					<?php endif; ?>
+				</div>
+				<div class="vg-link-card__actions">
+					<span class="vg-link-card__badge" data-vg-link-badge><?php echo esc_html($link['type_label']); ?></span>
+					<button type="button" class="button vg-link-card__remove" data-vg-link-remove>Fjern</button>
+				</div>
+			</div>
+			<div class="vg-link-card__fields">
+				<label class="vg-link-card__check">
+					<input type="hidden" name="vg_links[<?php echo esc_attr((string) $index); ?>][show_button]" value="0">
+					<input type="checkbox" name="vg_links[<?php echo esc_attr((string) $index); ?>][show_button]" value="1" <?php checked($show); ?>>
+					Vis knapp
+				</label>
+				<label class="vg-link-card__label">
+					<span>Knappetekst</span>
+					<input
+						type="text"
+						name="vg_links[<?php echo esc_attr((string) $index); ?>][label]"
+						value="<?php echo esc_attr($link['label']); ?>"
+						placeholder="Les mer"
+					>
+				</label>
+			</div>
+			<p class="description vg-link-card__hint">Tom knappetekst bruker «Les mer». Skjult knapp beholder koblingen, men vises ikke.</p>
+		</article>
 		<?php
 	}
 
@@ -264,12 +295,11 @@ class VG_Admin {
 
 		VG_Repository::set_in_gallery($post_id, !empty($_POST['vg_in_gallery']));
 
-		$button_label = isset($_POST['vg_link_label']) ? wp_unslash($_POST['vg_link_label']) : '';
-		VG_Repository::set_button_label($post_id, $button_label);
-
-		$type = isset($_POST['vg_link_type']) ? sanitize_key(wp_unslash($_POST['vg_link_type'])) : '';
-		$id   = isset($_POST['vg_link_id']) ? (int) $_POST['vg_link_id'] : 0;
-		VG_Repository::set_link($post_id, $type, $id);
+		$raw_links = isset($_POST['vg_links']) ? wp_unslash($_POST['vg_links']) : array();
+		if (!is_array($raw_links)) {
+			$raw_links = array();
+		}
+		VG_Repository::set_links($post_id, $raw_links);
 	}
 
 	public static function ajax_search_posts() {
@@ -286,7 +316,9 @@ class VG_Admin {
 
 		$term = isset($_GET['q']) ? sanitize_text_field(wp_unslash($_GET['q'])) : '';
 		if (strlen($term) < 2) {
-			wp_send_json_success(array('items' => array()));
+			wp_send_json_success(array(
+				'items' => VG_Repository::get_recent_linkable_posts($type),
+			));
 		}
 
 		wp_send_json_success(array(
@@ -347,7 +379,7 @@ class VG_Admin {
 				<ul id="vg-order-list" class="vg-order-list">
 					<?php foreach ($posts as $index => $post) :
 						$item = VG_Repository::format_item($post);
-						$linked = $item['linked'];
+						$links = isset($item['links']) ? $item['links'] : array();
 
 						$status_label = '';
 						if ($post->post_status !== 'publish') {
@@ -374,9 +406,15 @@ class VG_Admin {
 							<?php endif; ?>
 							<span class="vg-order-meta">
 								<span class="vg-order-name"><?php echo esc_html($post->post_title); ?></span>
-								<?php if ($linked) : ?>
+								<?php if ($links) : ?>
 									<span class="vg-order-sub">
-										<?php echo esc_html($item['link_label'] . ': ' . $linked['title']); ?>
+										<?php
+										$labels = array();
+										foreach ($links as $link) {
+											$labels[] = $link['type_label'] . ': ' . $link['title'];
+										}
+										echo esc_html(implode(' · ', $labels));
+										?>
 									</span>
 								<?php elseif (!$item['video']) : ?>
 									<span class="vg-order-sub" style="color:#b32d2e;">Mangler gyldig videolenke</span>
@@ -425,19 +463,23 @@ class VG_Admin {
 
 		if ($column === 'vg_link') {
 			$item = VG_Repository::format_item(get_post($post_id));
-			$linked = $item['linked'];
+			$links = isset($item['links']) ? $item['links'] : array();
 
-			if (!$linked) {
+			if (!$links) {
 				echo '<span style="color:#646970;">—</span>';
 				return;
 			}
 
-			printf(
-				'%s: <a href="%s">%s</a>',
-				esc_html($item['link_label']),
-				esc_url(get_edit_post_link($linked['id'])),
-				esc_html($linked['title'])
-			);
+			$parts = array();
+			foreach ($links as $link) {
+				$parts[] = sprintf(
+					'%s: <a href="%s">%s</a>',
+					esc_html($link['type_label']),
+					esc_url(get_edit_post_link($link['id'])),
+					esc_html($link['title'])
+				);
+			}
+			echo implode('<br>', $parts); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
 		}
 	}
 }

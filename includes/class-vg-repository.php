@@ -40,6 +40,13 @@ class VG_Repository {
 	}
 
 	public static function get_button_label($post_id) {
+		foreach (self::get_links($post_id) as $link) {
+			if (!empty($link['show_button'])) {
+				$label = trim((string) $link['label']);
+				return $label !== '' ? $label : 'Les mer';
+			}
+		}
+
 		$label = trim((string) get_post_meta($post_id, VG_META_LINK_LABEL, true));
 		return $label !== '' ? $label : 'Les mer';
 	}
@@ -51,6 +58,155 @@ class VG_Repository {
 		} else {
 			delete_post_meta($post_id, VG_META_LINK_LABEL);
 		}
+	}
+
+	/**
+	 * @return array<int, array{type:string, id:int, show_button:bool, label:string, title:string, subtitle:string, url:string, type_label:string, status:string}>
+	 */
+	public static function get_links($post_id) {
+		$items = self::read_links_raw($post_id);
+		$out = array();
+		$seen = array();
+
+		foreach ($items as $item) {
+			$link = self::hydrate_link($item);
+			if (!$link) {
+				continue;
+			}
+			$key = $link['type'] . ':' . $link['id'];
+			if (isset($seen[$key])) {
+				continue;
+			}
+			$seen[$key] = true;
+			$out[] = $link;
+		}
+
+		return $out;
+	}
+
+	public static function set_links($post_id, array $raw_links) {
+		$types = self::get_link_types();
+		$clean = array();
+		$seen = array();
+
+		foreach ($raw_links as $raw) {
+			if (!is_array($raw)) {
+				continue;
+			}
+			$type = sanitize_key(isset($raw['type']) ? $raw['type'] : '');
+			$id = (int) (isset($raw['id']) ? $raw['id'] : 0);
+			if (!$type || !array_key_exists($type, $types) || $id <= 0) {
+				continue;
+			}
+			$linked = get_post($id);
+			if (!$linked || $linked->post_type !== $type) {
+				continue;
+			}
+			$key = $type . ':' . $id;
+			if (isset($seen[$key])) {
+				continue;
+			}
+			$seen[$key] = true;
+			$raw_show = isset($raw['show_button']) ? $raw['show_button'] : '0';
+			if (is_array($raw_show)) {
+				$raw_show = end($raw_show);
+			}
+			$show = !in_array($raw_show, array(0, '0', false, 'false', ''), true);
+			$clean[] = array(
+				'type'        => $type,
+				'id'          => $id,
+				'show_button' => $show,
+				'label'       => sanitize_text_field(isset($raw['label']) ? $raw['label'] : ''),
+			);
+		}
+
+		delete_post_meta($post_id, VG_META_LINK_ID);
+
+		if ($clean === array()) {
+			delete_post_meta($post_id, VG_META_LINKS);
+			delete_post_meta($post_id, VG_META_LINK_TYPE);
+			delete_post_meta($post_id, VG_META_LINK_LABEL);
+			return;
+		}
+
+		update_post_meta($post_id, VG_META_LINKS, wp_json_encode($clean));
+		update_post_meta($post_id, VG_META_LINK_TYPE, $clean[0]['type']);
+		if ($clean[0]['label'] !== '') {
+			update_post_meta($post_id, VG_META_LINK_LABEL, $clean[0]['label']);
+		} else {
+			delete_post_meta($post_id, VG_META_LINK_LABEL);
+		}
+
+		foreach ($clean as $link) {
+			add_post_meta($post_id, VG_META_LINK_ID, $link['id'], false);
+		}
+	}
+
+	/**
+	 * @return array<int, array<string, mixed>>
+	 */
+	private static function read_links_raw($post_id) {
+		$stored = get_post_meta($post_id, VG_META_LINKS, true);
+		if (is_string($stored) && $stored !== '') {
+			$decoded = json_decode(wp_unslash($stored), true);
+			if (is_array($decoded)) {
+				return $decoded;
+			}
+		}
+		if (is_array($stored)) {
+			return $stored;
+		}
+
+		$type = get_post_meta($post_id, VG_META_LINK_TYPE, true);
+		$id = (int) get_post_meta($post_id, VG_META_LINK_ID, true);
+		if (!$type || $id <= 0) {
+			return array();
+		}
+
+		return array(
+			array(
+				'type'        => $type,
+				'id'          => $id,
+				'show_button' => true,
+				'label'       => (string) get_post_meta($post_id, VG_META_LINK_LABEL, true),
+			),
+		);
+	}
+
+	/**
+	 * @param array<string, mixed> $raw
+	 * @return array{type:string, id:int, show_button:bool, label:string, title:string, subtitle:string, url:string, type_label:string, status:string}|null
+	 */
+	private static function hydrate_link(array $raw) {
+		$types = self::get_link_types();
+		$type = sanitize_key(isset($raw['type']) ? $raw['type'] : '');
+		$id = (int) (isset($raw['id']) ? $raw['id'] : 0);
+		if (!$type || !array_key_exists($type, $types) || $id <= 0) {
+			return null;
+		}
+
+		$post = get_post($id);
+		if (!$post || $post->post_type !== $type) {
+			return null;
+		}
+
+		$formatted = self::format_linkable_post($post);
+		$show = true;
+		if (array_key_exists('show_button', $raw)) {
+			$show = !in_array($raw['show_button'], array(0, '0', false, 'false', ''), true);
+		}
+
+		return array(
+			'type'        => $type,
+			'id'          => $id,
+			'show_button' => $show,
+			'label'       => sanitize_text_field(isset($raw['label']) ? $raw['label'] : ''),
+			'title'       => $formatted['title'],
+			'subtitle'    => $formatted['subtitle'],
+			'url'         => (string) get_permalink($id),
+			'type_label'  => $types[$type],
+			'status'      => (string) $post->post_status,
+		);
 	}
 
 	public static function get_video_url($post_id) {
@@ -444,63 +600,54 @@ class VG_Repository {
 	}
 
 	public static function get_link_type($post_id) {
+		$links = self::get_links($post_id);
+		if ($links) {
+			return $links[0]['type'];
+		}
+
 		$type = get_post_meta($post_id, VG_META_LINK_TYPE, true);
 		$types = self::get_link_types();
 		return array_key_exists($type, $types) ? $type : '';
 	}
 
 	public static function get_link_id($post_id) {
+		$links = self::get_links($post_id);
+		if ($links) {
+			return (int) $links[0]['id'];
+		}
+
 		return (int) get_post_meta($post_id, VG_META_LINK_ID, true);
 	}
 
 	public static function set_link($post_id, $type, $link_id) {
-		$types = self::get_link_types();
-		$type = sanitize_key($type);
-		$link_id = (int) $link_id;
-
-		if (!$type || !array_key_exists($type, $types) || $link_id <= 0) {
-			delete_post_meta($post_id, VG_META_LINK_TYPE);
-			delete_post_meta($post_id, VG_META_LINK_ID);
-			return;
-		}
-
-		$linked = get_post($link_id);
-		if (!$linked || $linked->post_type !== $type || $linked->post_status !== 'publish') {
-			delete_post_meta($post_id, VG_META_LINK_TYPE);
-			delete_post_meta($post_id, VG_META_LINK_ID);
-			return;
-		}
-
-		update_post_meta($post_id, VG_META_LINK_TYPE, $type);
-		update_post_meta($post_id, VG_META_LINK_ID, $link_id);
+		self::set_links($post_id, array(
+			array(
+				'type'        => $type,
+				'id'          => $link_id,
+				'show_button' => true,
+				'label'       => '',
+			),
+		));
 	}
 
 	public static function get_project_url($post_id) {
-		$type = self::get_link_type($post_id);
-		$id = self::get_link_id($post_id);
-
-		if (!$type || $id <= 0) {
-			return '';
+		foreach (self::get_links($post_id) as $link) {
+			if (!empty($link['show_button']) && $link['status'] === 'publish' && $link['url'] !== '') {
+				return $link['url'];
+			}
 		}
 
-		$linked = get_post($id);
-		if (!$linked || $linked->post_type !== $type || $linked->post_status !== 'publish') {
-			return '';
-		}
-
-		return get_permalink($id);
+		return '';
 	}
 
 	public static function get_linked_post($post_id) {
-		$type = self::get_link_type($post_id);
-		$id = self::get_link_id($post_id);
-
-		if (!$type || $id <= 0) {
+		$links = self::get_links($post_id);
+		if (!$links) {
 			return null;
 		}
 
-		$linked = get_post($id);
-		if (!$linked || $linked->post_type !== $type) {
+		$linked = get_post($links[0]['id']);
+		if (!$linked || $linked->post_type !== $links[0]['type']) {
 			return null;
 		}
 
@@ -802,7 +949,41 @@ class VG_Repository {
 
 		$items = array();
 		foreach ($query->posts as $post) {
-			$items[] = self::format_linkable_post($post);
+			$item = self::format_linkable_post($post);
+			$item['type'] = $type;
+			$item['type_label'] = $types[$type];
+			$items[] = $item;
+		}
+
+		return $items;
+	}
+
+	/**
+	 * @return array<int, array{id:int, title:string, subtitle:string, type:string, type_label:string}>
+	 */
+	public static function get_recent_linkable_posts($type, $limit = 8) {
+		$types = self::get_link_types();
+		if (!array_key_exists($type, $types)) {
+			return array();
+		}
+
+		$posts = get_posts(array(
+			'post_type'              => $type,
+			'post_status'            => 'publish',
+			'posts_per_page'         => min(20, max(1, (int) $limit)),
+			'orderby'                => 'date',
+			'order'                  => 'DESC',
+			'no_found_rows'          => true,
+			'update_post_meta_cache' => false,
+			'update_post_term_cache' => ($type === 'featured_item'),
+		));
+
+		$items = array();
+		foreach ($posts as $post) {
+			$item = self::format_linkable_post($post);
+			$item['type'] = $type;
+			$item['type_label'] = $types[$type];
+			$items[] = $item;
 		}
 
 		return $items;
@@ -829,7 +1010,8 @@ class VG_Repository {
 	}
 
 	public static function format_item(WP_Post $post) {
-		$linked = self::get_linked_post($post->ID);
+		$links = self::get_links($post->ID);
+		$first = $links ? $links[0] : null;
 		$video = self::parse_video_url(self::get_video_url($post->ID));
 		$duration = self::get_duration($post->ID);
 
@@ -844,12 +1026,13 @@ class VG_Repository {
 			'duration'        => $duration,
 			'duration_label'  => self::format_duration($duration),
 			'project_url'     => self::get_project_url($post->ID),
-			'link_type'       => self::get_link_type($post->ID),
-			'link_label'      => self::get_link_type_label(self::get_link_type($post->ID)),
+			'link_type'       => $first ? $first['type'] : '',
+			'link_label'      => $first ? $first['type_label'] : '',
 			'button_label'    => self::get_button_label($post->ID),
-			'linked'          => $linked ? array(
-				'id'    => $linked->ID,
-				'title' => $linked->post_title,
+			'links'           => $links,
+			'linked'          => $first ? array(
+				'id'    => $first['id'],
+				'title' => $first['title'],
 			) : null,
 			'thumbnail'       => self::get_thumbnail_url($post->ID, $video),
 		);

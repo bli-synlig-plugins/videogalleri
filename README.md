@@ -2,7 +2,7 @@
 
 WordPress-plugin for videogalleri med horisontal slider, frittstående videospiller og egne undersider per video. Støtte for YouTube, Vimeo og Kontainer. Videoer kan kobles til prosjekter, sider eller innlegg.
 
-**Versjon:** 1.3.6  
+**Versjon:** 1.3.12  
 **Forfatter:** Benjamin Pedersen
 
 ## Krav
@@ -20,8 +20,8 @@ WordPress-plugin for videogalleri med horisontal slider, frittstående videospil
 ## Admin
 
 - **Videogalleri** i menyen: opprett og rediger videoer (tittel, miniatyrbilde, rekkefølge).
-- **Video**-felt: lim inn YouTube-, Vimeo- eller Kontainer-lenke, eller Kontainer sin iframe- eller video-kode. Varighet og thumbnail hentes automatisk for YouTube og Vimeo. For Kontainer setter du utvalgt bilde selv. **Vis i videogalleri** styrer om videoen vises i listen. **Knappetekst** overstyrer «Les mer» på undersiden.
-- **Knytt til prosjekt**: koble video til side, innlegg eller annet innhold.
+- **Video**-felt: lim inn YouTube-, Vimeo- eller Kontainer-lenke, eller Kontainer sin iframe- eller video-kode. Varighet og thumbnail hentes automatisk for YouTube og Vimeo. For Kontainer setter du utvalgt bilde selv. **Vis i videogalleri** styrer om videoen vises i listen.
+- **Knytt til prosjekt**: koble videoen til ett eller flere prosjekter, sider eller innlegg. Hver kobling kan ha egen knappetekst, eller skjules uten å fjerne koblingen. Tom tekst bruker «Les mer».
 - **Rekkefølge**: egen side for å sortere videoer (drag-and-drop).
 - **Innstillinger**: farger for avspillingsknapp, videoundersider, spiller og lenkeknapp.
 

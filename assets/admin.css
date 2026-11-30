@@ -2,88 +2,196 @@
    Videogalleri – Admin
    ============================================================ */
 
-.vg-link-picker {
-	max-width: 520px;
+.vg-links {
+	max-width: 720px;
 }
 
-.vg-link-picker__search {
-	width: 100%;
-	max-width: 420px;
-	min-height: 36px;
-}
-
-.vg-link-picker__results {
-	margin: 0.5rem 0 0;
-	border: 1px solid #dcdcde;
-	border-radius: 4px;
-	background: #fff;
-	max-width: 420px;
-	max-height: 260px;
-	overflow: auto;
-}
-
-.vg-link-picker__result {
+.vg-links__head {
 	display: flex;
-	flex-direction: column;
-	align-items: flex-start;
-	gap: 0.15rem;
-	width: 100%;
-	text-align: left;
-	padding: 0.55rem 0.75rem;
-	border: 0;
-	border-bottom: 1px solid #f0f0f1;
-	background: transparent;
-	cursor: pointer;
+	align-items: baseline;
+	justify-content: space-between;
+	gap: 12px;
+	margin: 12px 0 8px;
 }
 
-.vg-link-picker__result:hover {
-	background: #f0f6fc;
-}
-
-.vg-link-picker__result-title {
+.vg-links__heading {
 	font-weight: 600;
-	color: #1d2327;
 }
 
-.vg-link-picker__result-sub {
+.vg-links__count {
 	font-size: 12px;
 	color: #646970;
 }
 
-.vg-link-picker__empty {
-	padding: 0.75rem;
-	color: #646970;
-}
-
-.vg-link-picker__selected {
-	display: none;
-	align-items: center;
-	justify-content: space-between;
-	gap: 0.75rem;
-	padding: 0.65rem 0.75rem;
-	border: 1px solid #dcdcde;
-	border-radius: 4px;
-	background: #f6f7f7;
-	max-width: 520px;
-}
-
-.vg-link-picker__selected:not([hidden]) {
-	display: flex;
-}
-
-.vg-link-picker__search-wrap[hidden] {
-	display: none;
-}
-
-.vg-link-picker__selected-body {
+.vg-links__list {
 	display: flex;
 	flex-direction: column;
-	gap: 0.15rem;
+	gap: 10px;
+}
+
+.vg-link-card {
+	padding: 12px 14px;
+	border: 1px solid #dcdcde;
+	border-radius: 8px;
+	background: #f6f7f7;
+}
+
+.vg-link-card__top {
+	display: flex;
+	align-items: flex-start;
+	justify-content: space-between;
+	gap: 12px;
+}
+
+.vg-link-card__meta {
+	display: flex;
+	flex-direction: column;
+	gap: 2px;
 	min-width: 0;
 }
 
-.vg-link-picker__selected-sub {
+.vg-link-card__title {
+	font-size: 14px;
+}
+
+.vg-link-card__sub {
 	font-size: 12px;
+	color: #646970;
+}
+
+.vg-link-card__actions {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	flex-shrink: 0;
+}
+
+.vg-link-card__badge {
+	font-size: 11px;
+	padding: 2px 8px;
+	border-radius: 999px;
+	background: #fff;
+	border: 1px solid #dcdcde;
+	color: #50575e;
+}
+
+.vg-link-card__remove {
+	color: #b32d2e;
+	border-color: #d63638;
+	background: #fff;
+}
+
+.vg-link-card__remove:hover {
+	background: #fcf0f1;
+	border-color: #b32d2e;
+	color: #8a2424;
+}
+
+.vg-link-card__fields {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 12px 16px;
+	margin-top: 12px;
+}
+
+.vg-link-card__check {
+	display: inline-flex;
+	align-items: center;
+	gap: 6px;
+	font-weight: 500;
+}
+
+.vg-link-card__label {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	flex: 1;
+	min-width: 220px;
+}
+
+.vg-link-card__label span {
+	font-size: 13px;
+	color: #50575e;
+	white-space: nowrap;
+}
+
+.vg-link-card__label input {
+	flex: 1;
+	min-width: 0;
+}
+
+.vg-link-card__hint {
+	margin: 8px 0 0;
+}
+
+.vg-links__add {
+	margin-top: 16px;
+	padding-top: 12px;
+	border-top: 1px solid #dcdcde;
+}
+
+.vg-links__add-label {
+	display: block;
+	font-weight: 600;
+	margin-bottom: 8px;
+}
+
+.vg-links__add-row {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 8px;
+}
+
+.vg-links__type {
+	min-width: 140px;
+}
+
+.vg-links__search {
+	flex: 1;
+	min-width: 180px;
+}
+
+.vg-links__results {
+	margin: 8px 0 0;
+	border: 1px solid #dcdcde;
+	border-radius: 6px;
+	background: #fff;
+	max-height: 280px;
+	overflow: auto;
+}
+
+.vg-links__result {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 12px;
+	padding: 8px 12px;
+	border-bottom: 1px solid #f0f0f1;
+}
+
+.vg-links__result:last-child {
+	border-bottom: 0;
+}
+
+.vg-links__result-body {
+	display: flex;
+	flex-direction: column;
+	gap: 2px;
+	min-width: 0;
+}
+
+.vg-links__result-title {
+	font-weight: 600;
+}
+
+.vg-links__result-sub {
+	font-size: 12px;
+	color: #646970;
+}
+
+.vg-links__empty {
+	padding: 0.75rem;
 	color: #646970;
 }
 
