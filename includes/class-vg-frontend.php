@@ -484,16 +484,17 @@ class VG_Frontend {
 
 	private static function render_linked_players(array $style, $video_id = 0) {
 		$post_id = is_singular() ? (int) get_the_ID() : 0;
-		$videos = self::resolve_embed_videos(array(
-			'video_id' => (int) $video_id,
-			'post_id'  => $post_id,
-		));
+		$args = array();
+		if ((int) $video_id > 0) {
+			$args['video_id'] = (int) $video_id;
+		}
+		$videos = VG_Repository::get_by_linked_post($post_id, $args);
 		$empty = array_merge($style, array(
 			'source'        => '',
 			'empty_message' => 'Ingen video er koblet til denne siden.',
 		));
 
-		if ($video_id <= 0 && $videos) {
+		if ((int) $video_id <= 0 && $videos) {
 			$videos = array_slice($videos, 0, 1);
 		}
 

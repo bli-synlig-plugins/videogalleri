@@ -640,26 +640,13 @@ class VG_Repository {
 	}
 
 	/**
-	 * Publiserte videoer til UX Builder-select: id => tittel.
+	 * Videoer knyttet til en side, til UX Builder-select: id => tittel.
 	 *
 	 * @return array<string, string>
 	 */
-	public static function get_published_select_options() {
-		$posts = get_posts(array(
-			'post_type'      => VG_POST_TYPE,
-			'posts_per_page' => -1,
-			'post_status'    => 'publish',
-			'orderby'        => array(
-				'menu_order' => 'ASC',
-				'title'      => 'ASC',
-			),
-		));
-
+	public static function get_published_select_options($linked_id = 0) {
 		$options = array();
-		foreach ($posts as $post) {
-			if (self::parse_video_url(self::get_video_url($post->ID)) === null) {
-				continue;
-			}
+		foreach (self::get_by_linked_post($linked_id) as $post) {
 			$title = trim((string) $post->post_title);
 			$options[(string) $post->ID] = $title !== '' ? $title : ('#' . $post->ID);
 		}

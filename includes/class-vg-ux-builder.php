@@ -70,7 +70,7 @@ class VG_Ux_Builder {
 					'video_id' => array(
 						'type'        => 'select',
 						'heading'     => 'Video',
-						'description' => 'Velg hvilken video som vises. Tomt felt bruker den første videoen koblet til siden.',
+						'description' => 'Listen viser videoer knyttet til denne siden. Tomt felt bruker den første.',
 						'default'     => '',
 						'conditions'  => 'kildetype === "koblet"',
 						'options'     => self::video_select_options(),
@@ -147,8 +147,9 @@ class VG_Ux_Builder {
 		$options = array(
 			'' => 'Første video koblet til siden',
 		);
+		$linked_id = isset($_GET['post']) ? (int) $_GET['post'] : 0;
 
-		foreach (VG_Repository::get_published_select_options() as $id => $title) {
+		foreach (VG_Repository::get_published_select_options($linked_id) as $id => $title) {
 			$options[(string) $id] = $title;
 		}
 
