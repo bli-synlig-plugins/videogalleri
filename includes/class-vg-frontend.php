@@ -711,8 +711,8 @@ class VG_Frontend {
 		?>
 		<button type="button" class="vg-player__poster" aria-label="Spill av">
 			<img src="<?php echo esc_url($url); ?>" alt="">
-			<span class="vg-player__play" aria-hidden="true">
-				<?php echo VG_Icons::play(28, 'vg-player__icon vg-player__icon--play'); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
+			<span class="vg-slider__play" aria-hidden="true">
+				<?php echo VG_Icons::play(26); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
 			</span>
 		</button>
 		<?php

@@ -2,7 +2,7 @@
 
 WordPress-plugin for videogalleri med horisontal slider, frittstående videospiller og egne undersider per video. Støtte for YouTube, Vimeo, Kontainer og direkte videofiler (MP4). Videoer kan kobles til prosjekter, sider eller innlegg.
 
-**Versjon:** 1.5.1  
+**Versjon:** 1.5.2  
 **Forfatter:** Benjamin Pedersen
 
 ## Krav
