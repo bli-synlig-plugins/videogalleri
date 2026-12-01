@@ -2,7 +2,7 @@
 
 WordPress-plugin for videogalleri med horisontal slider, frittstående videospiller og egne undersider per video. Støtte for YouTube, Vimeo, Kontainer og direkte videofiler (MP4). Videoer kan kobles til prosjekter, sider eller innlegg.
 
-**Versjon:** 1.5.0  
+**Versjon:** 1.5.1  
 **Forfatter:** Benjamin Pedersen
 
 ## Krav
@@ -21,7 +21,7 @@ WordPress-plugin for videogalleri med horisontal slider, frittstående videospil
 
 - **Videogalleri** i menyen: opprett og rediger videoer i samme Motion-skall som Innstillinger. Sidebar med **Legg til ny video** og **Innstillinger**.
 - Tittel og WordPress-permalenke under tittelen. Slug kan redigeres og lagres.
-- **Video**-felt: lim inn YouTube-, Vimeo- eller Kontainer-lenke, Kontainer sin iframe- eller video-kode, eller en direkte lenke til en videofil (MP4, WebM, MOV). Varighet og thumbnail hentes automatisk for YouTube og Vimeo. For Kontainer og opplastede filer setter du utvalgt bilde selv. Utvalgt bilde vises som forhåndsvisning på MP4 og Kontainer. Varighet hentes fra mediebiblioteket når filen ligger der. **Vis i videogalleri** styrer om videoen vises i listen.
+- **Video**-felt: lim inn YouTube-, Vimeo- eller Kontainer-lenke, Kontainer sin iframe- eller video-kode, eller en direkte lenke til en videofil (MP4, WebM, MOV). Varighet og thumbnail hentes automatisk for YouTube og Vimeo. For Kontainer og opplastede filer setter du utvalgt bilde selv. Utvalgt bilde vises som cover på MP4 og Kontainer. Spilleren forhåndslaster videoen, viser en spinner mens den venter, og har jevn progress-bar. Varighet hentes fra mediebiblioteket når filen ligger der. **Vis i videogalleri** styrer om videoen vises i listen.
 - **Koblet innhold**: koble videoen til ett eller flere prosjekter, sider eller innlegg. Hver kobling kan ha egen knappetekst, eller skjules uten å fjerne koblingen. Tom tekst bruker «Les mer».
 - **Rekkefølge**: egen side for å sortere videoer (drag-and-drop).
 - **Innstillinger**: farger for avspillingsknapp, videoundersider, spiller og lenkeknapp.
