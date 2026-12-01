@@ -3,14 +3,14 @@
  * Plugin Name: Videogalleri
  * Plugin URI: https://wordpress-plugins-docs.vercel.app/plugins/videogalleri
  * Description: Videogalleri med horisontal slider, frittstående videospiller og egne undersider per video. YouTube, Vimeo, Kontainer og videofiler med kobling til prosjekter.
- * Version: 1.4.0
+ * Version: 1.5.0
  * Author: Benjamin
  * Text Domain: videogalleri
  */
 
 if (!defined('ABSPATH')) exit;
 
-define('VG_VERSION', '1.4.0');
+define('VG_VERSION', '1.5.0');
 define('VG_PLUGIN_FILE', __FILE__);
 define('VG_PLUGIN_DIR', plugin_dir_path(__FILE__));
 define('VG_PLUGIN_URL', plugin_dir_url(__FILE__));
@@ -31,6 +31,7 @@ require_once VG_PLUGIN_DIR . 'includes/class-vg-repository.php';
 require_once VG_PLUGIN_DIR . 'includes/class-vg-icons.php';
 require_once VG_PLUGIN_DIR . 'includes/class-vg-settings.php';
 require_once VG_PLUGIN_DIR . 'includes/class-vg-admin.php';
+require_once VG_PLUGIN_DIR . 'includes/class-vg-editor.php';
 require_once VG_PLUGIN_DIR . 'includes/class-vg-frontend.php';
 require_once VG_PLUGIN_DIR . 'includes/class-vg-templates.php';
 require_once VG_PLUGIN_DIR . 'includes/class-vg-ux-builder.php';

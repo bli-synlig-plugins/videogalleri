@@ -15,11 +15,16 @@
 		var list = root.querySelector('[data-vg-links-list]');
 		var countEl = root.querySelector('[data-vg-links-count]');
 		var typeSelect = root.querySelector('[data-vg-links-type]');
+		var typeTabs = root.querySelectorAll('.vg-seg [data-value]');
 		var search = root.querySelector('[data-vg-links-search]');
 		var hint = root.querySelector('[data-vg-links-hint]');
 		var results = root.querySelector('[data-vg-links-results]');
 		var template = document.getElementById('vg-link-card-template');
 		var searchTimer = null;
+
+		function currentType() {
+			return typeSelect ? typeSelect.value : 'page';
+		}
 
 		function linkedIds() {
 			return Array.prototype.map.call(list.querySelectorAll('[data-vg-link-card]'), function (card) {
@@ -48,7 +53,7 @@
 
 			var node = template.content.firstElementChild.cloneNode(true);
 			node.setAttribute('data-id', String(item.id));
-			node.querySelector('[data-vg-link-type]').value = item.type || typeSelect.value;
+			node.querySelector('[data-vg-link-type]').value = item.type || currentType();
 			node.querySelector('[data-vg-link-id]').value = String(item.id);
 			node.querySelector('[data-vg-link-title]').textContent = item.title || '';
 			var sub = node.querySelector('[data-vg-link-sub]');
@@ -102,7 +107,7 @@
 
 				var btn = document.createElement('button');
 				btn.type = 'button';
-				btn.className = 'button';
+				btn.className = 'vg-btn';
 				btn.textContent = cfg.i18n.add;
 				btn.addEventListener('click', function () {
 					addLink(item);
@@ -117,7 +122,7 @@
 		}
 
 		function runSearch() {
-			var type = typeSelect.value;
+			var type = currentType();
 			if (!type) {
 				return;
 			}
@@ -155,9 +160,17 @@
 			}
 		});
 
-		typeSelect.addEventListener('change', function () {
-			search.value = '';
-			runSearch();
+		Array.prototype.forEach.call(typeTabs, function (tab) {
+			tab.addEventListener('click', function () {
+				Array.prototype.forEach.call(typeTabs, function (other) {
+					other.setAttribute('aria-pressed', other === tab ? 'true' : 'false');
+				});
+				if (typeSelect) {
+					typeSelect.value = tab.getAttribute('data-value') || 'page';
+				}
+				search.value = '';
+				runSearch();
+			});
 		});
 
 		search.addEventListener('input', function () {

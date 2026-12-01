@@ -69,9 +69,11 @@
 	overflow-x: auto;
 }
 
-.vg-admin .vg-nav button {
+.vg-admin .vg-nav button,
+.vg-nav a {
 	appearance: none;
 	cursor: pointer;
+	display: block;
 	padding: 9px 12px;
 	border-radius: 9px;
 	border: 0;
@@ -81,19 +83,23 @@
 	font-size: 14px;
 	white-space: nowrap;
 	text-align: left;
+	text-decoration: none;
 }
 
-.vg-nav button:hover {
+.vg-nav button:hover,
+.vg-nav a:hover {
 	background: #e9ebf1;
 	color: var(--vg-ink);
 }
 
-.vg-nav button[aria-selected="true"] {
+.vg-nav button[aria-selected="true"],
+.vg-nav a[aria-current="page"] {
 	background: var(--vg-ink);
 	color: #fff;
 }
 
-.vg-nav button:focus-visible {
+.vg-nav button:focus-visible,
+.vg-nav a:focus-visible {
 	outline: 2px solid var(--vg-acc);
 	outline-offset: 2px;
 }
@@ -348,7 +354,8 @@
 		overflow: visible;
 	}
 
-	.vg-nav button {
+	.vg-nav button,
+	.vg-nav a {
 		width: 100%;
 	}
 }

@@ -8,6 +8,7 @@ class VG_Plugin {
 		VG_CPT::init();
 		VG_Settings::init();
 		VG_Admin::init();
+		VG_Editor::init();
 		VG_Frontend::init();
 		VG_Templates::init();
 		VG_Ux_Builder::init();

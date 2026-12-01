@@ -387,6 +387,7 @@ class VG_Frontend {
 		<article class="vg-single">
 			<?php echo self::render_player(array(
 				'source'   => isset($item['video_url']) ? $item['video_url'] : '',
+				'poster'   => isset($item['thumbnail']) ? $item['thumbnail'] : '',
 				'radius'   => VG_Settings::get_player_radius(),
 				'color'    => VG_Settings::get(VG_Settings::OPTION_PLAYER_COLOR),
 				'autoplay' => false,
@@ -520,6 +521,7 @@ class VG_Frontend {
 
 		return self::render_player(array_merge($style, array(
 			'source' => $item['video_url'],
+			'poster' => isset($item['thumbnail']) ? $item['thumbnail'] : '',
 		)));
 	}
 
@@ -562,6 +564,9 @@ class VG_Frontend {
 		$is_iframe = $video && !$is_file;
 		$autoplay = $config['autoplay'];
 		$muted = $config['muted'] || $autoplay;
+		$poster = !empty($config['poster']) ? (string) $config['poster'] : '';
+		$provider = ($video && isset($video['provider'])) ? $video['provider'] : '';
+		$iframe_poster = $is_iframe && $provider === 'kontainer' && $poster !== '' && !$autoplay;
 
 		$classes = array('vg-player');
 		if ($is_file) {
@@ -602,7 +607,8 @@ class VG_Frontend {
 						class="vg-player__media"
 						src="<?php echo esc_url($video['embed_url']); ?>"
 						playsinline
-						preload="metadata"
+						preload="<?php echo $poster !== '' ? 'none' : 'metadata'; ?>"
+						<?php echo $poster !== '' ? 'poster="' . esc_url($poster) . '"' : ''; ?>
 						<?php echo $autoplay ? 'autoplay' : ''; ?>
 						<?php echo $muted ? 'muted' : ''; ?>
 						<?php echo $config['loop'] ? 'loop' : ''; ?>
@@ -618,6 +624,7 @@ class VG_Frontend {
 						allowfullscreen
 						loading="lazy"
 					></iframe>
+					<?php echo $iframe_poster ? self::render_poster_cover($poster) : ''; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
 				<?php else : ?>
 					<p class="vg-player__message" id="<?php echo esc_attr($label_id); ?>"><?php echo esc_html($message); ?></p>
 					<?php echo self::render_player_bar(true); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
@@ -663,6 +670,9 @@ class VG_Frontend {
 
 	private static function render_video_player(array $item, $wrapper_class = 'vg-single__video') {
 		$kind = isset($item['video']['kind']) ? $item['video']['kind'] : 'iframe';
+		$provider = isset($item['video']['provider']) ? $item['video']['provider'] : '';
+		$poster = !empty($item['thumbnail']) ? (string) $item['thumbnail'] : '';
+		$iframe_poster = $kind !== 'file' && $provider === 'kontainer' && $poster !== '';
 		ob_start();
 		?>
 		<div class="<?php echo esc_attr($wrapper_class); ?>">
@@ -675,7 +685,8 @@ class VG_Frontend {
 						src="<?php echo esc_url($item['video']['embed_url']); ?>"
 						controls
 						playsinline
-						preload="metadata"
+						preload="<?php echo $poster !== '' ? 'none' : 'metadata'; ?>"
+						<?php echo $poster !== '' ? 'poster="' . esc_url($poster) . '"' : ''; ?>
 					></video>
 				<?php else : ?>
 					<iframe
@@ -685,9 +696,23 @@ class VG_Frontend {
 						allowfullscreen
 						loading="lazy"
 					></iframe>
+					<?php echo $iframe_poster ? self::render_poster_cover($poster) : ''; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
 				<?php endif; ?>
 			</div>
 		</div>
+		<?php
+		return ob_get_clean();
+	}
+
+	private static function render_poster_cover($url) {
+		ob_start();
+		?>
+		<button type="button" class="vg-player__poster" aria-label="Spill av">
+			<img src="<?php echo esc_url($url); ?>" alt="">
+			<span class="vg-player__poster-play" aria-hidden="true">
+				<?php echo VG_Icons::play(28, 'vg-player__poster-icon'); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
+			</span>
+		</button>
 		<?php
 		return ob_get_clean();
 	}

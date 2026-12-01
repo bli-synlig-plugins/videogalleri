@@ -540,9 +540,20 @@
 		paintTime();
 	}
 
+	function initPosterCover(button) {
+		if (button.getAttribute('data-vg-ready') === '1') {
+			return;
+		}
+		button.setAttribute('data-vg-ready', '1');
+		button.addEventListener('click', function () {
+			button.hidden = true;
+		});
+	}
+
 	function boot() {
 		document.querySelectorAll('.vg-slider').forEach(initSlider);
 		document.querySelectorAll('.vg-player--file').forEach(initPlayer);
+		document.querySelectorAll('.vg-player__poster').forEach(initPosterCover);
 	}
 
 	if (document.readyState === 'loading') {

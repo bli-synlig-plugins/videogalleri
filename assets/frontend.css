@@ -267,6 +267,10 @@ button.vg-slider__nav:disabled {
 	border: 0;
 }
 
+.vg-single__video-inner .vg-player__poster {
+	border-radius: inherit;
+}
+
 .vg-single__title {
 	margin: 0 0 0.75rem;
 	font-size: clamp(1.5rem, 2.5vw, 2rem);
@@ -384,6 +388,52 @@ button.vg-slider__nav:disabled {
 	border: 0;
 	background: #000;
 	object-fit: contain;
+}
+
+.vg-player__poster {
+	position: absolute;
+	inset: 0;
+	z-index: 4;
+	display: block;
+	width: 100%;
+	height: 100%;
+	padding: 0;
+	border: 0;
+	cursor: pointer;
+	background: #000;
+}
+
+.vg-player__poster img {
+	display: block;
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+}
+
+.vg-player__poster-play {
+	position: absolute;
+	left: 50%;
+	top: 50%;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	width: 64px;
+	height: 64px;
+	transform: translate(-50%, -50%);
+	border-radius: 50%;
+	background: rgba(0, 0, 0, 0.55);
+	color: #fff;
+	pointer-events: none;
+}
+
+.vg-player__poster-icon {
+	display: block;
+	margin-left: 3px;
+	fill: currentColor;
+}
+
+.vg-player__poster[hidden] {
+	display: none;
 }
 
 .vg-player__message {

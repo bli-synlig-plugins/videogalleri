@@ -5,7 +5,6 @@ if (!defined('ABSPATH')) exit;
 class VG_Admin {
 
 	public static function init() {
-		add_action('add_meta_boxes', array(__CLASS__, 'register_meta_boxes'));
 		add_action('save_post_' . VG_POST_TYPE, array(__CLASS__, 'save_video'), 10, 2);
 		add_action('admin_enqueue_scripts', array(__CLASS__, 'enqueue_assets'));
 		add_action('admin_menu', array(__CLASS__, 'register_order_page'));
@@ -21,173 +20,48 @@ class VG_Admin {
 			return;
 		}
 
-		$is_edit_screen = in_array($hook, array('post.php', 'post-new.php'), true) && $screen->post_type === VG_POST_TYPE;
-		$is_order_page  = $hook === VG_POST_TYPE . '_page_vg-rekkefolge';
-
-		if (!$is_edit_screen && !$is_order_page) {
+		$is_order_page = $hook === VG_POST_TYPE . '_page_vg-rekkefolge';
+		if (!$is_order_page) {
 			return;
 		}
 
 		wp_enqueue_style(
-			'vg-admin',
-			VG_PLUGIN_URL . 'assets/admin.css',
+			'vg-admin-settings',
+			VG_PLUGIN_URL . 'assets/admin-settings.css',
 			array(),
 			VG_VERSION
 		);
-
-		if ($is_edit_screen) {
-			wp_enqueue_script(
-				'vg-admin',
-				VG_PLUGIN_URL . 'assets/admin.js',
-				array('jquery'),
-				VG_VERSION,
-				true
-			);
-			wp_localize_script('vg-admin', 'vgAdmin', array(
-				'ajaxUrl' => admin_url('admin-ajax.php'),
-				'nonce'   => wp_create_nonce('vg_admin'),
-				'i18n'    => array(
-					'noResults' => 'Ingen treff. Prøv et annet søkeord.',
-					'loadError' => 'Kunne ikke søke. Prøv igjen.',
-					'add'       => 'Legg til',
-					'oneLink'   => '1 kobling',
-					'nLinks'    => '%d koblinger',
-				),
-			));
-		}
-
-		if ($is_order_page) {
-			wp_enqueue_script(
-				'vg-admin-order',
-				VG_PLUGIN_URL . 'assets/admin.js',
-				array('jquery', 'jquery-ui-sortable'),
-				VG_VERSION,
-				true
-			);
-			wp_localize_script('vg-admin-order', 'vgOrder', array(
-				'ajaxUrl' => admin_url('admin-ajax.php'),
-				'nonce'   => wp_create_nonce('vg_save_order'),
-				'i18n'    => array(
-					'saving' => 'Lagrer…',
-					'saved'  => 'Rekkefølge lagret.',
-					'error'  => 'Kunne ikke lagre.',
-				),
-			));
-		}
-	}
-
-	public static function register_meta_boxes() {
-		add_meta_box(
-			'vg_video_meta',
-			'Video',
-			array(__CLASS__, 'render_video_metabox'),
-			VG_POST_TYPE,
-			'normal',
-			'high'
+		wp_enqueue_style(
+			'vg-admin',
+			VG_PLUGIN_URL . 'assets/admin.css',
+			array('vg-admin-settings'),
+			VG_VERSION
 		);
 
-		add_meta_box(
-			'vg_link_meta',
-			'Knytt til prosjekt',
-			array(__CLASS__, 'render_link_metabox'),
-			VG_POST_TYPE,
-			'normal',
-			'default'
+		wp_enqueue_script(
+			'vg-admin-order',
+			VG_PLUGIN_URL . 'assets/admin.js',
+			array('jquery', 'jquery-ui-sortable'),
+			VG_VERSION,
+			true
 		);
+		wp_localize_script('vg-admin-order', 'vgOrder', array(
+			'ajaxUrl' => admin_url('admin-ajax.php'),
+			'nonce'   => wp_create_nonce('vg_save_order'),
+			'i18n'    => array(
+				'saving' => 'Lagrer…',
+				'saved'  => 'Rekkefølge lagret.',
+				'error'  => 'Kunne ikke lagre.',
+			),
+		));
 	}
 
-	public static function render_video_metabox($post) {
-		wp_nonce_field('vg_save_video', 'vg_video_nonce');
-
-		$info = VG_Repository::get_info($post->ID);
-		$url = VG_Repository::get_video_url($post->ID);
-		$video = VG_Repository::parse_video_url($url);
-		$duration = VG_Repository::format_duration(VG_Repository::get_duration($post->ID));
-		$in_gallery = VG_Repository::is_in_gallery($post->ID);
-		?>
-		<p class="description" style="margin-top:0;">
-			Lim inn en YouTube-, Vimeo- eller Kontainer-lenke, Kontainer sin iframe- eller video-kode, eller en direkte lenke til en videofil (MP4, WebM, MOV).
-			Varighet og thumbnail hentes automatisk for YouTube og Vimeo.
-			For Kontainer og opplastede filer setter du utvalgt bilde selv. Varighet hentes fra mediebiblioteket når filen ligger der.
-		</p>
-		<table class="form-table" role="presentation">
-			<tr>
-				<th scope="row"><label for="vg_video_url">Videolenke</label></th>
-				<td>
-					<input
-						type="text"
-						name="vg_video_url"
-						id="vg_video_url"
-						class="large-text"
-						value="<?php echo esc_attr($url); ?>"
-						placeholder="https://www.youtube.com/watch?v=…"
-					>
-					<?php if ($duration !== '') : ?>
-						<p class="description">Varighet: <?php echo esc_html($duration); ?></p>
-					<?php elseif ($video && $video['provider'] === 'kontainer') : ?>
-						<p class="description">Varighet hentes ikke fra Kontainer. Sett utvalgt bilde som thumbnail.</p>
-					<?php elseif ($video && $video['provider'] === 'file') : ?>
-						<p class="description">Varighet hentes fra mediebiblioteket når filen er lastet opp på nettstedet. Sett utvalgt bilde som thumbnail.</p>
-					<?php elseif ($video) : ?>
-						<p class="description">Varighet ble ikke hentet. Lagre på nytt, eller sjekk at Vimeo-lenken er offentlig/embargbar.</p>
-					<?php endif; ?>
-					<?php if ($post->post_status === 'publish') : ?>
-						<p class="description">
-							<a href="<?php echo esc_url(get_permalink($post)); ?>" target="_blank" rel="noopener noreferrer">
-								Vis videounderside ↗
-							</a>
-						</p>
-					<?php endif; ?>
-				</td>
-			</tr>
-			<tr>
-				<th scope="row"><label for="vg_info">Kort info</label></th>
-				<td>
-					<textarea
-						name="vg_info"
-						id="vg_info"
-						class="large-text"
-						rows="3"
-						placeholder="Kort beskrivelse som vises under videoen…"
-					><?php echo esc_textarea($info); ?></textarea>
-				</td>
-			</tr>
-			<tr>
-				<th scope="row">Galleri</th>
-				<td>
-					<label for="vg_in_gallery">
-						<input
-							type="checkbox"
-							name="vg_in_gallery"
-							id="vg_in_gallery"
-							value="1"
-							<?php checked($in_gallery); ?>
-						>
-						Vis i videogalleri
-					</label>
-					<p class="description">Vises i UX-elementet Videogalleri og i «Se flere videoer».</p>
-				</td>
-			</tr>
-		</table>
-		<?php
-	}
-
-	public static function render_link_metabox($post) {
+	public static function render_links_panel($post) {
 		$links = VG_Repository::get_links($post->ID);
 		$count = count($links);
-		$types = VG_Repository::get_link_types();
 		?>
 		<div class="vg-links" data-vg-links>
-			<p class="description" style="margin-top:0;">
-				Koble videoen til ett eller flere prosjekter, sider eller blogginnlegg.
-				Hver kobling kan ha egen knapp på videosiden.
-				For å vise videoen i innholdet, bruk shortcoden
-				<code>[videogalleri_video]</code>
-				på siden eller i innlegget.
-			</p>
-
 			<div class="vg-links__head">
-				<span class="vg-links__heading">Koblet innhold</span>
 				<span class="vg-links__count" data-vg-links-count><?php echo esc_html(self::links_count_label($count)); ?></span>
 			</div>
 
@@ -198,23 +72,38 @@ class VG_Admin {
 			</div>
 
 			<div class="vg-links__add">
-				<label class="vg-links__add-label" for="vg_links_type">Legg til innhold</label>
-				<div class="vg-links__add-row">
-					<select id="vg_links_type" class="vg-links__type" data-vg-links-type>
-						<?php foreach ($types as $value => $label) : ?>
-							<option value="<?php echo esc_attr($value); ?>"><?php echo esc_html($label); ?></option>
-						<?php endforeach; ?>
-					</select>
-					<input
-						type="search"
-						id="vg_links_search"
-						class="vg-links__search"
-						placeholder="Søk etter tittel…"
-						data-vg-links-search
-						autocomplete="off"
-					>
+				<span class="vg-links__add-label">Legg til innhold</span>
+				<input type="hidden" data-vg-links-type value="page">
+				<div class="vg-seg" role="tablist" aria-label="Innholdstype">
+					<?php
+					$tabs = array(
+						'page'          => 'Side',
+						'post'          => 'Innlegg',
+						'featured_item' => 'Prosjekt',
+					);
+					$first = true;
+					foreach ($tabs as $value => $label) :
+						?>
+						<button
+							type="button"
+							role="tab"
+							data-value="<?php echo esc_attr($value); ?>"
+							aria-pressed="<?php echo $first ? 'true' : 'false'; ?>"
+						><?php echo esc_html($label); ?></button>
+						<?php
+						$first = false;
+					endforeach;
+					?>
 				</div>
-				<p class="description" data-vg-links-hint>Skriv minst 2 tegn, eller velg fra listen.</p>
+				<input
+					type="search"
+					id="vg_links_search"
+					class="vg-input vg-links__search"
+					placeholder="Søk etter tittel…"
+					data-vg-links-search
+					autocomplete="off"
+				>
+				<p class="vg-h" data-vg-links-hint>Skriv minst 2 tegn, eller velg fra listen.</p>
 				<div class="vg-links__results" data-vg-links-results hidden></div>
 			</div>
 		</div>
@@ -254,26 +143,29 @@ class VG_Admin {
 				</div>
 				<div class="vg-link-card__actions">
 					<span class="vg-link-card__badge" data-vg-link-badge><?php echo esc_html($link['type_label']); ?></span>
-					<button type="button" class="button vg-link-card__remove" data-vg-link-remove>Fjern</button>
+					<button type="button" class="vg-btn vg-link-card__remove" data-vg-link-remove>Fjern</button>
 				</div>
 			</div>
 			<div class="vg-link-card__fields">
-				<label class="vg-link-card__check">
+				<div class="vg-row is-toggle">
+					<span class="vg-t">Vis knapp</span>
 					<input type="hidden" name="vg_links[<?php echo esc_attr((string) $index); ?>][show_button]" value="0">
-					<input type="checkbox" name="vg_links[<?php echo esc_attr((string) $index); ?>][show_button]" value="1" <?php checked($show); ?>>
-					Vis knapp
-				</label>
+					<label class="vg-switch">
+						<input type="checkbox" name="vg_links[<?php echo esc_attr((string) $index); ?>][show_button]" value="1" <?php checked($show); ?>>
+						<i></i>
+					</label>
+				</div>
 				<label class="vg-link-card__label">
 					<span>Knappetekst</span>
 					<input
 						type="text"
+						class="vg-input"
 						name="vg_links[<?php echo esc_attr((string) $index); ?>][label]"
 						value="<?php echo esc_attr($link['label']); ?>"
 						placeholder="Les mer"
 					>
 				</label>
 			</div>
-			<p class="description vg-link-card__hint">Tom knappetekst bruker «Les mer». Skjult knapp beholder koblingen, men vises ikke.</p>
 		</article>
 		<?php
 	}
@@ -328,6 +220,28 @@ class VG_Admin {
 		));
 	}
 
+	public static function render_nav($current = '') {
+		$items = array(
+			'new' => array(
+				'label' => 'Legg til ny video',
+				'url'   => admin_url('post-new.php?post_type=' . VG_POST_TYPE),
+			),
+		);
+		if (current_user_can('manage_options')) {
+			$items['settings'] = array(
+				'label' => 'Innstillinger',
+				'url'   => admin_url('edit.php?post_type=' . VG_POST_TYPE . '&page=vg-innstillinger'),
+			);
+		}
+
+		echo '<nav class="vg-nav" aria-label="Videogalleri">';
+		foreach ($items as $id => $item) {
+			$current_attr = ($id === $current) ? ' aria-current="page"' : '';
+			echo '<a href="' . esc_url($item['url']) . '"' . $current_attr . '>' . esc_html($item['label']) . '</a>';
+		}
+		echo '</nav>';
+	}
+
 	public static function register_order_page() {
 		add_submenu_page(
 			'edit.php?post_type=' . VG_POST_TYPE,
@@ -360,19 +274,26 @@ class VG_Admin {
 
 		$posts = VG_Repository::get_all_for_order();
 		?>
-		<div class="wrap vg-order-wrap">
-			<h1>Rekkefølge i videogalleri</h1>
-
+		<div class="wrap vg-admin vg-order-wrap">
+			<div class="vg-app">
+				<header class="vg-top">
+					<div>
+						<h1>Rekkefølge</h1>
+						<p>Dra radene i den rekkefølgen du vil vise dem i galleriet.</p>
+					</div>
+					<span class="vg-pill">v<?php echo esc_html(VG_VERSION); ?></span>
+				</header>
+				<?php self::render_nav(); ?>
+				<main class="vg-main">
+					<section class="vg-card">
 			<?php if (empty($posts)) : ?>
-				<p>Ingen videoer ennå.</p>
+				<p class="vg-sub">Ingen videoer ennå.</p>
 			<?php else : ?>
 				<div class="vg-order-bar">
-					<p class="vg-order-intro">
-						Dra radene i den rekkefølgen du vil vise dem i galleriet.
-					</p>
+					<p class="vg-order-intro">Rekkefølgen gjelder UX-elementet Videogalleri og «Se flere videoer».</p>
 					<div class="vg-order-actions">
 						<span id="vg-order-status" class="vg-order-status" aria-live="polite"></span>
-						<button type="button" id="vg-order-save" class="button button-primary" disabled>
+						<button type="button" id="vg-order-save" class="vg-btn is-primary" disabled>
 							Lagre rekkefølge
 						</button>
 					</div>
@@ -429,6 +350,9 @@ class VG_Admin {
 					<?php endforeach; ?>
 				</ul>
 			<?php endif; ?>
+					</section>
+				</main>
+			</div>
 		</div>
 		<?php
 	}

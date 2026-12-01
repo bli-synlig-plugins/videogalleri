@@ -18,7 +18,16 @@ class VG_Repository {
 	}
 
 	public static function get_info($post_id) {
-		return (string) get_post_meta($post_id, VG_META_INFO, true);
+		$value = get_post_meta($post_id, VG_META_INFO, true);
+		if (!is_string($value)) {
+			return '';
+		}
+		$value = trim($value);
+		if ($value === '' || $value === '[object Object]' || strcasecmp($value, 'Array') === 0) {
+			return '';
+		}
+
+		return $value;
 	}
 
 	public static function set_info($post_id, $info) {
