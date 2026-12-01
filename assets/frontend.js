@@ -123,6 +123,9 @@
 		var mute = bar.querySelector('.vg-player__mute');
 		var level = bar.querySelector('.vg-player__level');
 		var full = bar.querySelector('.vg-player__full');
+		var preview = bar.querySelector('.vg-player__preview');
+		var previewFrame = preview ? preview.querySelector('.vg-player__preview-frame') : null;
+		var previewTime = preview ? preview.querySelector('.vg-player__preview-time') : null;
 		var message = root.querySelector('.vg-player__message');
 		var dragging = false;
 		var pointerInside = false;
@@ -265,6 +268,111 @@
 			});
 		}
 
+		function bindSeekPreview() {
+			var ghost = null;
+			var previewTimer = null;
+			var lastPreviewT = -1;
+			var frameOk = true;
+
+			function ghostVideo() {
+				if (ghost) {
+					return ghost;
+				}
+				ghost = document.createElement('video');
+				ghost.muted = true;
+				ghost.preload = 'metadata';
+				ghost.playsInline = true;
+				ghost.setAttribute('playsinline', '');
+				ghost.src = media.currentSrc || media.src;
+				ghost.addEventListener('seeked', function () {
+					if (!previewFrame || !frameOk) {
+						return;
+					}
+					try {
+						var ctx = previewFrame.getContext('2d');
+						ctx.drawImage(ghost, 0, 0, previewFrame.width, previewFrame.height);
+						preview.classList.remove('is-time-only');
+					} catch (err) {
+						frameOk = false;
+						preview.classList.add('is-time-only');
+					}
+				});
+				return ghost;
+			}
+
+			function seekRatio(clientX) {
+				var rect = seek.getBoundingClientRect();
+				if (rect.width <= 0) {
+					return 0;
+				}
+				return Math.min(1, Math.max(0, (clientX - rect.left) / rect.width));
+			}
+
+			function placePreview(clientX) {
+				var barRect = bar.getBoundingClientRect();
+				var x = clientX - barRect.left;
+				var half = preview.offsetWidth / 2;
+				var min = half + 8;
+				var max = barRect.width - half - 8;
+				if (max < min) {
+					x = barRect.width / 2;
+				} else {
+					x = Math.min(max, Math.max(min, x));
+				}
+				preview.style.left = x + 'px';
+			}
+
+			function showSeekPreview(clientX) {
+				var duration = media.duration || 0;
+				if (duration <= 0) {
+					return;
+				}
+				var t = seekRatio(clientX) * duration;
+				if (previewTime) {
+					previewTime.textContent = formatTime(t);
+				}
+				preview.classList.add('is-visible');
+				placePreview(clientX);
+				if (!frameOk) {
+					preview.classList.add('is-time-only');
+					return;
+				}
+				window.clearTimeout(previewTimer);
+				previewTimer = window.setTimeout(function () {
+					if (Math.abs(t - lastPreviewT) < 0.15) {
+						return;
+					}
+					lastPreviewT = t;
+					try {
+						ghostVideo().currentTime = t;
+					} catch (err) {
+						frameOk = false;
+						preview.classList.add('is-time-only');
+					}
+				}, 80);
+			}
+
+			function hideSeekPreview() {
+				preview.classList.remove('is-visible');
+				window.clearTimeout(previewTimer);
+			}
+
+			media.addEventListener('loadedmetadata', function () {
+				if (ghost) {
+					ghost.src = media.currentSrc || media.src;
+					lastPreviewT = -1;
+				}
+			});
+
+			seek.addEventListener('pointermove', function (event) {
+				showSeekPreview(event.clientX);
+			});
+			seek.addEventListener('pointerenter', function (event) {
+				showSeekPreview(event.clientX);
+			});
+			seek.addEventListener('pointerleave', hideSeekPreview);
+		}
+
 		if (seek) {
 			watchDrag(seek);
 			seek.addEventListener('input', function () {
@@ -275,6 +383,9 @@
 					media.currentTime = ratio * duration;
 				}
 			});
+			if (!coarse && preview) {
+				bindSeekPreview();
+			}
 		}
 
 		if (play) {

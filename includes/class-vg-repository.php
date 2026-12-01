@@ -375,6 +375,11 @@ class VG_Repository {
 			return;
 		}
 
+		if ($video && $video['provider'] === 'file') {
+			self::sync_file_video_meta($post_id, $url, $video, $context);
+			return;
+		}
+
 		$oembed = self::fetch_oembed_data($url, $video);
 
 		if ($oembed) {
@@ -700,7 +705,14 @@ class VG_Repository {
 			return $kontainer;
 		}
 
-		return null;
+		return self::parse_file_url($url);
+	}
+
+	/**
+	 * @return string[]
+	 */
+	private static function video_file_extensions() {
+		return array('mp4', 'webm', 'm3u8', 'mov', 'ogv');
 	}
 
 	/**
@@ -728,7 +740,7 @@ class VG_Repository {
 		$id = $segments ? (string) end($segments) : $host;
 
 		$extension = strtolower(pathinfo($id, PATHINFO_EXTENSION));
-		$kind = in_array($extension, array('mp4', 'webm', 'm3u8', 'mov', 'ogv'), true) ? 'file' : 'iframe';
+		$kind = in_array($extension, self::video_file_extensions(), true) ? 'file' : 'iframe';
 
 		return array(
 			'provider'  => 'kontainer',
@@ -736,6 +748,93 @@ class VG_Repository {
 			'embed_url' => $url,
 			'kind'      => $kind,
 		);
+	}
+
+	/**
+	 * @return array{provider:string, id:string, embed_url:string, kind:string}|null
+	 */
+	private static function parse_file_url($url) {
+		$url = trim((string) $url);
+		if ($url === '') {
+			return null;
+		}
+
+		if (isset($url[0]) && $url[0] === '/') {
+			$url = home_url($url);
+		}
+
+		$parts = wp_parse_url($url);
+		if (!is_array($parts) || empty($parts['scheme']) || empty($parts['host']) || empty($parts['path'])) {
+			return null;
+		}
+
+		$scheme = strtolower((string) $parts['scheme']);
+		if (!in_array($scheme, array('http', 'https'), true)) {
+			return null;
+		}
+
+		$extension = strtolower(pathinfo((string) $parts['path'], PATHINFO_EXTENSION));
+		if (!in_array($extension, self::video_file_extensions(), true)) {
+			return null;
+		}
+
+		return array(
+			'provider'  => 'file',
+			'id'        => basename((string) $parts['path']),
+			'embed_url' => $url,
+			'kind'      => 'file',
+		);
+	}
+
+	/**
+	 * @param array{embed_url?:string} $video
+	 * @param array{width?:float, height?:float, keep_aspect_ratio?:bool} $context
+	 */
+	private static function sync_file_video_meta($post_id, $url, array $video, array $context) {
+		$attachment_id = self::attachment_id_from_video_url($url, $video);
+		$meta = $attachment_id ? wp_get_attachment_metadata($attachment_id) : false;
+		$meta = is_array($meta) ? $meta : array();
+
+		$duration = isset($meta['length']) ? (int) $meta['length'] : 0;
+		self::set_duration($post_id, $duration);
+
+		$width = isset($context['width']) ? (float) $context['width'] : 0;
+		$height = isset($context['height']) ? (float) $context['height'] : 0;
+		if ($width <= 0 && !empty($meta['width'])) {
+			$width = (float) $meta['width'];
+		}
+		if ($height <= 0 && !empty($meta['height'])) {
+			$height = (float) $meta['height'];
+		}
+
+		if ($width > 0 && $height > 0) {
+			self::set_aspect_ratio($post_id, $width, $height);
+		} elseif (empty($context['keep_aspect_ratio'])) {
+			delete_post_meta($post_id, VG_META_ASPECT_RATIO);
+		}
+	}
+
+	/**
+	 * @param array{embed_url?:string} $video
+	 */
+	private static function attachment_id_from_video_url($url, array $video) {
+		$candidates = array($url);
+		if (!empty($video['embed_url'])) {
+			$candidates[] = $video['embed_url'];
+		}
+
+		foreach ($candidates as $candidate) {
+			$clean = preg_replace('/[?#].*$/', '', (string) $candidate);
+			if (!is_string($clean) || $clean === '') {
+				continue;
+			}
+			$id = attachment_url_to_postid($clean);
+			if ($id > 0) {
+				return (int) $id;
+			}
+		}
+
+		return 0;
 	}
 
 	/**

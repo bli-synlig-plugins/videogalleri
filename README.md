@@ -1,8 +1,8 @@
 # Videogalleri
 
-WordPress-plugin for videogalleri med horisontal slider, frittstående videospiller og egne undersider per video. Støtte for YouTube, Vimeo og Kontainer. Videoer kan kobles til prosjekter, sider eller innlegg.
+WordPress-plugin for videogalleri med horisontal slider, frittstående videospiller og egne undersider per video. Støtte for YouTube, Vimeo, Kontainer og direkte videofiler (MP4). Videoer kan kobles til prosjekter, sider eller innlegg.
 
-**Versjon:** 1.3.7  
+**Versjon:** 1.4.0  
 **Forfatter:** Benjamin Pedersen
 
 ## Krav
@@ -20,7 +20,7 @@ WordPress-plugin for videogalleri med horisontal slider, frittstående videospil
 ## Admin
 
 - **Videogalleri** i menyen: opprett og rediger videoer (tittel, miniatyrbilde, rekkefølge).
-- **Video**-felt: lim inn YouTube-, Vimeo- eller Kontainer-lenke, eller Kontainer sin iframe- eller video-kode. Varighet og thumbnail hentes automatisk for YouTube og Vimeo. For Kontainer setter du utvalgt bilde selv. **Vis i videogalleri** styrer om videoen vises i listen.
+- **Video**-felt: lim inn YouTube-, Vimeo- eller Kontainer-lenke, Kontainer sin iframe- eller video-kode, eller en direkte lenke til en videofil (MP4, WebM, MOV). Varighet og thumbnail hentes automatisk for YouTube og Vimeo. For Kontainer og opplastede filer setter du utvalgt bilde selv. Varighet hentes fra mediebiblioteket når filen ligger der. **Vis i videogalleri** styrer om videoen vises i listen.
 - **Knytt til prosjekt**: koble videoen til ett eller flere prosjekter, sider eller innlegg. Hver kobling kan ha egen knappetekst, eller skjules uten å fjerne koblingen. Tom tekst bruker «Les mer».
 - **Rekkefølge**: egen side for å sortere videoer (drag-and-drop).
 - **Innstillinger**: farger for avspillingsknapp, videoundersider, spiller og lenkeknapp.
@@ -43,7 +43,7 @@ Videoundersider bruker slug **`/video/{navn}/`**.
 
 Elementet **Videogalleri** finnes under **Content** (krever Flatsome UX Builder). Valgfritt filter på **prosjekt-ID**.
 
-Elementet **Videospiller** ligger samme sted. Kilden kan være en egendefinert YouTube-, Vimeo- eller Kontainer-lenke, eller videoen som er koblet til siden. Ved **Video koblet til siden** viser feltet **Video** bare videoer knyttet til siden du redigerer. Tomt felt bruker den første. To spillere på samme side kan derfor peke på hver sin video. Avrunding og kontrollfarge settes på elementet. Kontrollinjen (avspilling, tid, spoling, lyd og fullskjerm) gjelder videofiler. En iframe bruker leverandørens egne kontroller, men rammen kan fortsatt avrundes.
+Elementet **Videospiller** ligger samme sted. Kilden kan være en egendefinert YouTube-, Vimeo- eller Kontainer-lenke, en direkte lenke til en videofil, eller videoen som er koblet til siden. Ved **Video koblet til siden** viser feltet **Video** bare videoer knyttet til siden du redigerer. Tomt felt bruker den første. To spillere på samme side kan derfor peke på hver sin video. Avrunding og kontrollfarge settes på elementet. Kontrollinjen (avspilling, tid, spoling, lyd og fullskjerm) gjelder videofiler. En iframe bruker leverandørens egne kontroller, men rammen kan fortsatt avrundes.
 
 ## Lisens
 

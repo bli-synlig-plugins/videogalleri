@@ -106,9 +106,9 @@ class VG_Admin {
 		$in_gallery = VG_Repository::is_in_gallery($post->ID);
 		?>
 		<p class="description" style="margin-top:0;">
-			Lim inn en YouTube-, Vimeo- eller Kontainer-lenke, eller Kontainer sin iframe- eller video-kode.
+			Lim inn en YouTube-, Vimeo- eller Kontainer-lenke, Kontainer sin iframe- eller video-kode, eller en direkte lenke til en videofil (MP4, WebM, MOV).
 			Varighet og thumbnail hentes automatisk for YouTube og Vimeo.
-			For Kontainer setter du utvalgt bilde selv; varighet hentes ikke.
+			For Kontainer og opplastede filer setter du utvalgt bilde selv. Varighet hentes fra mediebiblioteket når filen ligger der.
 		</p>
 		<table class="form-table" role="presentation">
 			<tr>
@@ -126,6 +126,8 @@ class VG_Admin {
 						<p class="description">Varighet: <?php echo esc_html($duration); ?></p>
 					<?php elseif ($video && $video['provider'] === 'kontainer') : ?>
 						<p class="description">Varighet hentes ikke fra Kontainer. Sett utvalgt bilde som thumbnail.</p>
+					<?php elseif ($video && $video['provider'] === 'file') : ?>
+						<p class="description">Varighet hentes fra mediebiblioteket når filen er lastet opp på nettstedet. Sett utvalgt bilde som thumbnail.</p>
 					<?php elseif ($video) : ?>
 						<p class="description">Varighet ble ikke hentet. Lagre på nytt, eller sjekk at Vimeo-lenken er offentlig/embargbar.</p>
 					<?php endif; ?>

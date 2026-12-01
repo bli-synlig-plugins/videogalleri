@@ -38,7 +38,7 @@ class VG_Ux_Builder {
 			'name'     => 'Videospiller',
 			'category' => 'Content',
 			'icon'     => 'dashicons-format-video',
-			'info'     => 'Frittstående spiller for YouTube, Vimeo og Kontainer.',
+			'info'     => 'Frittstående spiller for YouTube, Vimeo, Kontainer og videofiler.',
 			'wrap'     => false,
 			'options'  => self::player_options(),
 		));
@@ -62,7 +62,7 @@ class VG_Ux_Builder {
 					'kilde' => array(
 						'type'        => 'textarea',
 						'heading'     => 'Videolenke',
-						'description' => 'YouTube, Vimeo eller Kontainer. Du kan også lime inn iframe- eller video-kode. Kontainer-iframe, YouTube og Vimeo bruker sine egne kontroller. Avrunding gjelder likevel.',
+						'description' => 'YouTube, Vimeo, Kontainer eller direkte lenke til videofil (MP4). Du kan også lime inn iframe- eller video-kode. Videofiler bruker spillerens egne kontroller. Kontainer-iframe, YouTube og Vimeo bruker sine. Avrunding gjelder likevel.',
 						'full_width'  => true,
 						'default'     => '',
 						'conditions'  => 'kildetype === "lenke"',

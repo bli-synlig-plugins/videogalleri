@@ -583,7 +583,7 @@ class VG_Frontend {
 		} elseif ($config['source'] === '') {
 			$message = 'Lim inn en videolenke eller Kontainer-kode for å vise videoen.';
 		} else {
-			$message = 'Lenken ble ikke gjenkjent. Bruk YouTube, Vimeo eller Kontainer.';
+			$message = 'Lenken ble ikke gjenkjent. Bruk YouTube, Vimeo, Kontainer eller en direkte lenke til en videofil.';
 		}
 
 		$player_id = $config['id'] !== '' ? $config['id'] : wp_unique_id('vg-player-');
@@ -635,17 +635,23 @@ class VG_Frontend {
 		<div class="vg-player__bar<?php echo $idle ? ' is-idle' : ''; ?>">
 			<button type="button" class="vg-player__play" aria-label="Spill av"<?php echo $disabled; ?>>
 				<?php echo VG_Icons::play(16, 'vg-player__icon vg-player__icon--play'); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
-				<?php echo VG_Icons::pause(16, 'vg-player__icon vg-player__icon--pause', true); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
+				<?php echo VG_Icons::pause(16, 'vg-player__icon vg-player__icon--pause'); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
 			</button>
 			<span class="vg-player__time">0:00 / 0:00</span>
 			<input class="vg-player__seek" type="range" min="0" max="1000" value="0" step="1" aria-label="Spol"<?php echo $disabled; ?>>
+			<div class="vg-player__preview">
+				<canvas class="vg-player__preview-frame" width="240" height="135"></canvas>
+				<span class="vg-player__preview-time">0:00</span>
+			</div>
 			<div class="vg-player__volume">
 				<button type="button" class="vg-player__mute" aria-label="Lyd av" aria-pressed="false"<?php echo $disabled; ?>>
 					<?php echo VG_Icons::volume(18, 'vg-player__icon vg-player__icon--sound'); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
 					<?php echo VG_Icons::volume_low(18, 'vg-player__icon vg-player__icon--low', true); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
 					<?php echo VG_Icons::volume_off(18, 'vg-player__icon vg-player__icon--muted', true); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
 				</button>
-				<input class="vg-player__level" type="range" min="0" max="100" value="100" step="1" aria-label="Volum"<?php echo $disabled; ?>>
+				<div class="vg-player__level-wrap">
+					<input class="vg-player__level" type="range" min="0" max="100" value="100" step="1" orient="vertical" aria-label="Volum"<?php echo $disabled; ?>>
+				</div>
 			</div>
 			<button type="button" class="vg-player__full" aria-label="Fullskjerm"<?php echo $disabled; ?>>
 				<?php echo VG_Icons::maximize(18, 'vg-player__icon'); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
