@@ -1,0 +1,97 @@
+/* wpui field@1.0.0 */
+.vg-admin .vg-field {
+	margin: 0;
+	min-width: 0;
+}
+
+.vg-admin .vg-field[data-orientation="vertical"] {
+	display: flex;
+	flex-direction: column;
+	gap: 6px;
+}
+
+.vg-admin .vg-field[data-orientation="vertical"] + .vg-field[data-orientation="vertical"] {
+	margin-top: 12px;
+}
+
+.vg-admin .vg-field[data-orientation="horizontal"] {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: var(--vg-space-4);
+	padding: 12px 0;
+}
+
+.vg-admin .vg-card__content > .vg-field[data-orientation="horizontal"]:first-child {
+	padding-top: 0;
+}
+
+.vg-admin .vg-field[data-orientation="horizontal"] + .vg-field[data-orientation="horizontal"] {
+	border-top: 1px solid var(--vg-border);
+}
+
+.vg-admin .vg-field__text {
+	min-width: 0;
+	flex: 1 1 auto;
+}
+
+.vg-admin .vg-field__labelrow {
+	display: flex;
+	align-items: baseline;
+	justify-content: space-between;
+	gap: var(--vg-space-2);
+}
+
+.vg-admin .vg-field__control {
+	display: flex;
+	flex-direction: column;
+	gap: 6px;
+	min-width: 0;
+}
+
+.vg-admin .vg-field[data-orientation="horizontal"] .vg-field__control {
+	flex: 0 1 280px;
+	width: 280px;
+	max-width: 100%;
+}
+
+.vg-admin .vg-field[data-orientation="vertical"] .vg-field__control {
+	width: 100%;
+}
+
+.vg-admin .vg-field__description {
+	margin: 2px 0 0;
+	color: var(--vg-muted-foreground);
+	font-size: var(--vg-text-muted-size);
+	font-weight: 400;
+	line-height: var(--vg-text-muted-line);
+}
+
+.vg-admin .vg-field__error {
+	margin: 0;
+	color: var(--vg-destructive);
+	font-size: var(--vg-text-muted-size);
+	font-weight: 400;
+	line-height: var(--vg-text-muted-line);
+}
+
+.vg-admin .vg-field__counter {
+	color: var(--vg-muted-foreground);
+	font-size: var(--vg-text-muted-size);
+	font-weight: 400;
+	line-height: var(--vg-text-muted-line);
+	white-space: nowrap;
+}
+
+@media (max-width: 782px) {
+	.vg-admin .vg-field[data-orientation="horizontal"] {
+		flex-direction: column;
+		align-items: stretch;
+		gap: var(--vg-space-2);
+	}
+
+	.vg-admin .vg-field[data-orientation="horizontal"] .vg-field__control {
+		flex-basis: auto;
+		width: 100%;
+	}
+}

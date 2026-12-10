@@ -1,0 +1,106 @@
+/* wpui typography@1.0.0 */
+.vg-admin .vg-h1,
+.vg-admin .vg-h2,
+.vg-admin .vg-h3 {
+	margin: 0;
+	padding: 0;
+	color: var(--vg-foreground);
+	font-family: inherit;
+	font-weight: 600;
+}
+
+.vg-admin .vg-h1 {
+	font-size: var(--vg-text-h1-size);
+	font-weight: 400;
+	line-height: var(--vg-text-h1-line);
+}
+
+.vg-admin .vg-h2 {
+	font-size: var(--vg-text-h2-size);
+	line-height: var(--vg-text-h2-line);
+}
+
+.vg-admin .vg-h3 {
+	font-size: var(--vg-text-h3-size);
+	line-height: var(--vg-text-h3-line);
+}
+
+.vg-admin .vg-text {
+	margin: 0;
+	max-width: 62ch;
+	color: var(--vg-foreground);
+	font-family: inherit;
+	font-size: var(--vg-text-body-size);
+	font-weight: 400;
+	line-height: var(--vg-text-body-line);
+}
+
+.vg-admin .vg-text[data-variant="muted"] {
+	color: var(--vg-muted-foreground);
+	font-size: var(--vg-text-muted-size);
+	line-height: var(--vg-text-muted-line);
+}
+
+.vg-admin .vg-text[data-variant="subtle"] {
+	color: var(--vg-subtle-foreground);
+}
+
+.vg-admin .vg-text[data-variant="small"] {
+	color: var(--vg-muted-foreground);
+	font-size: var(--vg-text-small-size);
+	font-weight: 500;
+	line-height: var(--vg-text-small-line);
+}
+
+.vg-admin .vg-code {
+	padding: 1px 4px;
+	border-radius: 4px;
+	background: var(--vg-muted);
+	color: var(--vg-foreground);
+	font-family: var(--vg-font-mono);
+	font-size: var(--vg-text-body-size);
+	line-height: var(--vg-text-body-line);
+}
+
+.vg-admin a.vg-link {
+	color: var(--vg-primary);
+	font-weight: 600;
+	text-decoration: underline;
+	text-underline-offset: 2px;
+}
+
+.vg-admin a.vg-link:hover {
+	color: var(--vg-primary-hover);
+}
+
+.vg-admin a.vg-link:focus,
+.vg-admin a.vg-link:focus-visible {
+	outline: 2px solid var(--vg-ring);
+	outline-offset: 2px;
+}
+
+.vg-admin .vg-page-header {
+	display: flex;
+	flex-direction: column;
+	gap: 4px;
+}
+
+.vg-admin .vg-page-header__row {
+	display: flex;
+	align-items: center;
+	flex-wrap: wrap;
+	gap: 10px;
+}
+
+.vg-admin .vg-page-header__actions {
+	display: flex;
+	align-items: center;
+	gap: var(--vg-space-2);
+	margin-left: auto;
+}
+
+@media (forced-colors: active) {
+	.vg-admin a.vg-link {
+		color: LinkText;
+	}
+}

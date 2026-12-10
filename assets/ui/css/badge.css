@@ -1,0 +1,70 @@
+/* wpui badge@1.0.0 */
+/* Text sits on a soft fill so each variant keeps at least 4.5:1. */
+
+.vg-admin .vg-badge {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	gap: 4px;
+	box-sizing: border-box;
+	max-width: 100%;
+	height: 20px;
+	min-height: 20px;
+	margin: 0;
+	padding: 0 8px;
+	border: 1px solid transparent;
+	border-radius: var(--vg-radius-pill);
+	background: var(--vg-primary);
+	box-shadow: none;
+	color: var(--vg-primary-foreground);
+	font-family: inherit;
+	font-size: var(--vg-text-small-size);
+	font-weight: 600;
+	line-height: var(--vg-text-small-line);
+	white-space: nowrap;
+	vertical-align: middle;
+}
+
+.vg-admin .vg-badge[data-variant="secondary"] {
+	background: var(--vg-muted);
+	border-color: transparent;
+	color: var(--vg-foreground);
+}
+
+.vg-admin .vg-badge[data-variant="outline"] {
+	background: var(--vg-card);
+	border-color: var(--vg-input);
+	color: var(--vg-foreground);
+}
+
+.vg-admin .vg-badge[data-variant="success"] {
+	background: var(--vg-success-soft);
+	border-color: transparent;
+	color: var(--vg-success);
+}
+
+.vg-admin .vg-badge[data-variant="warning"] {
+	background: var(--vg-warning-soft);
+	border-color: transparent;
+	color: var(--vg-warning);
+}
+
+.vg-admin .vg-badge[data-variant="destructive"] {
+	background: var(--vg-destructive-soft);
+	border-color: transparent;
+	color: var(--vg-destructive);
+}
+
+.vg-admin .vg-badge[data-shape="circle"] {
+	min-width: 20px;
+	width: auto;
+	padding: 0 5px;
+}
+
+@media (forced-colors: active) {
+	.vg-admin .vg-badge {
+		border: 1px solid ButtonText;
+		background: Canvas;
+		color: ButtonText;
+	}
+}

@@ -1,0 +1,168 @@
+/* wpui button@1.0.0 */
+/* Checklist: appearance, background, border, radius, shadow, color, font, height, margin, padding, width, outline, transition, vertical-align. */
+
+.vg-admin .vg-btn {
+	appearance: none;
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	gap: var(--vg-space-2);
+	box-sizing: border-box;
+	margin: 0;
+	border: 1px solid transparent;
+	border-radius: var(--vg-radius-control);
+	background: transparent;
+	box-shadow: none;
+	color: var(--vg-foreground);
+	font-family: inherit;
+	font-size: 13px;
+	font-weight: 600;
+	line-height: 20px;
+	height: var(--vg-h-md);
+	min-height: var(--vg-h-md);
+	padding: 0 14px;
+	width: auto;
+	max-width: 100%;
+	vertical-align: middle;
+	text-align: center;
+	text-decoration: none;
+	white-space: nowrap;
+	cursor: pointer;
+	outline: none;
+	transition: background-color 120ms ease, border-color 120ms ease, color 120ms ease;
+}
+
+.vg-admin .vg-btn[data-variant="primary"] {
+	background: var(--vg-primary);
+	border-color: var(--vg-primary);
+	color: var(--vg-primary-foreground);
+}
+
+.vg-admin .vg-btn[data-variant="primary"]:hover {
+	background: var(--vg-primary-hover);
+	border-color: var(--vg-primary-hover);
+	color: var(--vg-primary-foreground);
+}
+
+.vg-admin .vg-btn[data-variant="secondary"] {
+	background: var(--vg-card);
+	border-color: var(--vg-input);
+	color: var(--vg-foreground);
+}
+
+.vg-admin .vg-btn[data-variant="secondary"]:hover {
+	background: var(--vg-muted);
+	border-color: var(--vg-input-hover);
+	color: var(--vg-foreground);
+}
+
+.vg-admin .vg-btn[data-variant="ghost"] {
+	background: transparent;
+	border-color: transparent;
+	color: var(--vg-foreground);
+}
+
+.vg-admin .vg-btn[data-variant="ghost"]:hover {
+	background: var(--vg-muted-hover);
+	border-color: transparent;
+	color: var(--vg-foreground);
+}
+
+.vg-admin .vg-btn[data-variant="destructive"] {
+	background: transparent;
+	border-color: transparent;
+	color: var(--vg-destructive);
+	text-decoration: underline;
+	text-underline-offset: 2px;
+}
+
+.vg-admin .vg-btn[data-variant="destructive"]:hover {
+	background: var(--vg-destructive-soft);
+	border-color: transparent;
+	color: var(--vg-destructive);
+}
+
+.vg-admin .vg-btn[data-variant="link"] {
+	background: transparent;
+	border-color: transparent;
+	color: var(--vg-primary);
+	height: auto;
+	min-height: 0;
+	padding: 0 4px;
+	text-decoration: underline;
+	text-underline-offset: 2px;
+}
+
+.vg-admin .vg-btn[data-variant="link"]:hover {
+	color: var(--vg-primary-hover);
+}
+
+.vg-admin .vg-btn[data-size="sm"] {
+	height: var(--vg-h-sm);
+	min-height: var(--vg-h-sm);
+	padding: 0 10px;
+}
+
+.vg-admin .vg-btn[data-size="icon"] {
+	width: var(--vg-h-icon);
+	height: var(--vg-h-icon);
+	min-height: var(--vg-h-icon);
+	padding: 0;
+}
+
+.vg-admin .vg-btn:focus,
+.vg-admin .vg-btn:focus-visible {
+	outline: 2px solid var(--vg-ring);
+	outline-offset: 2px;
+	box-shadow: none;
+}
+
+.vg-admin .vg-btn:disabled,
+.vg-admin .vg-btn[aria-disabled="true"] {
+	opacity: 0.45;
+	cursor: not-allowed;
+}
+
+.vg-admin .vg-btn[aria-busy="true"] {
+	cursor: progress;
+}
+
+.vg-admin .vg-btn__spinner {
+	animation: vg-spin 0.7s linear infinite;
+}
+
+@keyframes vg-spin {
+	to {
+		transform: rotate(360deg);
+	}
+}
+
+@media (max-width: 782px) {
+	.vg-admin .vg-btn[data-size="icon"] {
+		width: 44px;
+		height: 44px;
+		min-height: 44px;
+	}
+}
+
+@media (forced-colors: active) {
+	.vg-admin .vg-btn {
+		border: 1px solid ButtonText;
+		background: Canvas;
+		color: ButtonText;
+	}
+
+	.vg-admin .vg-btn[data-variant="primary"] {
+		background: Highlight;
+		color: HighlightText;
+		border-color: Highlight;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.vg-admin .vg-btn,
+	.vg-admin .vg-btn__spinner {
+		animation: none;
+		transition: none;
+	}
+}

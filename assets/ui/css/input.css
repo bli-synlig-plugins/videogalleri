@@ -1,0 +1,75 @@
+/* wpui input@1.0.0 */
+/* Beat forms.css: input[type=text] is (0,1,1); focus is (0,2,1). */
+
+.vg-admin .vg-input {
+	appearance: none;
+	display: block;
+	box-sizing: border-box;
+	width: 100%;
+	max-width: 100%;
+	height: var(--vg-h-md);
+	min-height: var(--vg-h-md);
+	margin: 0;
+	padding: 0 12px;
+	border: 1px solid var(--vg-input);
+	border-radius: var(--vg-radius-control);
+	background: var(--vg-card);
+	background-color: var(--vg-card);
+	box-shadow: none;
+	color: var(--vg-foreground);
+	font-family: inherit;
+	font-size: 13px;
+	font-weight: 400;
+	line-height: 20px;
+	vertical-align: middle;
+	outline: none;
+	transition: border-color 120ms ease, outline-color 120ms ease;
+}
+
+.vg-admin .vg-input::placeholder {
+	color: var(--vg-muted-foreground);
+	opacity: 1;
+}
+
+.vg-admin .vg-input:hover {
+	border-color: var(--vg-input-hover);
+}
+
+.vg-admin input.vg-input:focus,
+.vg-admin input.vg-input:focus-visible {
+	border-color: var(--vg-primary);
+	background: var(--vg-card);
+	background-color: var(--vg-card);
+	box-shadow: none;
+	outline: 2px solid var(--vg-ring);
+	outline-offset: 2px;
+}
+
+.vg-admin .vg-input[aria-invalid="true"],
+.vg-admin .vg-input[aria-invalid="true"]:hover,
+.vg-admin .vg-input[aria-invalid="true"]:focus,
+.vg-admin .vg-input[aria-invalid="true"]:focus-visible {
+	border-color: var(--vg-destructive);
+	outline-color: var(--vg-destructive);
+}
+
+.vg-admin .vg-input:disabled {
+	background: var(--vg-background);
+	background-color: var(--vg-background);
+	color: var(--vg-disabled-fg);
+	cursor: not-allowed;
+}
+
+@media (forced-colors: active) {
+	.vg-admin .vg-input {
+		border: 1px solid ButtonText;
+		background: Canvas;
+		color: CanvasText;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.vg-admin .vg-input {
+		transition: none;
+	}
+}
