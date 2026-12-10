@@ -1,5 +1,5 @@
 <?php
-/* wpui admin-shell@1.1.0 */
+/* wpui admin-shell@1.2.0 */
 /**
  * Admin Shell block.
  *
@@ -18,6 +18,7 @@ if ( ! defined( 'ABSPATH' ) ) {
  *     @type string $description Page description.
  *     @type string $version     Version badge.
  *     @type array  $tabs        Array of array('id', 'label', 'badge').
+ *     @type string $tabs_label  Accessible name of the tab list. Default «Seksjoner».
  * }
  * @return string
  */
@@ -29,13 +30,15 @@ function vgui_admin_start( array $args = array() ) {
 			'description' => '',
 			'version'     => '',
 			'tabs'        => array(),
+			'tabs_label'  => __( 'Seksjoner', 'videogalleri' ),
 		)
 	);
 
 	$html  = '<div class="wrap vgui-admin">';
 	$html .= '<div class="vgui-app" data-vgui="tabs">';
 
-	$html .= '<header class="vgui-top">';
+	// vgui_page_header() renders its own <header>, so the wrapper is a plain div.
+	$html .= '<div class="vgui-top">';
 	$html .= vgui_page_header(
 		array(
 			'title'         => $a['title'],
@@ -44,23 +47,42 @@ function vgui_admin_start( array $args = array() ) {
 			'badge_variant' => 'secondary',
 		)
 	);
-	$html .= '</header>';
+	$html .= '</div>';
 
 	if ( ! empty( $a['tabs'] ) ) {
-		$html .= '<nav class="vgui-nav vgui-tabs__list" role="tablist" aria-orientation="vertical">';
-		foreach ( $a['tabs'] as $i => $tab ) {
-			$selected = ( 0 === $i ) ? 'true' : 'false';
-			$badge    = isset( $tab['badge'] ) && '' !== $tab['badge'] ? vgui_badge(
+		$html .= '<div' . vgui_attrs(
+			array(
+				'class'            => 'vgui-nav vgui-tabs__list',
+				'role'             => 'tablist',
+				'aria-orientation' => 'vertical',
+				'aria-label'       => (string) $a['tabs_label'],
+			)
+		) . '>';
+		foreach ( array_values( $a['tabs'] ) as $i => $tab ) {
+			$id    = isset( $tab['id'] ) ? preg_replace( '/[^a-z0-9_-]/', '', (string) $tab['id'] ) : '';
+			$on    = 0 === $i;
+			$badge = isset( $tab['badge'] ) && '' !== $tab['badge'] ? vgui_badge(
 				array(
 					'label'   => $tab['badge'],
 					'variant' => 'secondary',
 				)
 			) : '';
-			$html    .= '<button class="vgui-tabs__tab" role="tab" aria-selected="' . $selected . '" aria-controls="vgui-tab-' . esc_attr( $tab['id'] ) . '" id="vgui-tab-btn-' . esc_attr( $tab['id'] ) . '">';
-			$html    .= esc_html( $tab['label'] ) . $badge;
-			$html    .= '</button>';
+			// Roving tabindex from the start: only the selected tab is in the Tab order, even before JS runs.
+			$html .= '<button' . vgui_attrs(
+				array(
+					'class'         => 'vgui-tabs__tab',
+					'type'          => 'button',
+					'role'          => 'tab',
+					'id'            => 'vgui-tab-btn-' . $id,
+					'aria-controls' => 'vgui-tab-' . $id,
+					'aria-selected' => $on ? 'true' : 'false',
+					'tabindex'      => $on ? '0' : '-1',
+				)
+			) . '>';
+			$html .= esc_html( isset( $tab['label'] ) ? (string) $tab['label'] : $id ) . $badge;
+			$html .= '</button>';
 		}
-		$html .= '</nav>';
+		$html .= '</div>';
 	}
 
 	$html .= '<main class="vgui-main">';
@@ -90,6 +112,7 @@ function vgui_admin_end( array $save_bar = array() ) {
  * @return string
  */
 function vgui_tab_panel( $id, $html, $first = false ) {
+	$id     = preg_replace( '/[^a-z0-9_-]/', '', (string) $id );
 	$hidden = $first ? '' : ' hidden';
 	return '<section class="vgui-tab vgui-tabs__panel" role="tabpanel" id="vgui-tab-' . esc_attr( $id ) . '" aria-labelledby="vgui-tab-btn-' . esc_attr( $id ) . '"' . $hidden . '>' . $html . '</section>';
 }

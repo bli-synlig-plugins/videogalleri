@@ -1,5 +1,5 @@
 <?php
-/* wpui save-bar@2.1.0 */
+/* wpui save-bar@2.1.1 */
 /**
  * Save bar, toast region and the AJAX save helper.
  *

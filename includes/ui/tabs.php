@@ -1,5 +1,5 @@
 <?php
-/* wpui tabs@1.1.0 */
+/* wpui tabs@1.1.1 */
 /**
  * Tabs.
  *

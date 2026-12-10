@@ -1,5 +1,5 @@
 <?php
-/* wpui button@1.1.0 */
+/* wpui button@1.1.1 */
 /**
  * Button.
  *

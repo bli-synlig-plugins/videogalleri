@@ -79,77 +79,77 @@
       }
     },
     "tabs": {
-      "version": "1.1.0",
+      "version": "1.1.1",
       "files": {
         "includes/ui/tabs.php": {
           "source": "components/tabs/tabs.php",
           "upstream": "02ed28b4f00a235aed573f1ba872176df87e0c11655b593f832e3ce0ffea73bc",
-          "written": "8df12306dd98c9898641eba396d7dff8fdbe160e88d87d2b7b10acf9b1d072de"
+          "written": "bf3fb71c99979a4a0079d49f166384d1292a98d54c19599f8fa7c23cd1585163"
         },
         "assets/ui/css/tabs.css": {
           "source": "components/tabs/tabs.css",
           "upstream": "c1e558ea19fead54a3ef7c0f6f78393222562da913d63c6596f55a3dab6b0067",
-          "written": "2b3277c067914c951ecdeb1cd5c9bb2d2dd43ec999544a4245da7ac4a230d2a3"
+          "written": "4dec60fa1fb51979022caf88d43fe347b0bf61617d90c7b423a4557cd6bfaedc"
         },
         "assets/ui/js/tabs.js": {
           "source": "components/tabs/tabs.js",
-          "upstream": "6812f5cd543e42288c687c6f6f4cdb6876b1b58dcdb3fc7dc978ec2f7a0b5a39",
-          "written": "e6360bf07debab1ac8a5c0d4f922644eefb4db9204fb81e1b707083a6112da53"
+          "upstream": "4e7f29fd1a3a74de73a049b479d25c90abf6631835c67f868d6a67bcb4803268",
+          "written": "00aff582b902618ce7e195a72850318f08b7eb7beba5e5d07e87f2431c9a6d6e"
         }
       }
     },
     "button": {
-      "version": "1.1.0",
+      "version": "1.1.1",
       "files": {
         "includes/ui/button.php": {
           "source": "components/button/button.php",
           "upstream": "100306bf0ecccc260e06b899c5f33b9d5c7336adc8f1d3b26dff784ad5c38914",
-          "written": "bee8c8003ad18d614e0381bd50a7d7a3f484a65544eb543a72ff040080c04a1e"
+          "written": "47c77547df55160502a36d6071af0f4f129d751d02e966345e5cb3a27bac674a"
         },
         "assets/ui/css/button.css": {
           "source": "components/button/button.css",
           "upstream": "e012583668b6170594d5b2b4f5bd6df3d13d24a91fb0e252a90052150001437d",
-          "written": "c7a1b1b59b47a144d9dac82aab4e383362a690249a12c32867b67de62e1e4517"
+          "written": "6ac9216d197f8ba6d2640c59f929a98b5d96566ffeb1bba6e3b5f2c091376d4f"
         },
         "assets/ui/js/button.js": {
           "source": "components/button/button.js",
-          "upstream": "83e054b6448fc15442facedc8315bc0391b187e6f3a8ac24822efcf9f88443a5",
-          "written": "745252cdeaa385ad980b33104ea09eb4bf1b316c58a835b7072c3a97325337a6"
+          "upstream": "06e1e0b39745ad6df93a89e9f98d9a04616abb93c852d5cb8d3be043b4c4d1fa",
+          "written": "80d7b632d6eae1c7202009c523b26f3d676fa245a95625da0d5331655adca55f"
         }
       }
     },
     "save-bar": {
-      "version": "2.1.0",
+      "version": "2.1.1",
       "files": {
         "includes/ui/save-bar.php": {
           "source": "blocks/save-bar/save-bar.php",
           "upstream": "4c676b3b0fa8f3d94e9e8b97564e6b66d5f4fb439380ddf248b7a01ca594b21e",
-          "written": "c32b7d8b153265b4216d73045c37f56386b59ab9d40572cf35c330afedcdc321"
+          "written": "658925d0672c9fb6abeb9ad3da9e7f9206f7771171b86be49e94daa259173dd0"
         },
         "assets/ui/css/save-bar.css": {
           "source": "blocks/save-bar/save-bar.css",
           "upstream": "ead80a673b71df28f86659f4780dc410a16e56a12dd4081d8e96d7e28cbfa64f",
-          "written": "f8259407fd144b0195ce573fb2337cb4eb9e27a254252bf7e22f59610d5e4f3b"
+          "written": "e4a32b7fe9b53ff73a86a47afb6dcabc3b56c121299ec0c17f15328f35b4cb03"
         },
         "assets/ui/js/save-bar.js": {
           "source": "blocks/save-bar/save-bar.js",
-          "upstream": "0128f1157380b54130450b5b7f54707253746e5d40a884fd67f93d741909bd02",
-          "written": "0aacffbc2950e2b7f45c98c5b183f01c92ae82274278015f1b0e7d549c3e1786"
+          "upstream": "55cb5d4bc3534c28a66203249d0ebb1756385562c8aa7488664153cdf7bb74aa",
+          "written": "b6a0132ecb6283dd6a8e3d196e89da74cdd83cf8d7ab4992c26f49cd8d205f14"
         }
       }
     },
     "admin-shell": {
-      "version": "1.1.0",
+      "version": "1.2.0",
       "files": {
         "includes/ui/admin-shell.php": {
           "source": "blocks/admin-shell/admin-shell.php",
-          "upstream": "14b6c118e01aef77bede0161f295ca8b15899952c5f0ab83d41baaac43788763",
-          "written": "f2aa56e5ab4cbd795e1f4aa7690f75b32a57126f7e8d50595c70d0c2f45f411e"
+          "upstream": "0eb55b1e88cbba9548b9f09ab0847dfc959169bf42ec2ea1dbdf5890271fc82b",
+          "written": "2c2dc74fef60236eebdf37aa8ae09ce903e2c0524daff007ff92e28b63b2cd07"
         },
         "assets/ui/css/admin-shell.css": {
           "source": "blocks/admin-shell/admin-shell.css",
           "upstream": "0df198d373cb758dbcceb011ad340347231ca0e7835eb64729c89592cb01fa75",
-          "written": "82afba85c30d853e62af9a984d7d168751a74e8aa9fcf894f9880676ce610cd0"
+          "written": "67390b4507132a8f27a7594ef5334a3c368842208d4b734ca8e49eebdca8d5ae"
         }
       }
     },
@@ -199,17 +199,17 @@
       }
     },
     "field": {
-      "version": "1.1.1",
+      "version": "1.2.0",
       "files": {
         "includes/ui/field.php": {
           "source": "components/field/field.php",
           "upstream": "db5855a76f790ec59e49534a3fbd81120a851da217d7ab6ca158319e7bbdfd78",
-          "written": "21fda80480f01a751aad9179b8934cf261bec3449318a4b1755f7fa167bb7389"
+          "written": "0c9aa2ceba7b8bbadc2111a28e5a7c4bcb61dceabe1843300c0763abe9770fd4"
         },
         "assets/ui/css/field.css": {
           "source": "components/field/field.css",
-          "upstream": "cca42afd36eea185c70aaf2847358ecbcdde185177d25d7c9a5111171eabb0f2",
-          "written": "31d63e6e43cd3c7e826653780e48837e01ea011efe3ec2552b30d994d13b3eb2"
+          "upstream": "319edfe06f519e08fe679647ce030fedee856f2dcb1aef80efd01a94e61666bc",
+          "written": "dcf8b6a7aac1f57622195f5ea1896785ba1f9c17216f0dd1c24e8567200b40de"
         }
       }
     },
@@ -249,22 +249,22 @@
       }
     },
     "color-input": {
-      "version": "1.0.1",
+      "version": "2.0.0",
       "files": {
         "includes/ui/color-input.php": {
           "source": "components/color-input/color-input.php",
-          "upstream": "3717903a31d2661703063badc8bae259353d329b30f1a7fa2a89e3ee78889db6",
-          "written": "6f4ea114266200c045f624577cd2fa087af4ff8eea68899798800d2a5841ddef"
+          "upstream": "2fe052889bec416b8e1336b9e3a693f28a7cca59f3e32850e529c16991747d8f",
+          "written": "8e59f347b67448134001e07e2acd46b417d00005d64aab8a8fc280f3c25ed6a7"
         },
         "assets/ui/css/color-input.css": {
           "source": "components/color-input/color-input.css",
-          "upstream": "f9c84aa0ac56c02aeb76c3c3a314b842010bd0aa90247ba194b8c6415fbc5c5f",
-          "written": "2ab4b992e8054c3e046e7f845393fedea4998b3437a362c4f0952fb0981bb811"
+          "upstream": "3f96c56138702a08c925c8aeb791542fb9ae42a609e9672e707cb0055eba1802",
+          "written": "fcfd49d999188fa8dc5b56512cc48efc999ef9ce3d6d4c01f5f0219b9d239868"
         },
         "assets/ui/js/color-input.js": {
           "source": "components/color-input/color-input.js",
-          "upstream": "1899ba66863abc3725b1540f7ec740af8ac672f4b070023b2b5f40e66dead1ba",
-          "written": "f29e990d45251a9aaab6a9ccfca038caf1faea7207e032854ba0221edd2add52"
+          "upstream": "ace9e7fa7f79a8e53e567bf85af480cfe91da1eca2eb475665da866b4526802f",
+          "written": "d17a2d4c029df7e08087e2d27f40cec0a0a73df78baf1cb8ef2c3c7ab3598cab"
         }
       }
     }

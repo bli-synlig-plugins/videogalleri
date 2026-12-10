@@ -251,6 +251,7 @@ class VG_Settings {
 			'title'       => 'Innstillinger',
 			'description' => 'Globale visningsvalg for videogalleri og videoundersider. Endringer gjelder på tvers av nettstedet.',
 			'version'     => 'v' . VG_VERSION,
+			'tabs_label'  => 'Innstillinger',
 			'tabs'        => array(
 				array('id' => 'slider', 'label' => 'Slider'),
 				array('id' => 'sider', 'label' => 'Videosider'),

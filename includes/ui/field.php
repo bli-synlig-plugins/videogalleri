@@ -1,5 +1,5 @@
 <?php
-/* wpui field@1.1.1 */
+/* wpui field@1.2.0 */
 /**
  * Field: label, control, description, error.
  *

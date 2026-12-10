@@ -1,4 +1,4 @@
-/* wpui button@1.1.0 */
+/* wpui button@1.1.1 */
 (function () {
 	'use strict';
 
@@ -14,16 +14,16 @@
 		if (stash) {
 			stash.set(btn, value);
 		} else {
-			btn.wpxLoadingStash = value;
+			btn.vgui_loading_stash = value;
 		}
 	}
 
 	function recall(btn) {
-		var value = stash ? stash.get(btn) : btn.wpxLoadingStash;
+		var value = stash ? stash.get(btn) : btn.vgui_loading_stash;
 		if (stash) {
 			stash.delete(btn);
 		} else {
-			btn.wpxLoadingStash = null;
+			btn.vgui_loading_stash = null;
 		}
 		return value || null;
 	}
@@ -59,8 +59,8 @@
 		var out = [];
 		for (var i = 0; i < btn.children.length; i++) {
 			var child = btn.children[i];
-			var cls = child.getAttribute('class') || '';
-			if (/\bwpx-icon\b/.test(cls) && !/\bwpx-btn__spinner\b/.test(cls)) {
+			// classList, not a regex: "\\b" right before the class name hides it from the prefix replacement.
+			if (child.classList && child.classList.contains('vgui-icon') && !child.classList.contains('vgui-btn__spinner')) {
 				out.push(child);
 			}
 		}

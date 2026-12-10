@@ -1,4 +1,4 @@
-/* wpui tabs@1.1.0 */
+/* wpui tabs@1.1.1 */
 (function () {
 	'use strict';
 
@@ -19,10 +19,22 @@
 
 	window.Vgui.register('tabs', function (root) {
 		var list = root.querySelector('[role="tablist"]');
-		var tabs = root.querySelectorAll('[role="tab"]');
+		// Only this root's own tabs: a Tabs component nested in a panel has its own root and list.
+		var tabs = list ? list.querySelectorAll('[role="tab"]') : [];
+
+		function own(tab) {
+			var el = tab;
+			while (el && el !== root) {
+				if (el.getAttribute && el.getAttribute('role') === 'tablist') {
+					return el === list;
+				}
+				el = el.parentNode;
+			}
+			return false;
+		}
 		var mq = window.matchMedia('(min-width: 960px)');
 
-		var scroller = list && /\bwpx-tabs__list\b/.test(list.className) ? list : null;
+		var scroller = list && list.classList.contains('vgui-tabs__list') ? list : null;
 
 		function orient() {
 			if (list) {
@@ -112,14 +124,14 @@
 
 		root.addEventListener('click', function (event) {
 			var tab = tabFrom(event.target);
-			if (tab && root.contains(tab)) {
+			if (tab && own(tab)) {
 				select(tab, true);
 			}
 		});
 
 		root.addEventListener('keydown', function (event) {
 			var current = tabFrom(event.target);
-			if (!current) {
+			if (!current || !own(current)) {
 				return;
 			}
 			var vertical = mq.matches;

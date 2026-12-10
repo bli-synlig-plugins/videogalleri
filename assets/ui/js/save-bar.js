@@ -1,4 +1,4 @@
-/* wpui save-bar@2.1.0 */
+/* wpui save-bar@2.1.1 */
 /* Save bar, toast and dirty tracking. Strings come from data-* set by PHP. */
 (function () {
 	'use strict';
@@ -32,8 +32,8 @@
 		if (!toast || !toast.parentNode || toast.getAttribute('data-state') === 'closing') {
 			return;
 		}
-		if (toast._wpxTimer) {
-			clearTimeout(toast._wpxTimer);
+		if (toast.vgui_timer) {
+			clearTimeout(toast.vgui_timer);
 		}
 		toast.setAttribute('data-state', 'closing');
 		var remove = function () {
@@ -118,21 +118,21 @@
 			var paused = 0;
 			var start = function () {
 				started = Date.now();
-				toast._wpxTimer = setTimeout(function () {
+				toast.vgui_timer = setTimeout(function () {
 					dismiss(toast);
 				}, remaining);
 			};
 			var pause = function () {
 				paused++;
-				if (paused === 1 && toast._wpxTimer) {
-					clearTimeout(toast._wpxTimer);
-					toast._wpxTimer = null;
+				if (paused === 1 && toast.vgui_timer) {
+					clearTimeout(toast.vgui_timer);
+					toast.vgui_timer = null;
 					remaining = Math.max(1000, remaining - (Date.now() - started));
 				}
 			};
 			var resume = function () {
 				paused = Math.max(0, paused - 1);
-				if (paused === 0 && !toast._wpxTimer && toast.getAttribute('data-state') === 'open') {
+				if (paused === 0 && !toast.vgui_timer && toast.getAttribute('data-state') === 'open') {
 					start();
 				}
 			};
