@@ -12,10 +12,13 @@ class VG_Settings {
 	const OPTION_PLAYER_RADIUS      = 'vg_player_radius';
 	const OPTION_PLAYER_COLOR       = 'vg_player_color';
 
+	const AJAX_ACTION = 'vg_save_settings';
+	const PAGE_SLUG   = 'vg-innstillinger';
+
 	public static function init() {
 		add_action('admin_menu', array(__CLASS__, 'register_page'));
 		add_action('admin_enqueue_scripts', array(__CLASS__, 'enqueue_assets'));
-		add_action('wp_ajax_vg_save_settings', array(__CLASS__, 'ajax_save'));
+		self::register_ajax();
 	}
 
 	public static function register_page() {
@@ -24,7 +27,7 @@ class VG_Settings {
 			'Innstillinger',
 			'Innstillinger',
 			'manage_options',
-			'vg-innstillinger',
+			self::PAGE_SLUG,
 			array(__CLASS__, 'render_page')
 		);
 	}
@@ -46,62 +49,64 @@ class VG_Settings {
 		);
 	}
 
+	public static function is_settings_screen($hook) {
+		return $hook === VG_POST_TYPE . '_page_' . self::PAGE_SLUG;
+	}
+
+	/**
+	 * kodekassa-ui (prefiks vgui) laster tokens, komponent-CSS og JS fra
+	 * includes/ui/ui.manifest.json, bare på innstillingssiden.
+	 */
 	public static function enqueue_assets($hook) {
-		if ($hook !== VG_POST_TYPE . '_page_vg-innstillinger') {
-			return;
+		vgui_enqueue_assets(self::is_settings_screen($hook));
+	}
+
+	/**
+	 * Lagring fra lagringslinjen. vgui_ajax_register sjekker nonce (_ajax_nonce)
+	 * og manage_options, og sender bare de kjente nøklene videre. Den endelige
+	 * saniteringen er den samme som før (sanitize_settings).
+	 */
+	public static function register_ajax() {
+		$schema = array();
+		foreach (array_keys(self::export_defaults()) as $key) {
+			$schema[$key] = 'text';
 		}
 
-		wp_enqueue_style(
-			'vg-admin-settings',
-			VG_PLUGIN_URL . 'assets/admin-settings.css',
-			array('wp-color-picker'),
-			VG_VERSION
-		);
-		wp_enqueue_script(
-			'vg-settings',
-			VG_PLUGIN_URL . 'assets/admin-settings.js',
-			array('wp-color-picker', 'jquery'),
-			VG_VERSION,
-			true
-		);
-		wp_localize_script('vg-settings', 'vgSettings', array(
-			'settings' => self::export_settings(),
-			'ajaxUrl'  => admin_url('admin-ajax.php'),
-			'nonce'    => wp_create_nonce('vg_save_settings'),
-			'i18n'     => array(
-				'saved' => 'Endringene er lagret',
-				'error' => 'Kunne ikke lagre innstillingene. Prøv igjen.',
-				'saving' => 'Lagrer…',
-				'save'  => 'Lagre endringer',
+		vgui_ajax_register(array(
+			'action'     => self::AJAX_ACTION,
+			'capability' => 'manage_options',
+			'sanitize'   => $schema,
+			'callback'   => array(__CLASS__, 'save_from_ajax'),
+			'messages'   => array(
+				'forbidden' => 'Du har ikke tilgang til å endre innstillingene.',
+				'failed'    => 'Kunne ikke lagre innstillingene. Prøv igjen.',
 			),
 		));
 	}
 
-	public static function ajax_save() {
-		if (!current_user_can('manage_options')) {
-			wp_send_json_error(array('message' => 'Ingen tilgang.'), 403);
-		}
-
-		check_ajax_referer('vg_save_settings', 'nonce');
-
-		$raw = isset($_POST['settings']) ? wp_unslash($_POST['settings']) : '';
-		if (is_string($raw)) {
-			$decoded = json_decode($raw, true);
-			$raw = is_array($decoded) ? $decoded : array();
-		}
-		if (!is_array($raw)) {
-			$raw = array();
-		}
-
-		$clean = self::sanitize_settings($raw);
+	public static function save_from_ajax(array $data) {
+		// Felt som mangler i forespørselen beholder lagret verdi.
+		$clean = self::sanitize_settings(array_merge(self::export_settings(), $data));
 		foreach ($clean as $key => $value) {
 			update_option($key, $value);
 		}
 
-		wp_send_json_success(array(
+		return array(
 			'settings' => self::export_settings(),
 			'message'  => 'Endringene er lagret',
-		));
+		);
+	}
+
+	private static function export_defaults() {
+		return array(
+			self::OPTION_PLAY_COLOR        => '',
+			self::OPTION_SINGLE_BG         => '',
+			self::OPTION_MORE_BG           => '',
+			self::OPTION_PROJECT_BTN_COLOR => 'primary',
+			self::OPTION_PROJECT_BTN_SIZE  => '',
+			self::OPTION_PLAYER_RADIUS     => '16',
+			self::OPTION_PLAYER_COLOR      => '',
+		);
 	}
 
 	public static function sanitize_settings(array $raw) {
@@ -177,15 +182,7 @@ class VG_Settings {
 	}
 
 	public static function get($key) {
-		$defaults = array(
-			self::OPTION_PLAY_COLOR        => '',
-			self::OPTION_SINGLE_BG         => '',
-			self::OPTION_MORE_BG           => '',
-			self::OPTION_PROJECT_BTN_COLOR => 'primary',
-			self::OPTION_PROJECT_BTN_SIZE  => '',
-			self::OPTION_PLAYER_RADIUS     => '16',
-			self::OPTION_PLAYER_COLOR      => '',
-		);
+		$defaults = self::export_defaults();
 
 		if (!array_key_exists($key, $defaults)) {
 			return '';
@@ -249,184 +246,171 @@ class VG_Settings {
 		}
 
 		$opts = self::export_settings();
-		?>
-		<div class="wrap vg-admin">
-			<div class="vg-app">
-				<header class="vg-top">
-					<div>
-						<h1>Innstillinger</h1>
-						<p>Globale visningsvalg for videogalleri og videoundersider. Endringer gjelder på tvers av nettstedet.</p>
-					</div>
-					<span class="vg-pill">v<?php echo esc_html(VG_VERSION); ?></span>
-				</header>
 
-				<nav class="vg-nav" role="tablist" aria-label="Innstillinger">
-					<button type="button" role="tab" aria-selected="true" data-tab="slider">Slider</button>
-					<button type="button" role="tab" aria-selected="false" data-tab="sider">Videosider</button>
-					<button type="button" role="tab" aria-selected="false" data-tab="flere">Se flere videoer</button>
-					<button type="button" role="tab" aria-selected="false" data-tab="koder">Shortcodes</button>
-				</nav>
+		vgui_e(vgui_admin_start(array(
+			'title'       => 'Innstillinger',
+			'description' => 'Globale visningsvalg for videogalleri og videoundersider. Endringer gjelder på tvers av nettstedet.',
+			'version'     => 'v' . VG_VERSION,
+			'tabs'        => array(
+				array('id' => 'slider', 'label' => 'Slider'),
+				array('id' => 'sider', 'label' => 'Videosider'),
+				array('id' => 'flere', 'label' => 'Se flere videoer'),
+				array('id' => 'koder', 'label' => 'Shortcodes'),
+			),
+		)));
 
-				<main class="vg-main">
-					<section class="vg-tab is-on" id="vg-tab-slider" role="tabpanel">
-						<div class="vg-card">
-							<h2>Slider</h2>
-							<p class="vg-sub">Utseende på videokortene i den horisontale slideren.</p>
-							<div class="vg-row">
-								<div>
-									<label class="vg-t" for="vg_play_color">Play-ikon – bakgrunn</label>
-									<span class="vg-h">Bakgrunnsfargen på play-sirkelen. Ikonet er alltid hvitt. Tom bruker standard, semi-transparent hvit.</span>
-								</div>
-								<input
-									type="text"
-									id="vg_play_color"
-									class="vg-input vg-color-field"
-									data-field="<?php echo esc_attr(self::OPTION_PLAY_COLOR); ?>"
-									value="<?php echo esc_attr($opts[self::OPTION_PLAY_COLOR]); ?>"
-									data-default-color=""
-								>
-							</div>
-						</div>
-					</section>
+		vgui_e(vgui_tab_panel('slider', self::card(
+			'Slider',
+			'Utseende på videokortene i den horisontale slideren.',
+			self::color_field(
+				$opts,
+				self::OPTION_PLAY_COLOR,
+				'Play-ikon – bakgrunn',
+				'Bakgrunnsfargen på play-sirkelen. Ikonet er alltid hvitt. Tom bruker standard, semi-transparent hvit.'
+			)
+		), true));
 
-					<section class="vg-tab" id="vg-tab-sider" role="tabpanel" hidden>
-						<div class="vg-card">
-							<h2>Videosider</h2>
-							<p class="vg-sub">Utseende på enkeltsider for hver video (<code>/video/…</code>).</p>
-							<div class="vg-row">
-								<div>
-									<label class="vg-t" for="vg_single_bg">Sidebakgrunn</label>
-									<span class="vg-h">Bakgrunnsfarge på hovedinnholdet. Tom arver fra temaet.</span>
-								</div>
-								<input
-									type="text"
-									id="vg_single_bg"
-									class="vg-input vg-color-field"
-									data-field="<?php echo esc_attr(self::OPTION_SINGLE_BG); ?>"
-									value="<?php echo esc_attr($opts[self::OPTION_SINGLE_BG]); ?>"
-									data-default-color=""
-								>
-							</div>
-							<div class="vg-row">
-								<div>
-									<label class="vg-t" for="vg_player_radius">Avrunding på spiller</label>
-									<span class="vg-h">Hjørneradius på videospilleren. 0–48 piksler.</span>
-								</div>
-								<div class="vg-range-wrap">
-									<input
-										type="range"
-										id="vg_player_radius"
-										class="vg-input vg-range"
-										min="0"
-										max="48"
-										step="1"
-										data-field="<?php echo esc_attr(self::OPTION_PLAYER_RADIUS); ?>"
-										value="<?php echo esc_attr($opts[self::OPTION_PLAYER_RADIUS]); ?>"
-									>
-									<span class="vg-range-value" data-range-for="vg_player_radius"><?php echo (int) $opts[self::OPTION_PLAYER_RADIUS]; ?> px</span>
-								</div>
-							</div>
-							<div class="vg-row">
-								<div>
-									<label class="vg-t" for="vg_player_color">Kontrollfarge</label>
-									<span class="vg-h">Farge på avspillingsknapp, fremdrift og spolepunkt. Gjelder videofiler. Tom bruker standard.</span>
-								</div>
-								<input
-									type="text"
-									id="vg_player_color"
-									class="vg-input vg-color-field"
-									data-field="<?php echo esc_attr(self::OPTION_PLAYER_COLOR); ?>"
-									value="<?php echo esc_attr($opts[self::OPTION_PLAYER_COLOR]); ?>"
-									data-default-color=""
-								>
-							</div>
-							<div class="vg-row">
-								<div>
-									<label class="vg-t" for="vg_project_btn_color">Lenkeknapp – farge</label>
-									<span class="vg-h">Bruker Flatsome sine knappefarger.</span>
-								</div>
-								<select id="vg_project_btn_color" class="vg-input" data-field="<?php echo esc_attr(self::OPTION_PROJECT_BTN_COLOR); ?>">
-									<?php foreach (self::get_button_colors() as $value => $label) : ?>
-										<option value="<?php echo esc_attr($value); ?>" <?php selected($opts[self::OPTION_PROJECT_BTN_COLOR], $value); ?>>
-											<?php echo esc_html($label); ?>
-										</option>
-									<?php endforeach; ?>
-								</select>
-							</div>
-							<div class="vg-row">
-								<div>
-									<label class="vg-t" for="vg_project_btn_size">Lenkeknapp – størrelse</label>
-									<span class="vg-h">Samme størrelser som Flatsome-knapper.</span>
-								</div>
-								<select id="vg_project_btn_size" class="vg-input" data-field="<?php echo esc_attr(self::OPTION_PROJECT_BTN_SIZE); ?>">
-									<?php foreach (self::get_button_sizes() as $value => $label) : ?>
-										<option value="<?php echo esc_attr($value); ?>" <?php selected($opts[self::OPTION_PROJECT_BTN_SIZE], $value); ?>>
-											<?php echo esc_html($label); ?>
-										</option>
-									<?php endforeach; ?>
-								</select>
-							</div>
-						</div>
-					</section>
+		$sider  = self::color_field(
+			$opts,
+			self::OPTION_SINGLE_BG,
+			'Sidebakgrunn',
+			'Bakgrunnsfarge på hovedinnholdet. Tom arver fra temaet.'
+		);
+		$sider .= vgui_field(
+			array(
+				'label'       => 'Avrunding på spiller',
+				'description' => 'Hjørneradius på videospilleren. 0–48 piksler.',
+				'orientation' => 'horizontal',
+			),
+			vgui_slider(array(
+				'id'         => self::OPTION_PLAYER_RADIUS,
+				'value'      => $opts[self::OPTION_PLAYER_RADIUS],
+				'min'        => '0',
+				'max'        => '48',
+				'step'       => '1',
+				'suffix'     => ' px',
+				'data_field' => self::OPTION_PLAYER_RADIUS,
+			))
+		);
+		$sider .= self::color_field(
+			$opts,
+			self::OPTION_PLAYER_COLOR,
+			'Kontrollfarge',
+			'Farge på avspillingsknapp, fremdrift og spolepunkt. Gjelder videofiler. Tom bruker standard.'
+		);
+		$sider .= self::select_field(
+			$opts,
+			self::OPTION_PROJECT_BTN_COLOR,
+			'Lenkeknapp – farge',
+			'Bruker Flatsome sine knappefarger.',
+			self::get_button_colors()
+		);
+		$sider .= self::select_field(
+			$opts,
+			self::OPTION_PROJECT_BTN_SIZE,
+			'Lenkeknapp – størrelse',
+			'Samme størrelser som Flatsome-knapper.',
+			self::get_button_sizes()
+		);
+		vgui_e(vgui_tab_panel('sider', self::card(
+			'Videosider',
+			'Utseende på enkeltsider for hver video (/video/…).',
+			$sider
+		)));
 
-					<section class="vg-tab" id="vg-tab-flere" role="tabpanel" hidden>
-						<div class="vg-card">
-							<h2>Seksjonen «Se flere videoer»</h2>
-							<p class="vg-sub">Utseende på slideren nederst på videoundersider.</p>
-							<div class="vg-row">
-								<div>
-									<label class="vg-t" for="vg_more_bg">Seksjonsbakgrunn</label>
-									<span class="vg-h">Bakgrunnsfarge bak «Se flere videoer». Tom arver fra temaet.</span>
-								</div>
-								<input
-									type="text"
-									id="vg_more_bg"
-									class="vg-input vg-color-field"
-									data-field="<?php echo esc_attr(self::OPTION_MORE_BG); ?>"
-									value="<?php echo esc_attr($opts[self::OPTION_MORE_BG]); ?>"
-									data-default-color=""
-								>
-							</div>
-						</div>
-					</section>
+		vgui_e(vgui_tab_panel('flere', self::card(
+			'Seksjonen «Se flere videoer»',
+			'Utseende på slideren nederst på videoundersider.',
+			self::color_field(
+				$opts,
+				self::OPTION_MORE_BG,
+				'Seksjonsbakgrunn',
+				'Bakgrunnsfarge bak «Se flere videoer». Tom arver fra temaet.'
+			)
+		)));
 
-					<section class="vg-tab" id="vg-tab-koder" role="tabpanel" hidden>
-						<div class="vg-card">
-							<h2>Shortcodes</h2>
-							<p class="vg-sub">Bruk disse i innhold, UX Builder eller widgets.</p>
-							<div class="vg-row">
-								<div>
-									<span class="vg-t">Videogalleri</span>
-									<span class="vg-h">Horisontal slider med publiserte videoer. <code>prosjekt_id="123"</code> filtrerer på koblet innhold.</span>
-								</div>
-								<code>[videogalleri]</code>
-							</div>
-							<div class="vg-row">
-								<div>
-									<span class="vg-t">Koblet video</span>
-									<span class="vg-h">Videoen som er koblet til gjeldende side. Valgfritt: <code>tittel="ja"</code>, <code>info="ja"</code>, <code>lenke="ja"</code>, <code>video_id="456"</code>.</span>
-								</div>
-								<code>[videogalleri_video]</code>
-							</div>
-							<div class="vg-row">
-								<div>
-									<span class="vg-t">Videospiller</span>
-									<span class="vg-h">Samme spiller for en egendefinert lenke eller video knyttet til siden. <code>kildetype="koblet"</code> bruker første video knyttet til siden. <code>video_id="456"</code> velger en av videoene knyttet til siden.</span>
-								</div>
-								<code>[videogalleri_spiller]</code>
-							</div>
-						</div>
-					</section>
-				</main>
-			</div>
+		$codes = array(
+			array(
+				'Videogalleri',
+				'Horisontal slider med publiserte videoer. prosjekt_id="123" filtrerer på koblet innhold.',
+				'[videogalleri]',
+			),
+			array(
+				'Koblet video',
+				'Videoen som er koblet til gjeldende side. Valgfritt: tittel="ja", info="ja", lenke="ja", video_id="456".',
+				'[videogalleri_video]',
+			),
+			array(
+				'Videospiller',
+				'Samme spiller for en egendefinert lenke eller video knyttet til siden. kildetype="koblet" bruker første video knyttet til siden. video_id="456" velger en av videoene knyttet til siden.',
+				'[videogalleri_spiller]',
+			),
+		);
+		$rows = '';
+		foreach ($codes as $code) {
+			$rows .= vgui_field(
+				array(
+					'label'       => $code[0],
+					'description' => $code[1],
+					'orientation' => 'horizontal',
+				),
+				vgui_code(array('text' => $code[2]))
+			);
+		}
+		vgui_e(vgui_tab_panel('koder', self::card(
+			'Shortcodes',
+			'Bruk disse i innhold, UX Builder eller widgets.',
+			$rows
+		)));
 
-			<div class="vg-save" id="vg-save" role="region" aria-label="Ulagrede endringer">
-				<span>Du har ulagrede endringer</span>
-				<button type="button" class="vg-btn" id="vg-rst">Tilbakestill</button>
-				<button type="button" class="vg-btn is-primary" id="vg-sv">Lagre endringer</button>
-			</div>
-			<div class="vg-toast" id="vg-toast" role="status">Endringene er lagret</div>
-		</div>
-		<?php
+		vgui_e(vgui_admin_end(array(
+			'action' => self::AJAX_ACTION,
+		)));
+	}
+
+	private static function card($title, $description, $content) {
+		return vgui_card(
+			array(),
+			vgui_card_header(array(
+				'title'       => $title,
+				'description' => $description,
+			)) . vgui_card_content(array(), $content)
+		);
+	}
+
+	private static function color_field(array $opts, $key, $label, $description) {
+		return vgui_field(
+			array(
+				'label'       => $label,
+				'description' => $description,
+				'orientation' => 'horizontal',
+			),
+			vgui_color_input(array(
+				'id'         => $key,
+				'value'      => $opts[$key],
+				'data_field' => $key,
+			))
+		);
+	}
+
+	private static function select_field(array $opts, $key, $label, $description, array $choices) {
+		$options = array();
+		foreach ($choices as $value => $text) {
+			$options[] = array('value' => (string) $value, 'label' => $text);
+		}
+
+		return vgui_field(
+			array(
+				'label'       => $label,
+				'description' => $description,
+				'orientation' => 'horizontal',
+			),
+			vgui_select(array(
+				'id'         => $key,
+				'value'      => $opts[$key],
+				'data_field' => $key,
+				'options'    => $options,
+			))
+		);
 	}
 }

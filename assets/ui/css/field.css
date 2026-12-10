@@ -1,0 +1,97 @@
+/* wpui field@1.1.1 */
+.vgui-admin .vgui-field {
+	margin: 0;
+	min-width: 0;
+}
+
+.vgui-admin .vgui-field[data-orientation="vertical"] {
+	display: flex;
+	flex-direction: column;
+	gap: 6px;
+}
+
+.vgui-admin .vgui-field[data-orientation="vertical"] + .vgui-field[data-orientation="vertical"] {
+	margin-top: 12px;
+}
+
+.vgui-admin .vgui-field[data-orientation="horizontal"] {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: var(--vgui-space-4);
+	padding: 12px 0;
+}
+
+.vgui-admin .vgui-card__content > .vgui-field[data-orientation="horizontal"]:first-child {
+	padding-top: 0;
+}
+
+.vgui-admin .vgui-field[data-orientation="horizontal"] + .vgui-field[data-orientation="horizontal"] {
+	border-top: 1px solid var(--vgui-border);
+}
+
+.vgui-admin .vgui-field__text {
+	min-width: 0;
+	flex: 1 1 auto;
+}
+
+.vgui-admin .vgui-field__labelrow {
+	display: flex;
+	align-items: baseline;
+	justify-content: space-between;
+	gap: var(--vgui-space-2);
+}
+
+.vgui-admin .vgui-field__control {
+	display: flex;
+	flex-direction: column;
+	gap: 6px;
+	min-width: 0;
+}
+
+.vgui-admin .vgui-field[data-orientation="horizontal"] .vgui-field__control {
+	flex: 0 1 280px;
+	width: 280px;
+	max-width: 100%;
+}
+
+.vgui-admin .vgui-field[data-orientation="vertical"] .vgui-field__control {
+	width: 100%;
+}
+
+.vgui-admin .vgui-field__description {
+	margin: 2px 0 0;
+	color: var(--vgui-muted-foreground);
+	font-size: var(--vgui-text-muted-size);
+	font-weight: 400;
+	line-height: var(--vgui-text-muted-line);
+}
+
+.vgui-admin .vgui-field__error {
+	margin: 0;
+	color: var(--vgui-destructive);
+	font-size: var(--vgui-text-muted-size);
+	font-weight: 400;
+	line-height: var(--vgui-text-muted-line);
+}
+
+.vgui-admin .vgui-field__counter {
+	color: var(--vgui-muted-foreground);
+	font-size: var(--vgui-text-muted-size);
+	font-weight: 400;
+	line-height: var(--vgui-text-muted-line);
+	white-space: nowrap;
+}
+
+@media (max-width: 782px) {
+	.vgui-admin .vgui-field[data-orientation="horizontal"] {
+		flex-direction: column;
+		align-items: stretch;
+		gap: var(--vgui-space-2);
+	}
+
+	.vgui-admin .vgui-field[data-orientation="horizontal"] .vgui-field__control {
+		flex-basis: auto;
+		width: 100%;
+	}
+}

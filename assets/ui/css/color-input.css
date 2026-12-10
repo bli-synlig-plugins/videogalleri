@@ -1,0 +1,54 @@
+/* wpui color-input@1.0.1 */
+.vgui-admin .vgui-color-input {
+	display: inline-flex;
+	align-items: center;
+	border: 1px solid var(--vgui-input);
+	border-radius: var(--vgui-radius-control);
+	background: var(--vgui-card);
+	height: var(--vgui-h-md);
+	padding: 0 4px;
+	gap: 4px;
+	width: 140px;
+}
+.vgui-admin .vgui-color-input:focus-within {
+	outline: 2px solid var(--vgui-ring);
+	outline-offset: 2px;
+}
+.vgui-admin .vgui-color-input[aria-disabled="true"] {
+	opacity: 0.5;
+	background: var(--vgui-background);
+}
+.vgui-admin .vgui-color-input__swatch {
+	appearance: none;
+	width: 24px;
+	height: 24px;
+	padding: 0;
+	border: 1px solid var(--vgui-border);
+	border-radius: 4px;
+	background: none;
+	cursor: pointer;
+}
+.vgui-admin .vgui-color-input__swatch::-webkit-color-swatch-wrapper {
+	padding: 0;
+}
+.vgui-admin .vgui-color-input__swatch::-webkit-color-swatch {
+	border: none;
+	border-radius: 3px;
+}
+.vgui-admin .vgui-color-input__swatch::-moz-color-swatch {
+	border: none;
+	border-radius: 3px;
+}
+.vgui-admin .vgui-color-input__text {
+	appearance: none;
+	border: none !important;
+	background: transparent !important;
+	padding: 0 !important;
+	margin: 0 !important;
+	box-shadow: none !important;
+	width: 100%;
+	font-family: var(--vgui-font-mono);
+	font-size: 13px;
+	color: var(--vgui-foreground);
+	outline: none !important;
+}

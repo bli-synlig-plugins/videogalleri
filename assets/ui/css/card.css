@@ -1,0 +1,60 @@
+/* wpui card@1.0.0 */
+.vgui-admin .vgui-card {
+	display: flex;
+	flex-direction: column;
+	gap: 14px;
+	margin: 0;
+	padding: 20px 22px;
+	border: 1px solid var(--vgui-border);
+	border-radius: var(--vgui-radius-card);
+	background: var(--vgui-card);
+	box-shadow: none;
+	color: var(--vgui-foreground);
+}
+
+.vgui-admin .vgui-card__header {
+	display: flex;
+	align-items: flex-start;
+	justify-content: space-between;
+	gap: var(--vgui-space-3);
+}
+
+.vgui-admin .vgui-card__heading {
+	display: flex;
+	flex-direction: column;
+	gap: 2px;
+	min-width: 0;
+}
+
+.vgui-admin .vgui-card__title {
+	font-size: var(--vgui-text-h2-size);
+	font-weight: 600;
+	line-height: var(--vgui-text-h2-line);
+}
+
+.vgui-admin .vgui-card__description {
+	margin: 0;
+	color: var(--vgui-muted-foreground);
+	font-size: var(--vgui-text-body-size);
+	font-weight: 400;
+	line-height: var(--vgui-text-body-line);
+}
+
+.vgui-admin .vgui-card__content {
+	display: flex;
+	flex-direction: column;
+	min-width: 0;
+}
+
+.vgui-admin .vgui-card__footer {
+	display: flex;
+	flex-wrap: wrap;
+	justify-content: flex-end;
+	gap: var(--vgui-space-2);
+}
+
+@media (max-width: 782px) {
+	.vgui-admin .vgui-card {
+		padding: 16px;
+	}
+}

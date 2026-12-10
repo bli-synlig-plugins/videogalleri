@@ -1,0 +1,120 @@
+/* wpui tabs@1.1.0 */
+.vgui-admin .vgui-tabs {
+	display: flex;
+	flex-direction: column;
+	gap: 16px;
+	min-width: 0;
+}
+
+/*
+ * Below 960px the list is one row that scrolls sideways. It never wraps.
+ * tabs.js sets data-overflow="start|end|both" when tabs are cut off, and the
+ * matching edge fades out so it is visible that there is more to scroll to.
+ * The padding keeps the focus ring (2px + 2px offset) inside the scroll box.
+ */
+.vgui-admin .vgui-tabs__list {
+	display: flex;
+	flex-wrap: nowrap;
+	gap: 4px;
+	margin: -4px;
+	padding: 4px;
+	overflow-x: auto;
+	overflow-y: hidden;
+	overscroll-behavior-x: contain;
+	scrollbar-width: thin;
+}
+
+.vgui-admin .vgui-tabs__list[data-overflow="end"] {
+	-webkit-mask-image: linear-gradient(to right, black calc(100% - 40px), transparent);
+	mask-image: linear-gradient(to right, black calc(100% - 40px), transparent);
+}
+
+.vgui-admin .vgui-tabs__list[data-overflow="start"] {
+	-webkit-mask-image: linear-gradient(to left, black calc(100% - 40px), transparent);
+	mask-image: linear-gradient(to left, black calc(100% - 40px), transparent);
+}
+
+.vgui-admin .vgui-tabs__list[data-overflow="both"] {
+	-webkit-mask-image: linear-gradient(to right, transparent, black 40px, black calc(100% - 40px), transparent);
+	mask-image: linear-gradient(to right, transparent, black 40px, black calc(100% - 40px), transparent);
+}
+
+.vgui-admin .vgui-tabs__tab {
+	appearance: none;
+	flex: none;
+	display: inline-flex;
+	align-items: center;
+	gap: 8px;
+	height: 44px;
+	margin: 0;
+	padding: 0 12px;
+	border: 0;
+	border-radius: var(--vgui-radius-control);
+	background: transparent;
+	box-shadow: none;
+	color: var(--vgui-subtle-foreground);
+	font-family: inherit;
+	font-size: 13px;
+	font-weight: 600;
+	line-height: 20px;
+	white-space: nowrap;
+	cursor: pointer;
+	outline: none;
+}
+
+.vgui-admin .vgui-tabs__tab[aria-selected="true"] {
+	background: var(--vgui-foreground);
+	color: var(--vgui-primary-foreground);
+}
+
+.vgui-admin .vgui-tabs__tab:hover {
+	background: var(--vgui-muted-hover);
+	color: var(--vgui-foreground);
+}
+
+.vgui-admin .vgui-tabs__tab[aria-selected="true"]:hover {
+	background: var(--vgui-foreground);
+	color: var(--vgui-primary-foreground);
+}
+
+.vgui-admin .vgui-tabs__tab:focus-visible {
+	outline: 2px solid var(--vgui-ring);
+	outline-offset: 2px;
+}
+
+.vgui-admin .vgui-tabs__panel {
+	min-width: 0;
+}
+
+@media (min-width: 960px) {
+	.vgui-admin .vgui-tabs {
+		flex-direction: row;
+		align-items: flex-start;
+		gap: 22px;
+	}
+
+	.vgui-admin .vgui-tabs__list {
+		position: sticky;
+		top: var(--vgui-sticky-top);
+		flex-direction: column;
+		width: 180px;
+		flex: none;
+		margin: 0;
+		padding: 0;
+		overflow: visible;
+	}
+
+	.vgui-admin .vgui-tabs__list[data-overflow] {
+		-webkit-mask-image: none;
+		mask-image: none;
+	}
+
+	.vgui-admin .vgui-tabs__tab {
+		height: 34px;
+		justify-content: space-between;
+	}
+
+	.vgui-admin .vgui-tabs__panel {
+		flex: 1 1 auto;
+	}
+}

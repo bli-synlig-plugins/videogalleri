@@ -1,0 +1,83 @@
+/* wpui select@1.0.0 */
+/*
+ * Beat forms.css. select is (0,0,1). .wp-core-ui select is (0,1,1).
+ * .wp-core-ui select:focus is (0,2,1). Our focus rule is (0,3,1).
+ * The arrow is Lucide chevron-down, so it replaces the Dashicon background-image.
+ */
+
+.vgui-admin select.vgui-select {
+	appearance: none;
+	-webkit-appearance: none;
+	display: block;
+	box-sizing: border-box;
+	width: 100%;
+	max-width: 100%;
+	height: var(--vgui-h-md);
+	min-height: var(--vgui-h-md);
+	margin: 0;
+	padding: 0 32px 0 12px;
+	border: 1px solid var(--vgui-input);
+	border-radius: var(--vgui-radius-control);
+	background-color: var(--vgui-card);
+	background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23161a23' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+	background-repeat: no-repeat;
+	background-position: right 10px center;
+	background-size: 16px 16px;
+	box-shadow: none;
+	color: var(--vgui-foreground);
+	font-family: inherit;
+	font-size: 13px;
+	font-weight: 400;
+	line-height: 20px;
+	vertical-align: middle;
+	outline: none;
+	cursor: pointer;
+	transition: border-color 120ms ease, outline-color 120ms ease;
+}
+
+.vgui-admin select.vgui-select:hover {
+	border-color: var(--vgui-input-hover);
+	color: var(--vgui-foreground);
+}
+
+.vgui-admin select.vgui-select:focus,
+.vgui-admin select.vgui-select:focus-visible {
+	border-color: var(--vgui-primary);
+	background-color: var(--vgui-card);
+	box-shadow: none;
+	outline: 2px solid var(--vgui-ring);
+	outline-offset: 2px;
+	color: var(--vgui-foreground);
+}
+
+.vgui-admin select.vgui-select[aria-invalid="true"],
+.vgui-admin select.vgui-select[aria-invalid="true"]:hover,
+.vgui-admin select.vgui-select[aria-invalid="true"]:focus,
+.vgui-admin select.vgui-select[aria-invalid="true"]:focus-visible {
+	border-color: var(--vgui-destructive);
+	outline-color: var(--vgui-destructive);
+}
+
+.vgui-admin select.vgui-select:disabled {
+	background-color: var(--vgui-background);
+	background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23a1a7b4' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+	color: var(--vgui-disabled-fg);
+	cursor: not-allowed;
+}
+
+@media (forced-colors: active) {
+	.vgui-admin select.vgui-select {
+		border: 1px solid ButtonText;
+		background-color: Canvas;
+		background-image: none;
+		color: CanvasText;
+		appearance: auto;
+		-webkit-appearance: auto;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.vgui-admin select.vgui-select {
+		transition: none;
+	}
+}

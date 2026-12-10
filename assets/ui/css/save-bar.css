@@ -1,0 +1,314 @@
+/* wpui save-bar@2.1.0 */
+/*
+ * Save bar and toast.
+ * Selectors on the bar's buttons are (0,4,0) so they beat the button variants (0,3,0).
+ * The bar centres on the content area, not the window: the WP admin menu is 160px,
+ * 36px when folded (body.folded, or auto-fold between 783 and 960), 0 below 783.
+ */
+
+.vgui-admin .vgui-save-bar {
+	--vgui-menu-w: 160px;
+	position: fixed;
+	bottom: 20px;
+	left: calc(var(--vgui-menu-w) + (100vw - var(--vgui-menu-w)) / 2);
+	z-index: var(--vgui-z-save);
+	display: flex;
+	align-items: center;
+	gap: var(--vgui-space-5);
+	box-sizing: border-box;
+	width: max-content;
+	max-width: calc(100vw - var(--vgui-menu-w) - 40px);
+	margin: 0;
+	padding: 10px 10px 10px 18px;
+	border: 1px solid var(--vgui-inverse-border);
+	border-radius: var(--vgui-radius-card);
+	background: var(--vgui-inverse);
+	box-shadow: var(--vgui-shadow-bar);
+	color: var(--vgui-primary-foreground);
+	transform: translate(-50%, 0);
+	opacity: 1;
+	visibility: visible;
+	transition: transform 180ms ease, opacity 180ms ease, visibility 0s linear 0s;
+}
+
+/* Hidden means hidden: visibility removes the buttons from the tab order (JS also sets inert). */
+.vgui-admin .vgui-save-bar[data-state="hidden"] {
+	transform: translate(-50%, 16px);
+	opacity: 0;
+	visibility: hidden;
+	transition: transform 180ms ease, opacity 180ms ease, visibility 0s linear 180ms;
+}
+
+body.folded .vgui-admin .vgui-save-bar {
+	--vgui-menu-w: 36px;
+}
+
+@media (max-width: 960px) {
+	body.auto-fold .vgui-admin .vgui-save-bar {
+		--vgui-menu-w: 36px;
+	}
+}
+
+@media (max-width: 782px) {
+	.vgui-admin .vgui-save-bar,
+	body.folded .vgui-admin .vgui-save-bar,
+	body.auto-fold .vgui-admin .vgui-save-bar {
+		--vgui-menu-w: 0px;
+	}
+}
+
+.vgui-admin .vgui-save-bar .vgui-save-bar__text {
+	margin: 0;
+	color: var(--vgui-primary-foreground);
+	font-size: var(--vgui-text-body-size);
+	font-weight: 600;
+	line-height: var(--vgui-text-body-line);
+}
+
+.vgui-admin .vgui-save-bar .vgui-save-bar__actions {
+	display: flex;
+	flex: 0 0 auto;
+	align-items: center;
+	gap: var(--vgui-space-2);
+}
+
+.vgui-admin .vgui-save-bar .vgui-btn.vgui-save-bar__reset {
+	border-color: transparent;
+	background: transparent;
+	color: var(--vgui-primary-foreground);
+}
+
+.vgui-admin .vgui-save-bar .vgui-btn.vgui-save-bar__reset:hover {
+	border-color: transparent;
+	background: var(--vgui-inverse-border);
+	color: var(--vgui-primary-foreground);
+}
+
+.vgui-admin .vgui-save-bar .vgui-btn.vgui-save-bar__submit {
+	border-color: var(--vgui-card);
+	background: var(--vgui-card);
+	color: var(--vgui-foreground);
+}
+
+.vgui-admin .vgui-save-bar .vgui-btn.vgui-save-bar__submit:hover {
+	border-color: var(--vgui-muted-hover);
+	background: var(--vgui-muted-hover);
+	color: var(--vgui-foreground);
+}
+
+.vgui-admin .vgui-save-bar .vgui-btn:focus-visible {
+	outline: 2px solid var(--vgui-ring-inverse);
+	outline-offset: 2px;
+}
+
+/* Changed fields get a warning dot by the label and a warning border. */
+.vgui-admin .vgui-field[data-dirty="true"] .vgui-label::after,
+.vgui-admin .vgui-repeater[data-dirty="true"] .vgui-repeater__label::after {
+	content: "";
+	display: inline-block;
+	width: 6px;
+	height: 6px;
+	margin-left: 6px;
+	border-radius: var(--vgui-radius-pill);
+	background: var(--vgui-warning-border);
+	vertical-align: middle;
+}
+
+/* Toasts sit top right, under the admin bar, so they never cover the save bar. */
+.vgui-admin .vgui-toaster {
+	position: fixed;
+	top: calc(var(--vgui-adminbar-h) + 16px);
+	right: 20px;
+	z-index: var(--vgui-z-toast);
+	display: flex;
+	flex-direction: column;
+	gap: var(--vgui-space-2);
+	width: 360px;
+	max-width: calc(100vw - 40px);
+	pointer-events: none;
+}
+
+.vgui-admin .vgui-toaster .vgui-toast {
+	display: flex;
+	align-items: flex-start;
+	gap: var(--vgui-space-3);
+	box-sizing: border-box;
+	margin: 0;
+	padding: 12px 8px 12px 14px;
+	border: 1px solid var(--vgui-border);
+	border-left-width: 4px;
+	border-radius: var(--vgui-radius-control);
+	background: var(--vgui-card);
+	box-shadow: var(--vgui-shadow-pop);
+	color: var(--vgui-foreground);
+	pointer-events: auto;
+	animation: vgui-toast-in 180ms ease;
+}
+
+.vgui-admin .vgui-toaster .vgui-toast[data-type="success"] {
+	border-color: var(--vgui-border);
+	border-left-color: var(--vgui-success);
+}
+
+.vgui-admin .vgui-toaster .vgui-toast[data-type="error"] {
+	border-color: var(--vgui-border);
+	border-left-color: var(--vgui-destructive);
+}
+
+.vgui-admin .vgui-toaster .vgui-toast[data-state="closing"] {
+	opacity: 0;
+	transition: opacity 160ms ease;
+}
+
+.vgui-admin .vgui-toaster .vgui-toast__icon {
+	display: inline-flex;
+	flex: 0 0 auto;
+	padding-top: 1px;
+}
+
+.vgui-admin .vgui-toaster .vgui-toast[data-type="success"] .vgui-toast__icon {
+	color: var(--vgui-success);
+}
+
+.vgui-admin .vgui-toaster .vgui-toast[data-type="error"] .vgui-toast__icon {
+	color: var(--vgui-destructive);
+}
+
+.vgui-admin .vgui-toaster .vgui-toast__text {
+	flex: 1 1 auto;
+	margin: 0;
+	color: var(--vgui-foreground);
+	font-size: var(--vgui-text-body-size);
+	font-weight: 500;
+	line-height: var(--vgui-text-body-line);
+}
+
+.vgui-admin .vgui-toaster .vgui-toast__action,
+.vgui-admin .vgui-toaster .vgui-toast__close {
+	appearance: none;
+	display: inline-flex;
+	flex: 0 0 auto;
+	align-items: center;
+	justify-content: center;
+	box-sizing: border-box;
+	height: var(--vgui-h-icon);
+	min-height: var(--vgui-h-icon);
+	margin: -4px 0;
+	padding: 0 8px;
+	border: 0;
+	border-radius: var(--vgui-radius-control);
+	background: transparent;
+	box-shadow: none;
+	color: var(--vgui-primary);
+	font-family: inherit;
+	font-size: var(--vgui-text-body-size);
+	font-weight: 600;
+	line-height: var(--vgui-text-body-line);
+	cursor: pointer;
+	outline: none;
+	vertical-align: middle;
+}
+
+.vgui-admin .vgui-toaster .vgui-toast__close {
+	width: var(--vgui-h-icon);
+	padding: 0;
+	color: var(--vgui-muted-foreground);
+}
+
+.vgui-admin .vgui-toaster .vgui-toast__action:hover,
+.vgui-admin .vgui-toaster .vgui-toast__close:hover {
+	background: var(--vgui-muted-hover);
+	color: var(--vgui-foreground);
+}
+
+.vgui-admin .vgui-toaster .vgui-toast__action:focus-visible,
+.vgui-admin .vgui-toaster .vgui-toast__close:focus-visible {
+	outline: 2px solid var(--vgui-ring);
+	outline-offset: 2px;
+}
+
+@keyframes vgui-toast-in {
+	from {
+		opacity: 0;
+		transform: translateY(-8px);
+	}
+
+	to {
+		opacity: 1;
+		transform: translateY(0);
+	}
+}
+
+@media (max-width: 782px) {
+	.vgui-admin .vgui-save-bar {
+		right: 10px;
+		left: 10px;
+		bottom: 10px;
+		width: auto;
+		max-width: none;
+		flex-wrap: wrap;
+		gap: var(--vgui-space-2);
+		padding: 10px 12px;
+		transform: none;
+	}
+
+	.vgui-admin .vgui-save-bar[data-state="hidden"] {
+		transform: translateY(16px);
+	}
+
+	.vgui-admin .vgui-save-bar .vgui-save-bar__text {
+		flex: 1 1 100%;
+	}
+
+	.vgui-admin .vgui-save-bar .vgui-save-bar__actions {
+		flex: 1 1 100%;
+		justify-content: flex-end;
+	}
+
+	.vgui-admin .vgui-toaster {
+		right: 10px;
+		left: 10px;
+		width: auto;
+		max-width: none;
+	}
+
+	.vgui-admin .vgui-toaster .vgui-toast__action,
+	.vgui-admin .vgui-toaster .vgui-toast__close {
+		height: 44px;
+		min-height: 44px;
+		margin: -12px 0;
+	}
+
+	.vgui-admin .vgui-toaster .vgui-toast__close {
+		width: 44px;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.vgui-admin .vgui-save-bar,
+	.vgui-admin .vgui-save-bar[data-state="hidden"],
+	.vgui-admin .vgui-toaster .vgui-toast,
+	.vgui-admin .vgui-toaster .vgui-toast[data-state="closing"] {
+		animation: none;
+		transition: none;
+	}
+}
+
+@media (forced-colors: active) {
+	.vgui-admin .vgui-save-bar,
+	.vgui-admin .vgui-toaster .vgui-toast {
+		border: 1px solid CanvasText;
+		background: Canvas;
+		color: CanvasText;
+	}
+
+	.vgui-admin .vgui-save-bar .vgui-save-bar__text,
+	.vgui-admin .vgui-toaster .vgui-toast__text {
+		color: CanvasText;
+	}
+
+	.vgui-admin .vgui-field[data-dirty="true"] .vgui-label::after,
+	.vgui-admin .vgui-repeater[data-dirty="true"] .vgui-repeater__label::after {
+		background: Highlight;
+	}
+}

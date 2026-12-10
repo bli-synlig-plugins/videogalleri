@@ -1,0 +1,168 @@
+/* wpui button@1.1.0 */
+/* Checklist: appearance, background, border, radius, shadow, color, font, height, margin, padding, width, outline, transition, vertical-align. */
+
+.vgui-admin .vgui-btn {
+	appearance: none;
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	gap: var(--vgui-space-2);
+	box-sizing: border-box;
+	margin: 0;
+	border: 1px solid transparent;
+	border-radius: var(--vgui-radius-control);
+	background: transparent;
+	box-shadow: none;
+	color: var(--vgui-foreground);
+	font-family: inherit;
+	font-size: 13px;
+	font-weight: 600;
+	line-height: 20px;
+	height: var(--vgui-h-md);
+	min-height: var(--vgui-h-md);
+	padding: 0 14px;
+	width: auto;
+	max-width: 100%;
+	vertical-align: middle;
+	text-align: center;
+	text-decoration: none;
+	white-space: nowrap;
+	cursor: pointer;
+	outline: none;
+	transition: background-color 120ms ease, border-color 120ms ease, color 120ms ease;
+}
+
+.vgui-admin .vgui-btn[data-variant="primary"] {
+	background: var(--vgui-primary);
+	border-color: var(--vgui-primary);
+	color: var(--vgui-primary-foreground);
+}
+
+.vgui-admin .vgui-btn[data-variant="primary"]:hover {
+	background: var(--vgui-primary-hover);
+	border-color: var(--vgui-primary-hover);
+	color: var(--vgui-primary-foreground);
+}
+
+.vgui-admin .vgui-btn[data-variant="secondary"] {
+	background: var(--vgui-card);
+	border-color: var(--vgui-input);
+	color: var(--vgui-foreground);
+}
+
+.vgui-admin .vgui-btn[data-variant="secondary"]:hover {
+	background: var(--vgui-muted);
+	border-color: var(--vgui-input-hover);
+	color: var(--vgui-foreground);
+}
+
+.vgui-admin .vgui-btn[data-variant="ghost"] {
+	background: transparent;
+	border-color: transparent;
+	color: var(--vgui-foreground);
+}
+
+.vgui-admin .vgui-btn[data-variant="ghost"]:hover {
+	background: var(--vgui-muted-hover);
+	border-color: transparent;
+	color: var(--vgui-foreground);
+}
+
+.vgui-admin .vgui-btn[data-variant="destructive"] {
+	background: transparent;
+	border-color: transparent;
+	color: var(--vgui-destructive);
+	text-decoration: underline;
+	text-underline-offset: 2px;
+}
+
+.vgui-admin .vgui-btn[data-variant="destructive"]:hover {
+	background: var(--vgui-destructive-soft);
+	border-color: transparent;
+	color: var(--vgui-destructive);
+}
+
+.vgui-admin .vgui-btn[data-variant="link"] {
+	background: transparent;
+	border-color: transparent;
+	color: var(--vgui-primary);
+	height: auto;
+	min-height: 0;
+	padding: 0 4px;
+	text-decoration: underline;
+	text-underline-offset: 2px;
+}
+
+.vgui-admin .vgui-btn[data-variant="link"]:hover {
+	color: var(--vgui-primary-hover);
+}
+
+.vgui-admin .vgui-btn[data-size="sm"] {
+	height: var(--vgui-h-sm);
+	min-height: var(--vgui-h-sm);
+	padding: 0 10px;
+}
+
+.vgui-admin .vgui-btn[data-size="icon"] {
+	width: var(--vgui-h-icon);
+	height: var(--vgui-h-icon);
+	min-height: var(--vgui-h-icon);
+	padding: 0;
+}
+
+.vgui-admin .vgui-btn:focus,
+.vgui-admin .vgui-btn:focus-visible {
+	outline: 2px solid var(--vgui-ring);
+	outline-offset: 2px;
+	box-shadow: none;
+}
+
+.vgui-admin .vgui-btn:disabled,
+.vgui-admin .vgui-btn[aria-disabled="true"] {
+	opacity: 0.45;
+	cursor: not-allowed;
+}
+
+.vgui-admin .vgui-btn[aria-busy="true"] {
+	cursor: progress;
+}
+
+.vgui-admin .vgui-btn__spinner {
+	animation: vgui-spin 0.7s linear infinite;
+}
+
+@keyframes vgui-spin {
+	to {
+		transform: rotate(360deg);
+	}
+}
+
+@media (max-width: 782px) {
+	.vgui-admin .vgui-btn[data-size="icon"] {
+		width: 44px;
+		height: 44px;
+		min-height: 44px;
+	}
+}
+
+@media (forced-colors: active) {
+	.vgui-admin .vgui-btn {
+		border: 1px solid ButtonText;
+		background: Canvas;
+		color: ButtonText;
+	}
+
+	.vgui-admin .vgui-btn[data-variant="primary"] {
+		background: Highlight;
+		color: HighlightText;
+		border-color: Highlight;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.vgui-admin .vgui-btn,
+	.vgui-admin .vgui-btn__spinner {
+		animation: none;
+		transition: none;
+	}
+}

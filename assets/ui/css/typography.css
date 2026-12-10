@@ -1,0 +1,110 @@
+/* wpui typography@1.0.0 */
+.vgui-admin .vgui-h1,
+.vgui-admin .vgui-h2,
+.vgui-admin .vgui-h3 {
+	margin: 0;
+	padding: 0;
+	color: var(--vgui-foreground);
+	font-family: inherit;
+	font-weight: 600;
+}
+
+.vgui-admin .vgui-h1 {
+	font-size: var(--vgui-text-h1-size);
+	font-weight: 400;
+	line-height: var(--vgui-text-h1-line);
+}
+
+.vgui-admin .vgui-h2 {
+	font-size: var(--vgui-text-h2-size);
+	line-height: var(--vgui-text-h2-line);
+}
+
+.vgui-admin .vgui-h3 {
+	font-size: var(--vgui-text-h3-size);
+	line-height: var(--vgui-text-h3-line);
+}
+
+.vgui-admin .vgui-text {
+	margin: 0;
+	max-width: 62ch;
+	color: var(--vgui-foreground);
+	font-family: inherit;
+	font-size: var(--vgui-text-body-size);
+	font-weight: 400;
+	line-height: var(--vgui-text-body-line);
+}
+
+.vgui-admin .vgui-text[data-variant="muted"] {
+	color: var(--vgui-muted-foreground);
+	font-size: var(--vgui-text-muted-size);
+	line-height: var(--vgui-text-muted-line);
+}
+
+.vgui-admin .vgui-text[data-variant="subtle"] {
+	color: var(--vgui-subtle-foreground);
+}
+
+.vgui-admin .vgui-text[data-variant="small"] {
+	color: var(--vgui-muted-foreground);
+	font-size: var(--vgui-text-small-size);
+	font-weight: 500;
+	line-height: var(--vgui-text-small-line);
+}
+
+.vgui-admin .vgui-code {
+	padding: 1px 4px;
+	border-radius: 4px;
+	background: var(--vgui-muted);
+	color: var(--vgui-foreground);
+	font-family: var(--vgui-font-mono);
+	font-size: var(--vgui-text-body-size);
+	line-height: var(--vgui-text-body-line);
+}
+
+.vgui-admin a.vgui-link {
+	color: var(--vgui-primary);
+	font-weight: 600;
+	text-decoration: underline;
+	text-underline-offset: 2px;
+}
+
+.vgui-admin a.vgui-link:hover {
+	color: var(--vgui-primary-hover);
+}
+
+.vgui-admin a.vgui-link:focus,
+.vgui-admin a.vgui-link:focus-visible {
+	outline: 2px solid var(--vgui-ring);
+	outline-offset: 2px;
+}
+
+.vgui-admin .vgui-page-header {
+	display: flex;
+	flex-direction: column;
+	gap: 4px;
+}
+
+.vgui-admin .vgui-page-header__row {
+	display: flex;
+	align-items: center;
+	flex-wrap: wrap;
+	gap: 10px;
+}
+
+.vgui-admin .vgui-page-header__actions {
+	display: flex;
+	align-items: center;
+	gap: var(--vgui-space-2);
+	margin-left: auto;
+}
+
+@media (forced-colors: active) {
+	.vgui-admin a.vgui-link {
+		color: LinkText;
+	}
+}
+
+.vgui-admin .vgui-page-header .vgui-text {
+	max-width: none;
+}

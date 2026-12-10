@@ -1,0 +1,99 @@
+/* wpui core@1.2.1 */
+/* kodekassa-ui tokens. Scoped so they never leak into WordPress. */
+
+.vgui-admin,
+body.vgui-screen-editor {
+	--vgui-background: #f3f4f7;
+	--vgui-card: #ffffff;
+	--vgui-foreground: #161a23;
+	--vgui-muted-foreground: #6a7183;
+	/* Text on the gray page background. muted-foreground is 4.44:1 there and stays on white only. */
+	--vgui-subtle-foreground: #525868;
+	--vgui-border: #e2e5ec;
+	--vgui-input: #858c9b;
+	--vgui-input-hover: #5c6370;
+	--vgui-primary: #3341f5;
+	--vgui-primary-hover: #2733d4;
+	--vgui-primary-foreground: #ffffff;
+	--vgui-accent: #eceeff;
+	--vgui-accent-border: #c9cdfd;
+	--vgui-muted: #f8f9fb;
+	--vgui-muted-hover: #eaecf1;
+	--vgui-success: #12805c;
+	--vgui-success-soft: #eff8f4;
+	--vgui-destructive: #c42b2b;
+	--vgui-destructive-hover: #a32121;
+	--vgui-destructive-soft: #fdeded;
+	--vgui-warning: #9a5800;
+	--vgui-warning-soft: #fff4df;
+	--vgui-warning-border: #e8b04a;
+	--vgui-inverse: #2a303d;
+	--vgui-inverse-border: #3d4455;
+	--vgui-inverse-bar: #161a23;
+	--vgui-disabled-fg: #a1a7b4;
+	--vgui-track: #dde0e7;
+	--vgui-switch-off: #858c9b;
+	--vgui-ring: var(--vgui-primary);
+	--vgui-ring-inverse: #ffffff;
+	--vgui-radius-card: 12px;
+	--vgui-radius-control: 9px;
+	--vgui-radius-pill: 99px;
+	--vgui-space-1: 4px;
+	--vgui-space-2: 8px;
+	--vgui-space-3: 12px;
+	--vgui-space-4: 16px;
+	--vgui-space-5: 20px;
+	--vgui-space-6: 22px;
+	--vgui-shadow-thumb: 0 1px 2px #161a2333;
+	--vgui-shadow-lift: 0 2px 8px #161a2314;
+	--vgui-shadow-pop: 0 8px 24px #161a231f;
+	--vgui-shadow-bar: 0 12px 32px #161a2347;
+	--vgui-h-sm: 30px;
+	--vgui-h-md: 36px;
+	--vgui-h-icon: 28px;
+	--vgui-z-save: 100000;
+	--vgui-z-toast: 100001;
+	--vgui-z-dialog: 100002;
+	--vgui-adminbar-h: 32px;
+	--vgui-sticky-top: calc(var(--vgui-adminbar-h) + 14px);
+	--vgui-font: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen-Sans, Ubuntu, Cantarell, "Helvetica Neue", sans-serif;
+	--vgui-font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+	--vgui-text-h1-size: 23px;
+	--vgui-text-h1-line: 30px;
+	--vgui-text-h2-size: 17px;
+	--vgui-text-h2-line: 24px;
+	--vgui-text-h3-size: 14px;
+	--vgui-text-h3-line: 20px;
+	--vgui-text-label-size: 13px;
+	--vgui-text-label-line: 20px;
+	--vgui-text-body-size: 13px;
+	--vgui-text-body-line: 20px;
+	--vgui-text-muted-size: 12px;
+	--vgui-text-muted-line: 18px;
+	--vgui-text-small-size: 11px;
+	--vgui-text-small-line: 16px;
+	color: var(--vgui-foreground);
+	font-family: var(--vgui-font);
+	font-size: var(--vgui-text-body-size);
+	line-height: var(--vgui-text-body-line);
+}
+
+/* WordPress admin bar is 46px tall at max-width 782px (verified in 6.0 and 7.2). */
+@media (max-width: 782px) {
+	.vgui-admin,
+	body.vgui-screen-editor {
+		--vgui-adminbar-h: 46px;
+	}
+}
+
+/*
+ * At max-width 600px, #wpadminbar is position:absolute and scrolls away
+ * (verified in wp-includes/css/admin-bar.css, WordPress 6.0 and 7.2).
+ * Sticky offsets use 0. The bar still covers the top 46px until the page scrolls.
+ */
+@media (max-width: 600px) {
+	.vgui-admin,
+	body.vgui-screen-editor {
+		--vgui-adminbar-h: 0px;
+	}
+}

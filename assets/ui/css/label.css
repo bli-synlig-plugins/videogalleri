@@ -1,0 +1,18 @@
+/* wpui label@1.0.0 */
+.vgui-admin .vgui-label {
+	display: inline-flex;
+	align-items: baseline;
+	gap: 4px;
+	margin: 0;
+	color: var(--vgui-foreground);
+	font-family: inherit;
+	font-size: var(--vgui-text-label-size);
+	font-weight: 600;
+	line-height: var(--vgui-text-label-line);
+	cursor: pointer;
+}
+
+.vgui-admin .vgui-label__required {
+	color: var(--vgui-destructive);
+	font-weight: 600;
+}

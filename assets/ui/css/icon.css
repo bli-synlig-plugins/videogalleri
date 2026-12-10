@@ -1,0 +1,7 @@
+/* wpui icon@1.1.0 */
+.vgui-admin .vgui-icon {
+	display: block;
+	flex: none;
+	vertical-align: middle;
+	color: currentColor;
+}
