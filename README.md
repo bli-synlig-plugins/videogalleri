@@ -2,7 +2,7 @@
 
 WordPress-plugin for videogalleri med horisontal slider, frittstående videospiller og egne undersider per video. Støtte for YouTube, Vimeo, Kontainer og direkte videofiler (MP4). Videoer kan kobles til prosjekter, sider eller innlegg.
 
-**Versjon:** 1.6.0  
+**Versjon:** 1.7.0  
 **Forfatter:** Benjamin Pedersen
 
 ## Krav
@@ -19,23 +19,24 @@ WordPress-plugin for videogalleri med horisontal slider, frittstående videospil
 
 ## Admin
 
-- **Videogalleri** i menyen: opprett og rediger videoer i samme Motion-skall som Innstillinger. Sidebar med **Legg til ny video** og **Innstillinger**.
-- Tittel og WordPress-permalenke under tittelen. Slug kan redigeres og lagres.
-- **Video**-felt: lim inn YouTube-, Vimeo- eller Kontainer-lenke, Kontainer sin iframe- eller video-kode, eller en direkte lenke til en videofil (MP4, WebM, MOV). Varighet og thumbnail hentes automatisk for YouTube og Vimeo. For Kontainer og opplastede filer setter du utvalgt bilde selv. Utvalgt bilde vises som cover på MP4 og Kontainer. Spilleren forhåndslaster videoen, viser en spinner mens den venter, og har jevn progress-bar. Varighet hentes fra mediebiblioteket når filen ligger der. **Vis i videogalleri** styrer om videoen vises i listen.
-- **Koblet innhold**: koble videoen til ett eller flere prosjekter, sider eller innlegg. Hver kobling kan ha egen knappetekst, eller skjules uten å fjerne koblingen. Tom tekst bruker «Les mer».
-- **Rekkefølge**: egen side for å sortere videoer (drag-and-drop).
-- **Innstillinger**: farger for avspillingsknapp, videoundersider, spiller og lenkeknapp. Siden er bygd med kodekassa-ui (se under).
+Hele adminpanelet er bygd med kodekassa-ui (se under).
+
+- **Videoeditor** (Legg til ny video / Rediger video): tittel med lenken under, kort for **Video** og **Koblet innhold**, og en sidestolpe med **Publisering** (status Publisert, Kladd eller Privat, kortnavn, dato, Forhåndsvis, Oppdater og Flytt til papirkurven) og **Utvalgt bilde**. Endringer lagres fra lagringslinjen nederst, med Ctrl/Cmd+S eller Oppdater, uten at siden lastes på nytt. En ny video får den vanlige redigeringssiden etter første lagring.
+- **Video**: lim inn YouTube-, Vimeo- eller Kontainer-lenke, Kontainer sin iframe- eller video-kode, eller en direkte lenke til en videofil (MP4, WebM, MOV). Varighet og miniatyrbilde hentes automatisk for YouTube og Vimeo. For Kontainer og opplastede filer setter du utvalgt bilde selv. Utvalgt bilde vises som cover på MP4 og Kontainer. Varighet hentes fra mediebiblioteket når filen ligger der. **Vis i videogalleri** styrer om videoen vises i listen.
+- **Koblet innhold**: finn en side, et innlegg eller et prosjekt i søket og trykk **Legg til**. Hver kobling er en rad som kan flyttes opp og ned, fjernes, og få egen knappetekst, eller skjules uten å fjerne koblingen. Tom tekst bruker «Les mer».
+- **Rekkefølge**: flytt videoene med pilknappene eller dra radene, og lagre fra lagringslinjen. Raden viser miniatyr, koblinger og status.
+- **Innstillinger**: farger for avspillingsknapp, videoundersider, spiller og lenkeknapp.
 
 Videoundersider bruker slug **`/video/{navn}/`**.
 
 ## UI-bibliotek (kodekassa-ui)
 
-Innstillingssiden er bygd med [kodekassa-ui](https://ui.kodekassa.no), kopiert inn med `wpui` og prefikset `vgui` (`vgui_button()`, `.vgui-btn`, `window.Vgui`). Bibliotekets filer ligger i `includes/ui/` og `assets/ui/`, og `wpui.json` og `wpui.lock.json` sier hvilke versjoner som er installert. Registeret er låst til v1.0.0 (`https://ui.kodekassa.no/r/v1.0.0/{name}.json`), som aldri endres.
+Adminpanelet er bygd med [kodekassa-ui](https://ui.kodekassa.no), kopiert inn med `wpui` og prefikset `vgui` (`vgui_button()`, `.vgui-btn`, `window.Vgui`). Bibliotekets filer ligger i `includes/ui/` og `assets/ui/`, og `wpui.json` og `wpui.lock.json` sier hvilke versjoner som er installert. Registeret peker foreløpig på hovedregisteret (`https://ui.kodekassa.no/r/{name}.json`), som følger siste versjon av komponentene. Det låses til en fast versjon når biblioteket har sluppet neste versjon.
 
 - Ikke rediger `includes/ui/` og `assets/ui/` for hånd. Lokale endringer er lov, men `wpui diff` viser dem, og `wpui update` spør før den skriver over.
 - Se lokale endringer mot den låste versjonen: `npx @kodekassa/ui diff`.
-- Ny versjon av biblioteket: `npx @kodekassa/ui diff --to v1.1.0` viser hva som endres, og `npx @kodekassa/ui update --to v1.1.0` oppdaterer filene og låsen. Les changeloggen, test innstillingssiden, commit.
-- CSS og JS lastes bare på innstillingssiden, fra `includes/ui/ui.manifest.json`. Rekkefølgesiden og videoeditoren bruker fortsatt `assets/admin.css` og `assets/admin-settings.css`.
+- Ny versjon av biblioteket: `npx @kodekassa/ui diff --to v1.1.0` viser hva som endres, og `npx @kodekassa/ui update --to v1.1.0` oppdaterer filene og låsen. Les changeloggen, test editoren, Rekkefølge og Innstillinger, commit.
+- CSS og JS lastes bare på pluginens egne skjermer (videoeditoren, Rekkefølge og Innstillinger), fra `includes/ui/ui.manifest.json`. `assets/admin.js` og `assets/admin.css` er det lille som er pluginens eget: søket i Koblet innhold, oppdatering etter lagring og flytting i Rekkefølge.
 
 ## Shortcodes
 

@@ -1,4 +1,4 @@
-/* wpui core@1.2.1 */
+/* wpui core@1.3.0 */
 /* kodekassa-ui core. Behaviour roots use data-vgui. */
 (function () {
 	'use strict';

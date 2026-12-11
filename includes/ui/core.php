@@ -1,5 +1,5 @@
 <?php
-/* wpui core@1.2.1 */
+/* wpui core@1.3.0 */
 /**
  * Core helpers for kodekassa-ui.
  *
@@ -11,7 +11,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 if ( ! defined( 'VGUI_UI_VERSION' ) ) {
-	define( 'VGUI_UI_VERSION', '1.2.1' );
+	define( 'VGUI_UI_VERSION', '1.3.0' );
 }
 
 /**

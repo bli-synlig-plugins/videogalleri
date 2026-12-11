@@ -1,0 +1,47 @@
+/* wpui empty@1.0.0 */
+.vgui-admin .vgui-empty {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	gap: 6px;
+	padding: 28px 16px;
+	border: 1px dashed var(--vgui-border);
+	border-radius: var(--vgui-radius-card);
+	background: var(--vgui-card);
+	text-align: center;
+}
+
+.vgui-admin .vgui-empty__media {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	width: 36px;
+	height: 36px;
+	margin-bottom: 4px;
+	border-radius: var(--vgui-radius-pill);
+	background: var(--vgui-muted);
+	color: var(--vgui-foreground);
+}
+
+.vgui-admin .vgui-empty__title,
+.vgui-admin .vgui-empty__description {
+	margin: 0;
+	max-width: 36ch;
+}
+
+.vgui-admin .vgui-empty__title {
+	color: var(--vgui-foreground);
+	font-size: 14px;
+	font-weight: 600;
+	line-height: 20px;
+}
+
+.vgui-admin .vgui-empty__description {
+	color: var(--vgui-muted-foreground);
+	font-size: 13px;
+	line-height: 20px;
+}
+
+.vgui-admin .vgui-empty__content {
+	margin-top: 8px;
+}

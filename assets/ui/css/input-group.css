@@ -1,0 +1,73 @@
+/* wpui input-group@1.1.0 */
+.vgui-admin .vgui-input-group {
+	display: flex;
+	align-items: stretch;
+	width: 100%;
+	min-width: 0;
+}
+
+.vgui-admin .vgui-input-group .vgui-input {
+	width: auto;
+	flex: 1 1 auto;
+	min-width: 0;
+	border-radius: 0;
+}
+
+.vgui-admin .vgui-input-group .vgui-input:first-child {
+	border-radius: var(--vgui-radius-control) 0 0 var(--vgui-radius-control);
+}
+
+.vgui-admin .vgui-input-group .vgui-input:last-child {
+	border-radius: 0 var(--vgui-radius-control) var(--vgui-radius-control) 0;
+}
+
+.vgui-admin .vgui-input-group .vgui-input:only-child {
+	border-radius: var(--vgui-radius-control);
+}
+
+.vgui-admin .vgui-input-group__addon {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	flex: none;
+	padding: 0 10px;
+	border: 1px solid var(--vgui-input);
+	background: var(--vgui-muted);
+	color: var(--vgui-foreground);
+	font-size: 13px;
+	font-weight: 600;
+	line-height: 20px;
+}
+
+.vgui-admin .vgui-input-group__addon:first-child {
+	border-right: 0;
+	border-radius: var(--vgui-radius-control) 0 0 var(--vgui-radius-control);
+}
+
+.vgui-admin .vgui-input-group__addon:last-child {
+	border-left: 0;
+	border-radius: 0 var(--vgui-radius-control) var(--vgui-radius-control) 0;
+}
+
+/* One focus ring around the whole group, as in shadcn, instead of a ring on the input that runs
+ * into the addon next to it. The input keeps its blue border. */
+.vgui-admin .vgui-input-group {
+	border-radius: var(--vgui-radius-control);
+}
+
+.vgui-admin .vgui-input-group:has(:focus-visible),
+.vgui-admin .vgui-input-group:has(input:focus) {
+	outline: 2px solid var(--vgui-ring);
+	outline-offset: 2px;
+}
+
+.vgui-admin .vgui-input-group:has([aria-invalid="true"]:focus) {
+	outline-color: var(--vgui-destructive);
+}
+
+.vgui-admin .vgui-input-group .vgui-input:focus,
+.vgui-admin .vgui-input-group .vgui-input:focus-visible {
+	position: relative;
+	z-index: 1;
+	outline: none;
+}

@@ -1,5 +1,5 @@
 {
-  "registry": "https://ui.kodekassa.no/r/v1.0.0/{name}.json",
+  "registry": "https://ui.kodekassa.no/r/{name}.json",
   "prefix": "vgui",
   "textdomain": "videogalleri",
   "dir": "includes/ui",

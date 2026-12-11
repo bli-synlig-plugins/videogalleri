@@ -1,5 +1,5 @@
 <?php
-/* wpui icon@1.1.0 */
+/* wpui icon@1.2.0 */
 /**
  * Lucide icon subset.
  *
@@ -31,6 +31,7 @@ function vgui_icon_paths() {
 		'chevron-up'    => '<path d="m18 15-6-6-6 6"></path>',
 		'circle-alert'  => '<circle cx="12" cy="12" r="10"></circle><line x1="12" x2="12" y1="8" y2="12"></line><line x1="12" x2="12.01" y1="16" y2="16"></line>',
 		'circle-check'  => '<circle cx="12" cy="12" r="10"></circle><path d="m9 12 2 2 4-4"></path>',
+		'image'         => '<path d="M5 3h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z"></path><circle cx="9" cy="9" r="2"></circle><path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"></path>',
 		'info'          => '<circle cx="12" cy="12" r="10"></circle><path d="M12 16v-4"></path><path d="M12 8h.01"></path>',
 		'loader-circle' => '<path d="M21 12a9 9 0 1 1-6.219-8.56"></path>',
 		'plus'          => '<path d="M5 12h14"></path><path d="M12 5v14"></path>',

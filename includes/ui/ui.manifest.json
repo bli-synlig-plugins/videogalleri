@@ -14,7 +14,20 @@
     "field",
     "select",
     "slider",
-    "color-input"
+    "color-input",
+    "button-group",
+    "cpt-editor",
+    "media-field",
+    "accordion",
+    "dialog",
+    "textarea",
+    "repeater",
+    "switch",
+    "toggle-group",
+    "input-group",
+    "item",
+    "empty",
+    "spinner"
   ],
   "css": [
     "tokens.css",
@@ -32,7 +45,20 @@
     "field.css",
     "select.css",
     "slider.css",
-    "color-input.css"
+    "color-input.css",
+    "button-group.css",
+    "cpt-editor.css",
+    "media-field.css",
+    "accordion.css",
+    "dialog.css",
+    "textarea.css",
+    "repeater.css",
+    "switch.css",
+    "toggle-group.css",
+    "input-group.css",
+    "item.css",
+    "empty.css",
+    "spinner.css"
   ],
   "js": [
     "core.js",
@@ -40,6 +66,11 @@
     "button.js",
     "save-bar.js",
     "slider.js",
-    "color-input.js"
+    "color-input.js",
+    "cpt-editor.js",
+    "media-field.js",
+    "accordion.js",
+    "dialog.js",
+    "repeater.js"
   ]
 }
