@@ -31,7 +31,7 @@ Videoundersider bruker slug **`/video/{navn}/`**.
 
 ## UI-bibliotek (kodekassa-ui)
 
-Adminpanelet er bygd med [kodekassa-ui](https://ui.kodekassa.no), kopiert inn med `wpui` og prefikset `vgui` (`vgui_button()`, `.vgui-btn`, `window.Vgui`). Bibliotekets filer ligger i `includes/ui/` og `assets/ui/`, og `wpui.json` og `wpui.lock.json` sier hvilke versjoner som er installert. Registeret peker foreløpig på hovedregisteret (`https://ui.kodekassa.no/r/{name}.json`), som følger siste versjon av komponentene. Det låses til en fast versjon når biblioteket har sluppet neste versjon.
+Adminpanelet er bygd med [kodekassa-ui](https://ui.kodekassa.no), kopiert inn med `wpui` og prefikset `vgui` (`vgui_button()`, `.vgui-btn`, `window.Vgui`). Bibliotekets filer ligger i `includes/ui/` og `assets/ui/`, og `wpui.json` og `wpui.lock.json` sier hvilke versjoner som er installert. Registeret er låst til v1.1.0 (`https://ui.kodekassa.no/r/v1.1.0/{name}.json`), som aldri endres. Oppgrader med `npx @kodekassa/ui@<versjon> update` etter å ha endret `registry` i `wpui.json`.
 
 - Ikke rediger `includes/ui/` og `assets/ui/` for hånd. Lokale endringer er lov, men `wpui diff` viser dem, og `wpui update` spør før den skriver over.
 - Se lokale endringer mot den låste versjonen: `npx @kodekassa/ui diff`.
