@@ -25,7 +25,7 @@ if ( ! defined( 'ABSPATH' ) ) {
  * }
  * @return string
  */
-function vg_badge( array $args = array() ) {
+function vgui_badge( array $args = array() ) {
 	$a = wp_parse_args(
 		$args,
 		array(
@@ -41,15 +41,15 @@ function vg_badge( array $args = array() ) {
 	if ( 'neutral' === $a['variant'] ) {
 		$a['variant'] = 'secondary';
 	}
-	$a['variant'] = vg_enum(
+	$a['variant'] = vgui_enum(
 		$a['variant'],
 		array( 'default', 'secondary', 'outline', 'success', 'warning', 'destructive' ),
 		'default'
 	);
-	$a['shape'] = vg_enum( $a['shape'], array( 'pill', 'circle' ), 'pill' );
+	$a['shape'] = vgui_enum( $a['shape'], array( 'pill', 'circle' ), 'pill' );
 
 	$attrs = array(
-		'class'        => vg_classes( 'vg-badge', $a['class'] ),
+		'class'        => vgui_classes( 'vgui-badge', $a['class'] ),
 		'data-variant' => $a['variant'],
 		'data-shape'   => $a['shape'],
 	);
@@ -59,9 +59,9 @@ function vg_badge( array $args = array() ) {
 
 	$inner = '';
 	if ( '' !== (string) $a['icon'] ) {
-		$inner .= vg_icon( (string) $a['icon'], array( 'size' => 12 ) );
+		$inner .= vgui_icon( (string) $a['icon'], array( 'size' => 12 ) );
 	}
 	$inner .= esc_html( (string) $a['label'] );
 
-	return '<span' . vg_attrs( $attrs ) . '>' . $inner . '</span>';
+	return '<span' . vgui_attrs( $attrs ) . '>' . $inner . '</span>';
 }

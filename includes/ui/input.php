@@ -29,7 +29,7 @@ if ( ! defined( 'ABSPATH' ) ) {
  * }
  * @return string
  */
-function vg_input( array $args = array() ) {
+function vgui_input( array $args = array() ) {
 	$a = wp_parse_args(
 		$args,
 		array(
@@ -48,14 +48,14 @@ function vg_input( array $args = array() ) {
 		)
 	);
 
-	$a['type'] = vg_enum(
+	$a['type'] = vgui_enum(
 		$a['type'],
 		array( 'text', 'email', 'url', 'password', 'search', 'number', 'tel', 'date', 'time', 'datetime-local' ),
 		'text'
 	);
 
 	$attrs = array(
-		'class' => vg_classes( 'vg-input', $a['class'] ),
+		'class' => vgui_classes( 'vgui-input', $a['class'] ),
 		'type'  => $a['type'],
 		'value' => (string) $a['value'],
 	);
@@ -87,5 +87,5 @@ function vg_input( array $args = array() ) {
 		$attrs = array_merge( $attrs, $a['attrs'] );
 	}
 
-	return '<input' . vg_attrs( $attrs ) . ' />';
+	return '<input' . vgui_attrs( $attrs ) . ' />';
 }

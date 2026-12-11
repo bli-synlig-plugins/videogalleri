@@ -1,5 +1,5 @@
 <?php
-/* wpui icon@1.0.0 */
+/* wpui icon@1.1.0 */
 /**
  * Lucide icon subset.
  *
@@ -20,8 +20,10 @@ if ( ! defined( 'ABSPATH' ) ) {
  *
  * @return array<string,string>
  */
-function vg_icon_paths() {
+function vgui_icon_paths() {
 	return array(
+		'arrow-down'    => '<path d="M12 5v14"></path><path d="m19 12-7 7-7-7"></path>',
+		'arrow-up'      => '<path d="m5 12 7-7 7 7"></path><path d="M12 19V5"></path>',
 		'check'         => '<path d="M20 6 9 17l-5-5"></path>',
 		'chevron-down'  => '<path d="m6 9 6 6 6-6"></path>',
 		'chevron-left'  => '<path d="m15 18-6-6 6-6"></path>',
@@ -34,6 +36,7 @@ function vg_icon_paths() {
 		'plus'          => '<path d="M5 12h14"></path><path d="M12 5v14"></path>',
 		'search'        => '<circle cx="11" cy="11" r="8"></circle><path d="m21 21-4.3-4.3"></path>',
 		'settings'      => '<path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"></path><circle cx="12" cy="12" r="3"></circle>',
+		'trash-2'       => '<path d="M3 6h18"></path><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"></path><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"></path><line x1="10" x2="10" y1="11" y2="17"></line><line x1="14" x2="14" y1="11" y2="17"></line>',
 		'x'             => '<path d="M18 6 6 18"></path><path d="m6 6 12 12"></path>',
 	);
 }
@@ -49,8 +52,8 @@ function vg_icon_paths() {
  * }
  * @return string
  */
-function vg_icon( $name, array $args = array() ) {
-	$paths = vg_icon_paths();
+function vgui_icon( $name, array $args = array() ) {
+	$paths = vgui_icon_paths();
 	$name = is_string( $name ) ? $name : '';
 	if ( ! isset( $paths[ $name ] ) ) {
 		_doing_it_wrong( __FUNCTION__, esc_html__( 'Ukjent ikon.', 'videogalleri' ), '1.0.0' );
@@ -73,7 +76,7 @@ function vg_icon( $name, array $args = array() ) {
 
 	$label = is_string( $args['label'] ) ? $args['label'] : '';
 	$attrs = array(
-		'class'            => vg_classes( 'vg-icon', $args['class'] ),
+		'class'            => vgui_classes( 'vgui-icon', $args['class'] ),
 		'xmlns'            => 'http://www.w3.org/2000/svg',
 		'width'            => (string) $size,
 		'height'           => (string) $size,
@@ -93,5 +96,5 @@ function vg_icon( $name, array $args = array() ) {
 		$attrs['aria-label'] = $label;
 	}
 
-	return '<svg' . vg_attrs( $attrs ) . '>' . $paths[ $name ] . '</svg>';
+	return '<svg' . vgui_attrs( $attrs ) . '>' . $paths[ $name ] . '</svg>';
 }

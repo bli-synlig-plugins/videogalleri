@@ -24,7 +24,7 @@ if ( ! defined( 'ABSPATH' ) ) {
  * }
  * @return string
  */
-function vg_heading( array $args = array() ) {
+function vgui_heading( array $args = array() ) {
 	$a = wp_parse_args(
 		$args,
 		array(
@@ -41,14 +41,14 @@ function vg_heading( array $args = array() ) {
 	}
 
 	$attrs = array(
-		'class' => vg_classes( 'vg-h' . $level, $a['class'] ),
+		'class' => vgui_classes( 'vgui-h' . $level, $a['class'] ),
 	);
 	if ( is_array( $a['attrs'] ) ) {
 		$attrs = array_merge( $attrs, $a['attrs'] );
 	}
 
 	$tag = 'h' . $level;
-	return '<' . $tag . vg_attrs( $attrs ) . '>' . esc_html( (string) $a['text'] ) . '</' . $tag . '>';
+	return '<' . $tag . vgui_attrs( $attrs ) . '>' . esc_html( (string) $a['text'] ) . '</' . $tag . '>';
 }
 
 /**
@@ -66,7 +66,7 @@ function vg_heading( array $args = array() ) {
  * }
  * @return string
  */
-function vg_text( array $args = array() ) {
+function vgui_text( array $args = array() ) {
 	$a = wp_parse_args(
 		$args,
 		array(
@@ -78,18 +78,18 @@ function vg_text( array $args = array() ) {
 		)
 	);
 
-	$a['variant'] = vg_enum( $a['variant'], array( 'body', 'muted', 'subtle', 'small' ), 'body' );
-	$a['tag'] = vg_enum( $a['tag'], array( 'p', 'span' ), 'p' );
+	$a['variant'] = vgui_enum( $a['variant'], array( 'body', 'muted', 'subtle', 'small' ), 'body' );
+	$a['tag'] = vgui_enum( $a['tag'], array( 'p', 'span' ), 'p' );
 
 	$attrs = array(
-		'class'        => vg_classes( 'vg-text', $a['class'] ),
+		'class'        => vgui_classes( 'vgui-text', $a['class'] ),
 		'data-variant' => $a['variant'],
 	);
 	if ( is_array( $a['attrs'] ) ) {
 		$attrs = array_merge( $attrs, $a['attrs'] );
 	}
 
-	return '<' . $a['tag'] . vg_attrs( $attrs ) . '>' . esc_html( (string) $a['text'] ) . '</' . $a['tag'] . '>';
+	return '<' . $a['tag'] . vgui_attrs( $attrs ) . '>' . esc_html( (string) $a['text'] ) . '</' . $a['tag'] . '>';
 }
 
 /**
@@ -98,7 +98,7 @@ function vg_text( array $args = array() ) {
  * @param array $args text, class, attrs.
  * @return string
  */
-function vg_code( array $args = array() ) {
+function vgui_code( array $args = array() ) {
 	$a = wp_parse_args(
 		$args,
 		array(
@@ -107,11 +107,11 @@ function vg_code( array $args = array() ) {
 			'attrs' => array(),
 		)
 	);
-	$attrs = array( 'class' => vg_classes( 'vg-code', $a['class'] ) );
+	$attrs = array( 'class' => vgui_classes( 'vgui-code', $a['class'] ) );
 	if ( is_array( $a['attrs'] ) ) {
 		$attrs = array_merge( $attrs, $a['attrs'] );
 	}
-	return '<code' . vg_attrs( $attrs ) . '>' . esc_html( (string) $a['text'] ) . '</code>';
+	return '<code' . vgui_attrs( $attrs ) . '>' . esc_html( (string) $a['text'] ) . '</code>';
 }
 
 /**
@@ -125,7 +125,7 @@ function vg_code( array $args = array() ) {
  * }
  * @return string
  */
-function vg_link( array $args = array() ) {
+function vgui_link( array $args = array() ) {
 	$a = wp_parse_args(
 		$args,
 		array(
@@ -136,13 +136,13 @@ function vg_link( array $args = array() ) {
 		)
 	);
 	$attrs = array(
-		'class' => vg_classes( 'vg-link', $a['class'] ),
+		'class' => vgui_classes( 'vgui-link', $a['class'] ),
 		'href'  => (string) $a['href'],
 	);
 	if ( is_array( $a['attrs'] ) ) {
 		$attrs = array_merge( $attrs, $a['attrs'] );
 	}
-	return '<a' . vg_attrs( $attrs ) . '>' . esc_html( (string) $a['label'] ) . '</a>';
+	return '<a' . vgui_attrs( $attrs ) . '>' . esc_html( (string) $a['label'] ) . '</a>';
 }
 
 /**
@@ -159,7 +159,7 @@ function vg_link( array $args = array() ) {
  * @param mixed $children Action HTML, already escaped.
  * @return string
  */
-function vg_page_header( array $args = array(), $children = '' ) {
+function vgui_page_header( array $args = array(), $children = '' ) {
 	$a = wp_parse_args(
 		$args,
 		array(
@@ -172,34 +172,34 @@ function vg_page_header( array $args = array(), $children = '' ) {
 		)
 	);
 
-	$row = vg_heading(
+	$row = vgui_heading(
 		array(
 			'level' => 1,
 			'text'  => (string) $a['title'],
 		)
 	);
 	if ( '' !== (string) $a['badge'] ) {
-		$row .= vg_badge(
+		$row .= vgui_badge(
 			array(
 				'label'   => (string) $a['badge'],
 				'variant' => (string) $a['badge_variant'],
 			)
 		);
 	}
-	$actions = vg_render_children( $children );
+	$actions = vgui_render_children( $children );
 	if ( '' !== $actions ) {
-		$row .= '<div class="vg-page-header__actions">' . $actions . '</div>';
+		$row .= '<div class="vgui-page-header__actions">' . $actions . '</div>';
 	}
 
-	$html = '<header' . vg_attrs(
+	$html = '<header' . vgui_attrs(
 		array_merge(
-			array( 'class' => vg_classes( 'vg-page-header', $a['class'] ) ),
+			array( 'class' => vgui_classes( 'vgui-page-header', $a['class'] ) ),
 			is_array( $a['attrs'] ) ? $a['attrs'] : array()
 		)
 	) . '>';
-	$html .= '<div class="vg-page-header__row">' . $row . '</div>';
+	$html .= '<div class="vgui-page-header__row">' . $row . '</div>';
 	if ( '' !== (string) $a['description'] ) {
-		$html .= vg_text(
+		$html .= vgui_text(
 			array(
 				'text'    => (string) $a['description'],
 				'variant' => 'subtle',

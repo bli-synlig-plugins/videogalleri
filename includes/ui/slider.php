@@ -16,7 +16,7 @@ if ( ! defined( 'ABSPATH' ) ) {
  * @param array $args Arguments.
  * @return string
  */
-function vg_slider( array $args = array() ) {
+function vgui_slider( array $args = array() ) {
 	$a = wp_parse_args(
 		$args,
 		array(
@@ -35,10 +35,10 @@ function vg_slider( array $args = array() ) {
 		)
 	);
 
-	$id = '' !== (string) $a['id'] ? (string) $a['id'] : vg_uid( 'slider' );
+	$id = '' !== (string) $a['id'] ? (string) $a['id'] : vgui_uid( 'slider' );
 	$value_id = $id . '-value';
 	$attrs = array(
-		'class'            => 'vg-slider__input',
+		'class'            => 'vgui-slider__input',
 		'type'             => 'range',
 		'id'               => $id,
 		'value'            => (string) $a['value'],
@@ -67,13 +67,13 @@ function vg_slider( array $args = array() ) {
 	}
 
 	$root = array(
-		'class'           => vg_classes( 'vg-slider', $a['class'] ),
-		'data-vg'        => 'slider',
+		'class'           => vgui_classes( 'vgui-slider', $a['class'] ),
+		'data-vgui'        => 'slider',
 		'data-suffix'     => (string) $a['suffix'],
 	);
-	$html = '<div' . vg_attrs( $root ) . '>';
-	$html .= '<input' . vg_attrs( $attrs ) . ' />';
-	$html .= '<span class="vg-slider__value" id="' . esc_attr( $value_id ) . '">' . esc_html( (string) $a['value'] . (string) $a['suffix'] ) . '</span>';
+	$html = '<div' . vgui_attrs( $root ) . '>';
+	$html .= '<input' . vgui_attrs( $attrs ) . ' />';
+	$html .= '<span class="vgui-slider__value" id="' . esc_attr( $value_id ) . '">' . esc_html( (string) $a['value'] . (string) $a['suffix'] ) . '</span>';
 	$html .= '</div>';
 	return $html;
 }

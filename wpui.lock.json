@@ -1,111 +1,273 @@
 {
-  "registry": "https://kodekassa-ui.vercel.app/r/{name}.json",
-  "prefix": "vg",
+  "registry": "https://ui.kodekassa.no/r/{name}.json",
+  "prefix": "vgui",
   "textdomain": "videogalleri",
   "components": {
     "core": {
-      "version": "1.0.0",
+      "version": "1.2.1",
       "files": {
-        "includes/ui/core.php": "9078d70720412cca1e529b4c7bc53c1a938fe3ec658b362a8608c8dad93f8dd0",
-        "assets/ui/js/core.js": "7154496200031c144246b623c5039d5a179c9ccdf549e684f8582894b62a4312",
-        "assets/ui/css/tokens.css": "a6d056456aa39d97823bc655d657c826ec4c30a2efe827a95a1c10595d4bead9",
-        "assets/ui/css/base.css": "236cbbc21080903e206ec7fba0f259067c51173a4018f4e00caa401d74b3ec1e"
+        "includes/ui/core.php": {
+          "source": "core/core.php",
+          "upstream": "c512ff7cc5e279ba021aa75b06572ff0cb542a948042abfd8fa68904ee325edb",
+          "written": "d312894420ad6f11f0b782a4663e04a11d92813d6e092772040b0a6d8bdca21a"
+        },
+        "assets/ui/js/core.js": {
+          "source": "core/core.js",
+          "upstream": "fff53ad779081acaa732f27cb835c1d7d8f7528778c84ce3618d2c261312c576",
+          "written": "8f9a9572a2906dd2b8549fdd069d26bddd818d205912f30b71251c7eb0eebb0f"
+        },
+        "assets/ui/css/tokens.css": {
+          "source": "core/tokens.css",
+          "upstream": "b5b4cf55da2318ae75c158fc472d723daa8543736fab06fc7770a622174bfdfe",
+          "written": "4738750a687728682774f76dc9cfef819f3a53d1b76567374d8c7b6aa304c3cc"
+        },
+        "assets/ui/css/base.css": {
+          "source": "core/base.css",
+          "upstream": "ccf2d8262a4c76531a6eb316dc6b9f052988f87e6cfb4ae1d02ccf64ef518dfb",
+          "written": "a6181fd5bd10276375aff5374320a26d5c4a107d9eb19baee6e53153cd4b96e1"
+        }
       }
     },
     "icon": {
-      "version": "1.0.0",
+      "version": "1.1.0",
       "files": {
-        "includes/ui/icon.php": "1ebb6f3681a25bf803d56eb03271d1103ff68f54a673a1598a18f0e83ee7e727",
-        "assets/ui/css/icon.css": "1c6033f284c579a3fdaf17e8c6f33018de48b6e3313558403967056b8dfc3aa7",
-        "includes/ui/LICENSE-lucide": "430de6baaf74fed2116e185fe74ddffeed72457a2093e37cea6dc232724cf308"
-      }
-    },
-    "button": {
-      "version": "1.0.0",
-      "files": {
-        "includes/ui/button.php": "5de8b3c20c6803f5bc3fc9fdbecd9a25c9cb681517c1b65805ddca3bbdf58559",
-        "assets/ui/css/button.css": "28338be481b11677dd9a316c6ff16ad6eaaff06b4d7d2a563105aea1c6cfe8f3"
-      }
-    },
-    "card": {
-      "version": "1.0.0",
-      "files": {
-        "includes/ui/card.php": "73a05010f748fde39946bed5bd4ad03029ca5d89b2d364e540ae362207ba89e0",
-        "assets/ui/css/card.css": "e65dfb166f7e1baf51ed1bf141d80fccdea677d646c13660a11962c58f265433"
-      }
-    },
-    "label": {
-      "version": "1.0.0",
-      "files": {
-        "includes/ui/label.php": "3cf80f152582924db35ee8f23572b5de43ab0e8f62eae237127f17d27f3e1144",
-        "assets/ui/css/label.css": "d2d8be41ea19d2fce2250f2ec3268c78229750e7c6a3d6924957fb0b0c4ddef9"
-      }
-    },
-    "input": {
-      "version": "1.0.0",
-      "files": {
-        "includes/ui/input.php": "9432b4a8816df44a2616a10e158156231651a1c640b402632da0714c3242276c",
-        "assets/ui/css/input.css": "dc689bac91d219ac241918e61d8533094fbe23d264edf95c5c676466e3832384"
-      }
-    },
-    "field": {
-      "version": "1.0.0",
-      "files": {
-        "includes/ui/field.php": "658c84a8918d0c04697edd055fd0948346c6aa447b7a544b892360ab0461be30",
-        "assets/ui/css/field.css": "ecd76d8f5eee2c6d3da43e39764fe5e1aea7451d05c7a1bfcd10741ee820fbeb"
-      }
-    },
-    "select": {
-      "version": "1.0.0",
-      "files": {
-        "includes/ui/select.php": "49fc099d1f305a4b3869f3fe3709d29041f845538b80c4406e50ece9a8c2a444",
-        "assets/ui/css/select.css": "067a1252db4296a6e69a10c142dff100799bfed0da909097484bd2177720215f"
-      }
-    },
-    "slider": {
-      "version": "1.0.0",
-      "files": {
-        "includes/ui/slider.php": "c38ea22c3f538e932198d51b2828fd69204fce55154ab82c72b210806da1469f",
-        "assets/ui/css/slider.css": "7c7eb962274be51165ca4491303561ae173695295cd70c820ce85c32c4b79eb6",
-        "assets/ui/js/slider.js": "f9a90f4f3359b039062ba0b6b996c969e2be4a6f5729f1ef45a7e426ef86204a"
+        "includes/ui/icon.php": {
+          "source": "components/icon/icon.php",
+          "upstream": "d10086dcaeea7122163de33eab0017f55f1f738e9e8df60233eaf0135229bfae",
+          "written": "e3fce2b8d046c26566950538305b54b660bfe4ca1294a4ebc90646ee4cde012d"
+        },
+        "assets/ui/css/icon.css": {
+          "source": "components/icon/icon.css",
+          "upstream": "cc65f227521ef0de44980ac81b1d44a4a97275695cd1fd33c82968afc9c6f259",
+          "written": "88b935c2b326f817f9980503bb76849493e8788c61deef865b733e2a86919d68"
+        },
+        "includes/ui/LICENSE-lucide": {
+          "source": "components/icon/LICENSE",
+          "upstream": "430de6baaf74fed2116e185fe74ddffeed72457a2093e37cea6dc232724cf308",
+          "written": "430de6baaf74fed2116e185fe74ddffeed72457a2093e37cea6dc232724cf308"
+        }
       }
     },
     "badge": {
       "version": "1.0.0",
       "files": {
-        "includes/ui/badge.php": "3745a9cc0e5e59929ecc2ba8271214fa0ea54a44589acf37513c216a892e4693",
-        "assets/ui/css/badge.css": "3afb46a3d0df22055d079b5f192a13739c1bb958814f45725b458a50eba8fdce"
-      }
-    },
-    "tabs": {
-      "version": "1.0.0",
-      "files": {
-        "includes/ui/tabs.php": "f526f8ba3bde018df226dee728a2dfab0369e30f7a3e10b4530938246d3a6557",
-        "assets/ui/css/tabs.css": "49c30898cb4e2c8f39698159c678e8ef056c227e68c03664a695ce65e5e0a046",
-        "assets/ui/js/tabs.js": "d17e7a0cffa658c0fcf7f78597583d720d718c6887f2f6a3e2ce73a61d463981"
+        "includes/ui/badge.php": {
+          "source": "components/badge/badge.php",
+          "upstream": "31a4f9349a07cdf8ab7d2e311c24e24bcbf95be4c01d3bba5a7420df9451780e",
+          "written": "633e7e35cb9da318bf4c2e211bc0e36b80ac34abf178c9cfa11bd5ff76d328ff"
+        },
+        "assets/ui/css/badge.css": {
+          "source": "components/badge/badge.css",
+          "upstream": "ffdf1ecc032ba505b7318c35da9ac71da674b070ea67bdb017d40c0cc8251568",
+          "written": "c1b424f3c7819f3837bfa0ed32e8cbebc7cc986b318dbb65a64b50848132c24f"
+        }
       }
     },
     "typography": {
       "version": "1.0.0",
       "files": {
-        "includes/ui/typography.php": "60d340777eafbe90160129e563f7f049d2c1570b4d3472a9fb59e83b19030e2d",
-        "assets/ui/css/typography.css": "1804bf81fdd5a97ec8158165c7f89d33999807cf4dec39eea5eae41370f44cb9"
+        "includes/ui/typography.php": {
+          "source": "components/typography/typography.php",
+          "upstream": "489e8cde70ae6a2c03576f12e1dcfae8feac7084217fd883be543cd578bde2f1",
+          "written": "aab983c9a28a4d2d58f9c47e96103443ae68dfdd015108877db5f9becb560b1b"
+        },
+        "assets/ui/css/typography.css": {
+          "source": "components/typography/typography.css",
+          "upstream": "4d2bb9d1600730c540909dc647589fe9455c59513b930492435883a68adc4367",
+          "written": "0f9095a99a3b9974fc4a56e09412122e35ba7543274bc6d85db871a463ad3775"
+        }
       }
     },
-    "alert": {
-      "version": "1.0.0",
+    "tabs": {
+      "version": "1.1.1",
       "files": {
-        "includes/ui/alert.php": "1bd514c727f336446bdd11567fc8b567fe8e595b51807868edf7db4bfc84a295",
-        "assets/ui/css/alert.css": "9ff8f52318b7c2c39af91485180add812f6b8e590f6ec23f7a7ac3603a8d4d10"
+        "includes/ui/tabs.php": {
+          "source": "components/tabs/tabs.php",
+          "upstream": "02ed28b4f00a235aed573f1ba872176df87e0c11655b593f832e3ce0ffea73bc",
+          "written": "bf3fb71c99979a4a0079d49f166384d1292a98d54c19599f8fa7c23cd1585163"
+        },
+        "assets/ui/css/tabs.css": {
+          "source": "components/tabs/tabs.css",
+          "upstream": "c1e558ea19fead54a3ef7c0f6f78393222562da913d63c6596f55a3dab6b0067",
+          "written": "4dec60fa1fb51979022caf88d43fe347b0bf61617d90c7b423a4557cd6bfaedc"
+        },
+        "assets/ui/js/tabs.js": {
+          "source": "components/tabs/tabs.js",
+          "upstream": "4e7f29fd1a3a74de73a049b479d25c90abf6631835c67f868d6a67bcb4803268",
+          "written": "00aff582b902618ce7e195a72850318f08b7eb7beba5e5d07e87f2431c9a6d6e"
+        }
       }
     },
-    "dialog": {
+    "button": {
+      "version": "1.1.1",
+      "files": {
+        "includes/ui/button.php": {
+          "source": "components/button/button.php",
+          "upstream": "100306bf0ecccc260e06b899c5f33b9d5c7336adc8f1d3b26dff784ad5c38914",
+          "written": "47c77547df55160502a36d6071af0f4f129d751d02e966345e5cb3a27bac674a"
+        },
+        "assets/ui/css/button.css": {
+          "source": "components/button/button.css",
+          "upstream": "e012583668b6170594d5b2b4f5bd6df3d13d24a91fb0e252a90052150001437d",
+          "written": "6ac9216d197f8ba6d2640c59f929a98b5d96566ffeb1bba6e3b5f2c091376d4f"
+        },
+        "assets/ui/js/button.js": {
+          "source": "components/button/button.js",
+          "upstream": "06e1e0b39745ad6df93a89e9f98d9a04616abb93c852d5cb8d3be043b4c4d1fa",
+          "written": "80d7b632d6eae1c7202009c523b26f3d676fa245a95625da0d5331655adca55f"
+        }
+      }
+    },
+    "save-bar": {
+      "version": "2.1.1",
+      "files": {
+        "includes/ui/save-bar.php": {
+          "source": "blocks/save-bar/save-bar.php",
+          "upstream": "4c676b3b0fa8f3d94e9e8b97564e6b66d5f4fb439380ddf248b7a01ca594b21e",
+          "written": "658925d0672c9fb6abeb9ad3da9e7f9206f7771171b86be49e94daa259173dd0"
+        },
+        "assets/ui/css/save-bar.css": {
+          "source": "blocks/save-bar/save-bar.css",
+          "upstream": "ead80a673b71df28f86659f4780dc410a16e56a12dd4081d8e96d7e28cbfa64f",
+          "written": "e4a32b7fe9b53ff73a86a47afb6dcabc3b56c121299ec0c17f15328f35b4cb03"
+        },
+        "assets/ui/js/save-bar.js": {
+          "source": "blocks/save-bar/save-bar.js",
+          "upstream": "55cb5d4bc3534c28a66203249d0ebb1756385562c8aa7488664153cdf7bb74aa",
+          "written": "b6a0132ecb6283dd6a8e3d196e89da74cdd83cf8d7ab4992c26f49cd8d205f14"
+        }
+      }
+    },
+    "admin-shell": {
+      "version": "1.2.0",
+      "files": {
+        "includes/ui/admin-shell.php": {
+          "source": "blocks/admin-shell/admin-shell.php",
+          "upstream": "0eb55b1e88cbba9548b9f09ab0847dfc959169bf42ec2ea1dbdf5890271fc82b",
+          "written": "2c2dc74fef60236eebdf37aa8ae09ce903e2c0524daff007ff92e28b63b2cd07"
+        },
+        "assets/ui/css/admin-shell.css": {
+          "source": "blocks/admin-shell/admin-shell.css",
+          "upstream": "0df198d373cb758dbcceb011ad340347231ca0e7835eb64729c89592cb01fa75",
+          "written": "67390b4507132a8f27a7594ef5334a3c368842208d4b734ca8e49eebdca8d5ae"
+        }
+      }
+    },
+    "card": {
       "version": "1.0.0",
       "files": {
-        "includes/ui/dialog.php": "06a8735e5700cece40c58275465f4c7349a2d064744d924baced1d1b7d94b87b",
-        "assets/ui/css/dialog.css": "7c23d719b57a4a22e3f6fc594f20e72c9b54169d416d2ed05b89af627ff06f2c",
-        "assets/ui/js/dialog.js": "7da15d840cb6884320aa6d218fc941f53f3a208f159d0b2d52bffb06fa693fde"
+        "includes/ui/card.php": {
+          "source": "components/card/card.php",
+          "upstream": "eeefa8b995cbe77e6f358b260266af3c5527aea2323f24752404a6cc54b27d32",
+          "written": "b52fe2914a13c57c0aad3c119def5f72f10ef2e56a3c52fe1c4b532eee6efba6"
+        },
+        "assets/ui/css/card.css": {
+          "source": "components/card/card.css",
+          "upstream": "cfc573802e7bce226ee593a53daa85d4288c3b548b030cfbb050e7762adc8d9d",
+          "written": "99e0c96b29fd38638b49cda190359c03b7e8fd8414b2b2807e55098e3b2fe2da"
+        }
+      }
+    },
+    "label": {
+      "version": "1.0.0",
+      "files": {
+        "includes/ui/label.php": {
+          "source": "components/label/label.php",
+          "upstream": "d62a604db8297273c33a4af52b3d195bfce88a48c854130d15279ef550efc4df",
+          "written": "a47bd8fd152f4d8c339ca0647536f38532dfca826c7823f88de3505223052b88"
+        },
+        "assets/ui/css/label.css": {
+          "source": "components/label/label.css",
+          "upstream": "144cb27d2b17c8a5c7eeab4c64b5b8749908d26aa319feb73034e60c4218815e",
+          "written": "7f27869fbf90d8ea5d8d4720e4013513efeb31041eafa8b28d9a02147d999eca"
+        }
+      }
+    },
+    "input": {
+      "version": "1.0.0",
+      "files": {
+        "includes/ui/input.php": {
+          "source": "components/input/input.php",
+          "upstream": "67268b25e10101d9d684b3bf913d82cf48dabe67c9562803931115abc7f38607",
+          "written": "a588082ea996361ca231af1395da12c80c91b6c02373030bcad5711c6aa093be"
+        },
+        "assets/ui/css/input.css": {
+          "source": "components/input/input.css",
+          "upstream": "81205e2c4a5628159f15f1bcc9853aac6a8347526c4eb9334a7c272ce3531aaf",
+          "written": "18e99f03617dd6f0bf46fae90beb11e77a609e2f6ede472479fa37652afeb6ca"
+        }
+      }
+    },
+    "field": {
+      "version": "1.2.0",
+      "files": {
+        "includes/ui/field.php": {
+          "source": "components/field/field.php",
+          "upstream": "db5855a76f790ec59e49534a3fbd81120a851da217d7ab6ca158319e7bbdfd78",
+          "written": "0c9aa2ceba7b8bbadc2111a28e5a7c4bcb61dceabe1843300c0763abe9770fd4"
+        },
+        "assets/ui/css/field.css": {
+          "source": "components/field/field.css",
+          "upstream": "319edfe06f519e08fe679647ce030fedee856f2dcb1aef80efd01a94e61666bc",
+          "written": "dcf8b6a7aac1f57622195f5ea1896785ba1f9c17216f0dd1c24e8567200b40de"
+        }
+      }
+    },
+    "select": {
+      "version": "1.0.0",
+      "files": {
+        "includes/ui/select.php": {
+          "source": "components/select/select.php",
+          "upstream": "acef11074e20c418f4f5b4fa8d9e715be358f6c1fda7fba9c42e4958a423bd26",
+          "written": "4bef53ee9c267f0cf699fc22cde0e275eff337706e98858f228a1304911787a8"
+        },
+        "assets/ui/css/select.css": {
+          "source": "components/select/select.css",
+          "upstream": "35d45f8bc2f43b48f5e3923d78cd4314e9ab63eb774cf4e971831720e667e3cb",
+          "written": "fc55cf2a8918cc958d8210f75f8e30e438fc977371491e05697a9309d677e033"
+        }
+      }
+    },
+    "slider": {
+      "version": "1.0.0",
+      "files": {
+        "includes/ui/slider.php": {
+          "source": "components/slider/slider.php",
+          "upstream": "785c4e3723aece62ed38fdceb8616cbe51bf2601447557346e4ff49f68bd36a4",
+          "written": "b0ca297a22afefbe318eaec091f5ef335f0fceb5f65fbcc66f2c4828335c25bf"
+        },
+        "assets/ui/css/slider.css": {
+          "source": "components/slider/slider.css",
+          "upstream": "0ba766f4a5479086b4ae5cf8e4d780034e757b303eacda06cc18d32f9b4f0903",
+          "written": "afb83cfb394b44fc71fd3b2fc3ecc55df7bbb0ca640fba629981430575a5dedc"
+        },
+        "assets/ui/js/slider.js": {
+          "source": "components/slider/slider.js",
+          "upstream": "9fa86ab97844b71153cfd831de616a0360f3b83be822a06b7140e325e5080ea5",
+          "written": "a52f416b3ba32610aa8855318c57d32258a273ed9051e0eda7c6d1366c64b1c4"
+        }
+      }
+    },
+    "color-input": {
+      "version": "2.0.0",
+      "files": {
+        "includes/ui/color-input.php": {
+          "source": "components/color-input/color-input.php",
+          "upstream": "2fe052889bec416b8e1336b9e3a693f28a7cca59f3e32850e529c16991747d8f",
+          "written": "8e59f347b67448134001e07e2acd46b417d00005d64aab8a8fc280f3c25ed6a7"
+        },
+        "assets/ui/css/color-input.css": {
+          "source": "components/color-input/color-input.css",
+          "upstream": "3f96c56138702a08c925c8aeb791542fb9ae42a609e9672e707cb0055eba1802",
+          "written": "fcfd49d999188fa8dc5b56512cc48efc999ef9ce3d6d4c01f5f0219b9d239868"
+        },
+        "assets/ui/js/color-input.js": {
+          "source": "components/color-input/color-input.js",
+          "upstream": "ace9e7fa7f79a8e53e567bf85af480cfe91da1eca2eb475665da866b4526802f",
+          "written": "d17a2d4c029df7e08087e2d27f40cec0a0a73df78baf1cb8ef2c3c7ab3598cab"
+        }
       }
     }
-  }
+  },
+  "lockfileVersion": 2
 }

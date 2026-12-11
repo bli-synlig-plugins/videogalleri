@@ -5,26 +5,26 @@
  * The arrow is Lucide chevron-down, so it replaces the Dashicon background-image.
  */
 
-.vg-admin select.vg-select {
+.vgui-admin select.vgui-select {
 	appearance: none;
 	-webkit-appearance: none;
 	display: block;
 	box-sizing: border-box;
 	width: 100%;
 	max-width: 100%;
-	height: var(--vg-h-md);
-	min-height: var(--vg-h-md);
+	height: var(--vgui-h-md);
+	min-height: var(--vgui-h-md);
 	margin: 0;
 	padding: 0 32px 0 12px;
-	border: 1px solid var(--vg-input);
-	border-radius: var(--vg-radius-control);
-	background-color: var(--vg-card);
+	border: 1px solid var(--vgui-input);
+	border-radius: var(--vgui-radius-control);
+	background-color: var(--vgui-card);
 	background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23161a23' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
 	background-repeat: no-repeat;
 	background-position: right 10px center;
 	background-size: 16px 16px;
 	box-shadow: none;
-	color: var(--vg-foreground);
+	color: var(--vgui-foreground);
 	font-family: inherit;
 	font-size: 13px;
 	font-weight: 400;
@@ -35,38 +35,38 @@
 	transition: border-color 120ms ease, outline-color 120ms ease;
 }
 
-.vg-admin select.vg-select:hover {
-	border-color: var(--vg-input-hover);
-	color: var(--vg-foreground);
+.vgui-admin select.vgui-select:hover {
+	border-color: var(--vgui-input-hover);
+	color: var(--vgui-foreground);
 }
 
-.vg-admin select.vg-select:focus,
-.vg-admin select.vg-select:focus-visible {
-	border-color: var(--vg-primary);
-	background-color: var(--vg-card);
+.vgui-admin select.vgui-select:focus,
+.vgui-admin select.vgui-select:focus-visible {
+	border-color: var(--vgui-primary);
+	background-color: var(--vgui-card);
 	box-shadow: none;
-	outline: 2px solid var(--vg-ring);
+	outline: 2px solid var(--vgui-ring);
 	outline-offset: 2px;
-	color: var(--vg-foreground);
+	color: var(--vgui-foreground);
 }
 
-.vg-admin select.vg-select[aria-invalid="true"],
-.vg-admin select.vg-select[aria-invalid="true"]:hover,
-.vg-admin select.vg-select[aria-invalid="true"]:focus,
-.vg-admin select.vg-select[aria-invalid="true"]:focus-visible {
-	border-color: var(--vg-destructive);
-	outline-color: var(--vg-destructive);
+.vgui-admin select.vgui-select[aria-invalid="true"],
+.vgui-admin select.vgui-select[aria-invalid="true"]:hover,
+.vgui-admin select.vgui-select[aria-invalid="true"]:focus,
+.vgui-admin select.vgui-select[aria-invalid="true"]:focus-visible {
+	border-color: var(--vgui-destructive);
+	outline-color: var(--vgui-destructive);
 }
 
-.vg-admin select.vg-select:disabled {
-	background-color: var(--vg-background);
+.vgui-admin select.vgui-select:disabled {
+	background-color: var(--vgui-background);
 	background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23a1a7b4' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
-	color: var(--vg-disabled-fg);
+	color: var(--vgui-disabled-fg);
 	cursor: not-allowed;
 }
 
 @media (forced-colors: active) {
-	.vg-admin select.vg-select {
+	.vgui-admin select.vgui-select {
 		border: 1px solid ButtonText;
 		background-color: Canvas;
 		background-image: none;
@@ -77,7 +77,7 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-	.vg-admin select.vg-select {
+	.vgui-admin select.vgui-select {
 		transition: none;
 	}
 }

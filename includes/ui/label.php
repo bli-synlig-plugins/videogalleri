@@ -22,7 +22,7 @@ if ( ! defined( 'ABSPATH' ) ) {
  * }
  * @return string
  */
-function vg_label( array $args = array() ) {
+function vgui_label( array $args = array() ) {
 	$a = wp_parse_args(
 		$args,
 		array(
@@ -34,7 +34,7 @@ function vg_label( array $args = array() ) {
 		)
 	);
 
-	$attrs = array( 'class' => vg_classes( 'vg-label', $a['class'] ) );
+	$attrs = array( 'class' => vgui_classes( 'vgui-label', $a['class'] ) );
 	if ( '' !== (string) $a['for'] ) {
 		$attrs['for'] = (string) $a['for'];
 	}
@@ -44,9 +44,9 @@ function vg_label( array $args = array() ) {
 
 	$html = esc_html( (string) $a['label'] );
 	if ( $a['required'] ) {
-		$html .= '<span class="vg-label__required" aria-hidden="true">*</span>';
-		$html .= '<span class="vg-sr-only"> ' . esc_html__( '(påkrevd)', 'videogalleri' ) . '</span>';
+		$html .= '<span class="vgui-label__required" aria-hidden="true">*</span>';
+		$html .= '<span class="vgui-sr-only"> ' . esc_html__( '(påkrevd)', 'videogalleri' ) . '</span>';
 	}
 
-	return '<label' . vg_attrs( $attrs ) . '>' . $html . '</label>';
+	return '<label' . vgui_attrs( $attrs ) . '>' . $html . '</label>';
 }

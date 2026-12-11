@@ -1,5 +1,5 @@
 /* wpui slider@1.0.0 */
-.vg-admin .vg-slider {
+.vgui-admin .vgui-slider {
 	display: flex;
 	align-items: center;
 	gap: 12px;
@@ -7,7 +7,7 @@
 	min-width: 0;
 }
 
-.vg-admin input.vg-slider__input {
+.vgui-admin input.vgui-slider__input {
 	appearance: none;
 	-webkit-appearance: none;
 	display: block;
@@ -21,19 +21,19 @@
 	background: transparent;
 	background-color: transparent;
 	box-shadow: none;
-	color: var(--vg-foreground);
+	color: var(--vgui-foreground);
 	font: inherit;
 	outline: none;
 	cursor: pointer;
 }
 
-.vg-admin input.vg-slider__input::-webkit-slider-runnable-track {
+.vgui-admin input.vgui-slider__input::-webkit-slider-runnable-track {
 	height: 4px;
-	border-radius: var(--vg-radius-pill);
-	background: var(--vg-track);
+	border-radius: var(--vgui-radius-pill);
+	background: var(--vgui-track);
 }
 
-.vg-admin input.vg-slider__input::-webkit-slider-thumb {
+.vgui-admin input.vgui-slider__input::-webkit-slider-thumb {
 	appearance: none;
 	-webkit-appearance: none;
 	width: 16px;
@@ -41,34 +41,34 @@
 	margin-top: -6px;
 	border: 0;
 	border-radius: 50%;
-	background: var(--vg-primary);
+	background: var(--vgui-primary);
 	box-shadow: none;
 }
 
-.vg-admin input.vg-slider__input::-moz-range-track {
+.vgui-admin input.vgui-slider__input::-moz-range-track {
 	height: 4px;
 	border: 0;
-	border-radius: var(--vg-radius-pill);
-	background: var(--vg-track);
+	border-radius: var(--vgui-radius-pill);
+	background: var(--vgui-track);
 }
 
-.vg-admin input.vg-slider__input::-moz-range-thumb {
+.vgui-admin input.vgui-slider__input::-moz-range-thumb {
 	width: 16px;
 	height: 16px;
 	border: 0;
 	border-radius: 50%;
-	background: var(--vg-primary);
+	background: var(--vgui-primary);
 }
 
-.vg-admin input.vg-slider__input:focus-visible::-webkit-slider-thumb {
-	outline: 2px solid var(--vg-ring);
+.vgui-admin input.vgui-slider__input:focus-visible::-webkit-slider-thumb {
+	outline: 2px solid var(--vgui-ring);
 	outline-offset: 2px;
 }
 
-.vg-admin .vg-slider__value {
+.vgui-admin .vgui-slider__value {
 	flex: none;
 	min-width: 3ch;
-	color: var(--vg-foreground);
+	color: var(--vgui-foreground);
 	font-size: 13px;
 	font-weight: 600;
 	line-height: 20px;
@@ -76,7 +76,7 @@
 }
 
 @media (forced-colors: active) {
-	.vg-admin input.vg-slider__input {
+	.vgui-admin input.vgui-slider__input {
 		appearance: auto;
 		-webkit-appearance: auto;
 	}

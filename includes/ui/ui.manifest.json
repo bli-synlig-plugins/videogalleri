@@ -2,40 +2,44 @@
   "components": [
     "core",
     "icon",
+    "badge",
+    "typography",
+    "tabs",
     "button",
+    "save-bar",
+    "admin-shell",
     "card",
     "label",
     "input",
     "field",
     "select",
     "slider",
-    "badge",
-    "tabs",
-    "typography",
-    "alert",
-    "dialog"
+    "color-input"
   ],
   "css": [
     "tokens.css",
     "base.css",
     "icon.css",
+    "badge.css",
+    "typography.css",
+    "tabs.css",
     "button.css",
+    "save-bar.css",
+    "admin-shell.css",
     "card.css",
     "label.css",
     "input.css",
     "field.css",
     "select.css",
     "slider.css",
-    "badge.css",
-    "tabs.css",
-    "typography.css",
-    "alert.css",
-    "dialog.css"
+    "color-input.css"
   ],
   "js": [
     "core.js",
-    "slider.js",
     "tabs.js",
-    "dialog.js"
+    "button.js",
+    "save-bar.js",
+    "slider.js",
+    "color-input.js"
   ]
 }

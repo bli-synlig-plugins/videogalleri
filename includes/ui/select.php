@@ -19,7 +19,7 @@ if ( ! defined( 'ABSPATH' ) ) {
  * @param bool   $disabled Disabled.
  * @return string
  */
-function vg_select_option( $value, $label, $selected, $disabled ) {
+function vgui_select_option( $value, $label, $selected, $disabled ) {
 	$attrs = array(
 		'value' => (string) $value,
 	);
@@ -29,7 +29,7 @@ function vg_select_option( $value, $label, $selected, $disabled ) {
 	if ( $disabled ) {
 		$attrs['disabled'] = 'disabled';
 	}
-	return '<option' . vg_attrs( $attrs ) . '>' . esc_html( (string) $label ) . '</option>';
+	return '<option' . vgui_attrs( $attrs ) . '>' . esc_html( (string) $label ) . '</option>';
 }
 
 /**
@@ -54,7 +54,7 @@ function vg_select_option( $value, $label, $selected, $disabled ) {
  * }
  * @return string
  */
-function vg_select( array $args = array() ) {
+function vgui_select( array $args = array() ) {
 	$a = wp_parse_args(
 		$args,
 		array(
@@ -76,12 +76,12 @@ function vg_select( array $args = array() ) {
 	$current = (string) $a['value'];
 	$options = '';
 	if ( '' !== (string) $a['placeholder'] ) {
-		$options .= vg_select_option( '', (string) $a['placeholder'], '' === $current, false );
+		$options .= vgui_select_option( '', (string) $a['placeholder'], '' === $current, false );
 	}
 	if ( is_array( $a['options'] ) ) {
 		foreach ( $a['options'] as $option ) {
 			if ( is_string( $option ) ) {
-				$options .= vg_select_option( $option, $option, $option === $current, false );
+				$options .= vgui_select_option( $option, $option, $option === $current, false );
 				continue;
 			}
 			if ( ! is_array( $option ) ) {
@@ -90,12 +90,12 @@ function vg_select( array $args = array() ) {
 			$value = isset( $option['value'] ) ? (string) $option['value'] : '';
 			$label = isset( $option['label'] ) ? (string) $option['label'] : $value;
 			$disabled = ! empty( $option['disabled'] );
-			$options .= vg_select_option( $value, $label, $value === $current, $disabled );
+			$options .= vgui_select_option( $value, $label, $value === $current, $disabled );
 		}
 	}
 
 	$attrs = array(
-		'class' => vg_classes( 'vg-select', $a['class'] ),
+		'class' => vgui_classes( 'vgui-select', $a['class'] ),
 	);
 	if ( '' !== (string) $a['id'] ) {
 		$attrs['id'] = (string) $a['id'];
@@ -122,5 +122,5 @@ function vg_select( array $args = array() ) {
 		$attrs = array_merge( $attrs, $a['attrs'] );
 	}
 
-	return '<select' . vg_attrs( $attrs ) . '>' . $options . '</select>';
+	return '<select' . vgui_attrs( $attrs ) . '>' . $options . '</select>';
 }

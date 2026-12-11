@@ -1,5 +1,5 @@
 <?php
-/* wpui tabs@1.0.0 */
+/* wpui tabs@1.1.1 */
 /**
  * Tabs.
  *
@@ -16,7 +16,7 @@ if ( ! defined( 'ABSPATH' ) ) {
  * @param array $args label, active, tabs[{id,label,badge,content}], class, attrs.
  * @return string
  */
-function vg_tabs( array $args = array() ) {
+function vgui_tabs( array $args = array() ) {
 	$a = wp_parse_args(
 		$args,
 		array(
@@ -41,16 +41,16 @@ function vg_tabs( array $args = array() ) {
 	}
 
 	$root = array(
-		'class'    => vg_classes( 'vg-tabs', $a['class'] ),
-		'data-vg' => 'tabs',
+		'class'    => vgui_classes( 'vgui-tabs', $a['class'] ),
+		'data-vgui' => 'tabs',
 	);
 	if ( is_array( $a['attrs'] ) ) {
 		$root = array_merge( $root, $a['attrs'] );
 	}
 
 	$list_label = '' !== (string) $a['label'] ? (string) $a['label'] : __( 'Faner', 'videogalleri' );
-	$html = '<div' . vg_attrs( $root ) . '>';
-	$html .= '<div class="vg-tabs__list" role="tablist" aria-label="' . esc_attr( $list_label ) . '" aria-orientation="horizontal">';
+	$html = '<div' . vgui_attrs( $root ) . '>';
+	$html .= '<div class="vgui-tabs__list" role="tablist" aria-label="' . esc_attr( $list_label ) . '" aria-orientation="horizontal">';
 	$panels = '';
 	foreach ( $tabs as $tab ) {
 		if ( ! is_array( $tab ) ) {
@@ -58,16 +58,16 @@ function vg_tabs( array $args = array() ) {
 		}
 		$id = isset( $tab['id'] ) ? preg_replace( '/[^a-z0-9_-]/', '', (string) $tab['id'] ) : '';
 		if ( '' === $id ) {
-			$id = vg_uid( 'tab' );
+			$id = vgui_uid( 'tab' );
 		}
 		$label = isset( $tab['label'] ) ? (string) $tab['label'] : $id;
 		$badge = isset( $tab['badge'] ) ? (string) $tab['badge'] : '';
 		$content = isset( $tab['content'] ) ? (string) $tab['content'] : '';
 		$on = $id === $active;
-		$tab_id = 'vg-tab-' . $id;
-		$panel_id = 'vg-panel-' . $id;
+		$tab_id = 'vgui-tab-' . $id;
+		$panel_id = 'vgui-panel-' . $id;
 		$button = array(
-			'class'           => 'vg-tabs__tab',
+			'class'           => 'vgui-tabs__tab',
 			'type'            => 'button',
 			'role'            => 'tab',
 			'id'              => $tab_id,
@@ -75,9 +75,9 @@ function vg_tabs( array $args = array() ) {
 			'aria-selected'   => $on ? 'true' : 'false',
 			'tabindex'        => $on ? '0' : '-1',
 		);
-		$html .= '<button' . vg_attrs( $button ) . '>' . esc_html( $label );
+		$html .= '<button' . vgui_attrs( $button ) . '>' . esc_html( $label );
 		if ( '' !== $badge ) {
-			$html .= vg_badge(
+			$html .= vgui_badge(
 				array(
 					'label'   => $badge,
 					'variant' => $on ? 'secondary' : 'outline',
@@ -87,7 +87,7 @@ function vg_tabs( array $args = array() ) {
 		}
 		$html .= '</button>';
 		$panel = array(
-			'class'           => 'vg-tabs__panel',
+			'class'           => 'vgui-tabs__panel',
 			'role'            => 'tabpanel',
 			'id'              => $panel_id,
 			'aria-labelledby' => $tab_id,
@@ -95,7 +95,7 @@ function vg_tabs( array $args = array() ) {
 		if ( ! $on ) {
 			$panel['hidden'] = 'hidden';
 		}
-		$panels .= '<div' . vg_attrs( $panel ) . '>' . $content . '</div>';
+		$panels .= '<div' . vgui_attrs( $panel ) . '>' . $content . '</div>';
 	}
 	$html .= '</div>' . $panels . '</div>';
 	return $html;

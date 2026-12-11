@@ -1,9 +1,9 @@
-/* wpui core@1.0.0 */
-/* kodekassa-ui core. Behaviour roots use data-vg. */
+/* wpui core@1.2.1 */
+/* kodekassa-ui core. Behaviour roots use data-vgui. */
 (function () {
 	'use strict';
 
-	var root = window.Vg = window.Vg || {};
+	var root = window.Vgui = window.Vgui || {};
 	var seen = typeof WeakSet === 'function' ? new WeakSet() : null;
 	var inits = {};
 
@@ -13,10 +13,10 @@
 
 	function mark(el) {
 		if (!seen) {
-			if (el.getAttribute('data-vg-ready') === '1') {
+			if (el.getAttribute('data-vgui-ready') === '1') {
 				return false;
 			}
-			el.setAttribute('data-vg-ready', '1');
+			el.setAttribute('data-vgui-ready', '1');
 			return true;
 		}
 		if (seen.has(el)) {
@@ -29,18 +29,18 @@
 	root.scan = function (scope) {
 		var base = scope || document;
 		var nodes = [];
-		if (base.nodeType === 1 && base.hasAttribute && base.hasAttribute('data-vg')) {
+		if (base.nodeType === 1 && base.hasAttribute && base.hasAttribute('data-vgui')) {
 			nodes.push(base);
 		}
 		if (base.querySelectorAll) {
-			var found = base.querySelectorAll('[data-vg]');
+			var found = base.querySelectorAll('[data-vgui]');
 			for (var i = 0; i < found.length; i++) {
 				nodes.push(found[i]);
 			}
 		}
 		for (var n = 0; n < nodes.length; n++) {
 			var el = nodes[n];
-			var name = el.getAttribute('data-vg');
+			var name = el.getAttribute('data-vgui');
 			if (!name || !inits[name] || !mark(el)) {
 				continue;
 			}
@@ -58,7 +58,7 @@
 		onReady();
 	}
 
-	document.addEventListener('vg:init', function (event) {
+	document.addEventListener('vgui:init', function (event) {
 		var detail = event && event.detail ? event.detail : {};
 		root.scan(detail.root || document);
 	});

@@ -1,5 +1,5 @@
 <?php
-/* wpui core@1.0.0 */
+/* wpui core@1.2.1 */
 /**
  * Core helpers for kodekassa-ui.
  *
@@ -10,8 +10,8 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-if ( ! defined( 'VG_VERSION' ) ) {
-	define( 'VG_VERSION', '1.0.0' );
+if ( ! defined( 'VGUI_UI_VERSION' ) ) {
+	define( 'VGUI_UI_VERSION', '1.2.1' );
 }
 
 /**
@@ -20,7 +20,7 @@ if ( ! defined( 'VG_VERSION' ) ) {
  * @param string $prefix Short name, for example "field".
  * @return string
  */
-function vg_uid( $prefix = 'field' ) {
+function vgui_uid( $prefix = 'field' ) {
 	static $counts = array();
 	$prefix = preg_replace( '/[^a-z0-9_-]/', '', (string) $prefix );
 	if ( '' === $prefix ) {
@@ -30,7 +30,7 @@ function vg_uid( $prefix = 'field' ) {
 		$counts[ $prefix ] = 0;
 	}
 	$counts[ $prefix ]++;
-	return 'vg-' . $prefix . '-' . $counts[ $prefix ];
+	return 'vgui-' . $prefix . '-' . $counts[ $prefix ];
 }
 
 /**
@@ -41,7 +41,7 @@ function vg_uid( $prefix = 'field' ) {
  * @param string $fallback Fallback when the value is not allowed.
  * @return string
  */
-function vg_enum( $value, array $allowed, $fallback ) {
+function vgui_enum( $value, array $allowed, $fallback ) {
 	$value = is_string( $value ) ? $value : '';
 	return in_array( $value, $allowed, true ) ? $value : $fallback;
 }
@@ -52,7 +52,7 @@ function vg_enum( $value, array $allowed, $fallback ) {
  * @param array $attrs Attribute map. True emits a boolean attribute. Null and false are skipped.
  * @return string Leading space plus attributes, or an empty string.
  */
-function vg_attrs( array $attrs ) {
+function vgui_attrs( array $attrs ) {
 	$html = '';
 	foreach ( $attrs as $key => $value ) {
 		if ( null === $value || false === $value ) {
@@ -85,7 +85,7 @@ function vg_attrs( array $attrs ) {
  * @param string $extra Space-separated extra classes.
  * @return string
  */
-function vg_classes( $base, $extra = '' ) {
+function vgui_classes( $base, $extra = '' ) {
 	$classes = array( $base );
 	if ( is_string( $extra ) && '' !== $extra ) {
 		foreach ( preg_split( '/\s+/', trim( $extra ) ) as $token ) {
@@ -106,7 +106,7 @@ function vg_classes( $base, $extra = '' ) {
  * @param mixed $children Children slot.
  * @return string
  */
-function vg_render_children( $children ) {
+function vgui_render_children( $children ) {
 	if ( $children instanceof Closure ) {
 		ob_start();
 		$result = $children();
@@ -121,7 +121,7 @@ function vg_render_children( $children ) {
 		$out = '';
 		foreach ( $children as $child ) {
 			if ( is_string( $child ) || $child instanceof Closure ) {
-				$out .= vg_render_children( $child );
+				$out .= vgui_render_children( $child );
 			}
 		}
 		return $out;
@@ -141,7 +141,7 @@ function vg_render_children( $children ) {
  *
  * @return array
  */
-function vg_allowed_html() {
+function vgui_allowed_html() {
 	$common = array(
 		'class'            => true,
 		'id'               => true,
@@ -175,7 +175,7 @@ function vg_allowed_html() {
 	);
 
 	$allowed = array();
-	foreach ( array( 'div', 'span', 'p', 'header', 'footer', 'main', 'nav', 'section', 'h1', 'h2', 'h3', 'hr', 'ul', 'ol', 'li', 'strong', 'em', 'code', 'fieldset', 'legend', 'dialog' ) as $tag ) {
+	foreach ( array( 'div', 'span', 'p', 'header', 'footer', 'main', 'nav', 'section', 'h1', 'h2', 'h3', 'h4', 'h5', 'hr', 'aside', 'ul', 'ol', 'li', 'strong', 'em', 'code', 'fieldset', 'legend', 'dialog' ) as $tag ) {
 		$allowed[ $tag ] = $common;
 	}
 
@@ -286,6 +286,17 @@ function vg_allowed_html() {
 		'y2'     => true,
 		'stroke' => true,
 	);
+	$allowed['img'] = array_merge(
+		$common,
+		array(
+			'src'      => true,
+			'alt'      => true,
+			'width'    => true,
+			'height'   => true,
+			'loading'  => true,
+			'decoding' => true,
+		)
+	);
 	$allowed['form'] = array_merge(
 		$common,
 		array(
@@ -307,11 +318,15 @@ function vg_allowed_html() {
  * M0 checked this against real wp_kses in WordPress 6.0 and 7.2. Components
  * emit lowercase SVG attributes and paired tags so the round trip stays stable.
  *
- * @param string $html Trusted markup from vg_* functions, or already escaped HTML.
+ * @param string $html Trusted markup from vgui_* functions, or already escaped HTML.
  * @return void
  */
-function vg_e( $html ) {
-	echo wp_kses( (string) $html, vg_allowed_html() ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+function vgui_e( $html ) {
+	$html = (string) $html;
+	if ( false !== strpos( $html, 'data-vgui-unlabelled="true"' ) ) {
+		_doing_it_wrong( __FUNCTION__, esc_html__( 'En bryter eller avkrysning har ingen label. Gi den label eller aria_label, eller legg den i vgui_field() med label.', 'videogalleri' ), '1.2.1' );
+	}
+	echo wp_kses( $html, vgui_allowed_html() ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
 }
 
 /**
@@ -319,7 +334,7 @@ function vg_e( $html ) {
  *
  * @return string|null
  */
-function vg_plugin_root() {
+function vgui_plugin_root() {
 	$dir = __DIR__;
 	for ( $i = 0; $i < 8; $i++ ) {
 		if ( file_exists( $dir . '/wpui.json' ) ) {
@@ -340,7 +355,7 @@ function vg_plugin_root() {
  * @param mixed $callback Closure, invokable, array callable, or bool.
  * @return bool
  */
-function vg_is_own_screen( $callback ) {
+function vgui_is_own_screen( $callback ) {
 	if ( $callback instanceof Closure ) {
 		return (bool) $callback();
 	}
@@ -364,12 +379,12 @@ function vg_is_own_screen( $callback ) {
  * @param mixed $is_own_screen Closure, array callable, or bool. Strings are ignored.
  * @return void
  */
-function vg_enqueue_assets( $is_own_screen ) {
-	if ( ! vg_is_own_screen( $is_own_screen ) ) {
+function vgui_enqueue_assets( $is_own_screen ) {
+	if ( ! vgui_is_own_screen( $is_own_screen ) ) {
 		return;
 	}
 
-	$root = vg_plugin_root();
+	$root = vgui_plugin_root();
 	$manifest_file = __DIR__ . '/ui.manifest.json';
 	if ( null === $root || ! is_readable( $manifest_file ) ) {
 		return;
@@ -391,24 +406,23 @@ function vg_enqueue_assets( $is_own_screen ) {
 		if ( '' === $file ) {
 			continue;
 		}
-		$handle = 'vg-' . preg_replace( '/\.css$/', '', $file );
+		$handle = 'vgui-' . preg_replace( '/\.css$/', '', $file );
 		$path = $root . '/' . $assets . '/css/' . $file;
-		$ver = file_exists( $path ) ? (string) filemtime( $path ) : VG_VERSION;
+		$ver = file_exists( $path ) ? (string) filemtime( $path ) : VGUI_UI_VERSION;
 		wp_enqueue_style( $handle, plugins_url( $assets . '/css/' . $file, $anchor ), $prev, $ver );
 		$prev = array( $handle );
 	}
 
 	$js_files = isset( $manifest['js'] ) && is_array( $manifest['js'] ) ? $manifest['js'] : array();
-	$prev_js = array();
 	foreach ( $js_files as $file ) {
 		$file = basename( (string) $file );
 		if ( '' === $file ) {
 			continue;
 		}
-		$handle = 'vg-' . preg_replace( '/\.js$/', '', $file );
+		$handle = 'vgui-' . preg_replace( '/\.js$/', '', $file );
 		$path = $root . '/' . $assets . '/js/' . $file;
-		$ver = file_exists( $path ) ? (string) filemtime( $path ) : VG_VERSION;
-		wp_enqueue_script( $handle, plugins_url( $assets . '/js/' . $file, $anchor ), $prev_js, $ver, true );
-		$prev_js = array( $handle );
+		$ver = file_exists( $path ) ? (string) filemtime( $path ) : VGUI_UI_VERSION;
+		$deps = ( 'vgui-core' === $handle ) ? array() : array( 'vgui-core' );
+		wp_enqueue_script( $handle, plugins_url( $assets . '/js/' . $file, $anchor ), $deps, $ver, true );
 	}
 }

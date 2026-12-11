@@ -2,7 +2,7 @@
 
 WordPress-plugin for videogalleri med horisontal slider, frittstående videospiller og egne undersider per video. Støtte for YouTube, Vimeo, Kontainer og direkte videofiler (MP4). Videoer kan kobles til prosjekter, sider eller innlegg.
 
-**Versjon:** 1.5.2  
+**Versjon:** 1.6.0  
 **Forfatter:** Benjamin Pedersen
 
 ## Krav
@@ -24,9 +24,18 @@ WordPress-plugin for videogalleri med horisontal slider, frittstående videospil
 - **Video**-felt: lim inn YouTube-, Vimeo- eller Kontainer-lenke, Kontainer sin iframe- eller video-kode, eller en direkte lenke til en videofil (MP4, WebM, MOV). Varighet og thumbnail hentes automatisk for YouTube og Vimeo. For Kontainer og opplastede filer setter du utvalgt bilde selv. Utvalgt bilde vises som cover på MP4 og Kontainer. Spilleren forhåndslaster videoen, viser en spinner mens den venter, og har jevn progress-bar. Varighet hentes fra mediebiblioteket når filen ligger der. **Vis i videogalleri** styrer om videoen vises i listen.
 - **Koblet innhold**: koble videoen til ett eller flere prosjekter, sider eller innlegg. Hver kobling kan ha egen knappetekst, eller skjules uten å fjerne koblingen. Tom tekst bruker «Les mer».
 - **Rekkefølge**: egen side for å sortere videoer (drag-and-drop).
-- **Innstillinger**: farger for avspillingsknapp, videoundersider, spiller og lenkeknapp.
+- **Innstillinger**: farger for avspillingsknapp, videoundersider, spiller og lenkeknapp. Siden er bygd med kodekassa-ui (se under).
 
 Videoundersider bruker slug **`/video/{navn}/`**.
+
+## UI-bibliotek (kodekassa-ui)
+
+Innstillingssiden er bygd med [kodekassa-ui](https://ui.kodekassa.no), kopiert inn med `wpui` og prefikset `vgui` (`vgui_button()`, `.vgui-btn`, `window.Vgui`). Bibliotekets filer ligger i `includes/ui/` og `assets/ui/`, og `wpui.json` og `wpui.lock.json` sier hvilke versjoner som er installert.
+
+- Ikke rediger `includes/ui/` og `assets/ui/` for hånd. Lokale endringer er lov, men `wpui diff` viser dem, og `wpui update` spør før den skriver over.
+- Se hva som er endret oppstrøms: `npx @kodekassa/ui diff` (eller `node <kodekassa-ui>/cli/bin/wpui.js diff` til pakken er på npm).
+- Oppdater: `npx @kodekassa/ui update`, eller `update --to v1.1.0` for å bytte til en ny frosset registerversjon. Les changeloggen, test innstillingssiden, commit.
+- CSS og JS lastes bare på innstillingssiden, fra `includes/ui/ui.manifest.json`. Rekkefølgesiden og videoeditoren bruker fortsatt `assets/admin.css` og `assets/admin-settings.css`.
 
 ## Shortcodes
 

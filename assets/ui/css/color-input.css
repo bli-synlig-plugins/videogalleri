@@ -1,0 +1,172 @@
+/* wpui color-input@2.0.0 */
+/*
+ * Color Input. Same frame as Input (36px, field border, 9px radius), with the native picker as a
+ * chip on the left. The text field is styled at (0,3,1), above WP forms.css
+ * (input[type="text"] at (0,1,1) and :focus at (0,2,1)), and every property WP sets is written out.
+ */
+.vgui-admin .vgui-color-input {
+	display: inline-flex;
+	align-items: center;
+	box-sizing: border-box;
+	gap: 8px;
+	width: 220px;
+	max-width: 100%;
+	height: var(--vgui-h-md);
+	margin: 0;
+	padding: 0 10px 0 5px;
+	border: 1px solid var(--vgui-input);
+	border-radius: var(--vgui-radius-control);
+	background: var(--vgui-card);
+	vertical-align: middle;
+}
+
+.vgui-admin .vgui-color-input:focus-within {
+	border-color: var(--vgui-ring);
+	outline: 2px solid var(--vgui-ring);
+	outline-offset: 2px;
+}
+
+.vgui-admin .vgui-color-input:has(.vgui-color-input__text[aria-invalid="true"]) {
+	border-color: var(--vgui-destructive);
+}
+
+.vgui-admin .vgui-color-input[aria-disabled="true"] {
+	background: var(--vgui-muted);
+	cursor: not-allowed;
+	opacity: 0.5;
+}
+
+.vgui-admin .vgui-color-input__chip {
+	position: relative;
+	flex: 0 0 24px;
+	width: 24px;
+	height: 24px;
+	border-radius: 5px;
+	/* Checkerboard under transparent colors. */
+	background-color: var(--vgui-card);
+	background-image:
+		linear-gradient(45deg, var(--vgui-border) 25%, transparent 25%, transparent 75%, var(--vgui-border) 75%),
+		linear-gradient(45deg, var(--vgui-border) 25%, transparent 25%, transparent 75%, var(--vgui-border) 75%);
+	background-position: 0 0, 4px 4px;
+	background-size: 8px 8px;
+	overflow: hidden;
+}
+
+.vgui-admin .vgui-color-input input.vgui-color-input__swatch {
+	display: block;
+	appearance: none;
+	box-sizing: border-box;
+	width: 24px;
+	min-width: 0;
+	height: 24px;
+	min-height: 0;
+	margin: 0;
+	padding: 0;
+	border: 1px solid var(--vgui-border);
+	border-radius: 5px;
+	background: none;
+	box-shadow: none;
+	cursor: pointer;
+}
+
+.vgui-admin .vgui-color-input input.vgui-color-input__swatch:disabled {
+	cursor: not-allowed;
+}
+
+.vgui-admin .vgui-color-input__swatch::-webkit-color-swatch-wrapper {
+	padding: 0;
+}
+
+.vgui-admin .vgui-color-input__swatch::-webkit-color-swatch {
+	border: none;
+	border-radius: 4px;
+}
+
+.vgui-admin .vgui-color-input__swatch::-moz-color-swatch {
+	border: none;
+	border-radius: 4px;
+}
+
+/* The overlay lets clicks through to the picker. */
+.vgui-admin .vgui-color-input__overlay {
+	position: absolute;
+	inset: 0;
+	display: none;
+	border: 1px solid var(--vgui-border);
+	border-radius: 5px;
+	pointer-events: none;
+}
+
+/* Empty = "use the default", invalid = no color: a struck-through chip instead of the picker's black. */
+.vgui-admin .vgui-color-input[data-state="empty"] .vgui-color-input__overlay,
+.vgui-admin .vgui-color-input[data-state="invalid"] .vgui-color-input__overlay {
+	display: block;
+	background:
+		linear-gradient(
+			to top right,
+			transparent calc(50% - 1px),
+			var(--vgui-muted-foreground) calc(50% - 1px),
+			var(--vgui-muted-foreground) calc(50% + 1px),
+			transparent calc(50% + 1px)
+		),
+		var(--vgui-card);
+}
+
+/* Alpha: JS sets the rgba color on the overlay, over the checkerboard. */
+.vgui-admin .vgui-color-input[data-alpha="true"] .vgui-color-input__overlay {
+	display: block;
+}
+
+.vgui-admin .vgui-color-input[data-alpha="true"] input.vgui-color-input__swatch {
+	opacity: 0;
+}
+
+.vgui-admin .vgui-color-input input.vgui-color-input__text,
+.vgui-admin .vgui-color-input input.vgui-color-input__text:focus {
+	appearance: none;
+	box-sizing: border-box;
+	flex: 1 1 auto;
+	width: 100%;
+	min-width: 0;
+	height: auto;
+	min-height: 0;
+	margin: 0;
+	padding: 0;
+	border: 0;
+	border-radius: 0;
+	background: transparent;
+	box-shadow: none;
+	outline: 0;
+	color: var(--vgui-foreground);
+	font-family: var(--vgui-font-mono);
+	font-size: 13px;
+	line-height: 20px;
+	vertical-align: middle;
+	transition: none;
+}
+
+.vgui-admin .vgui-color-input input.vgui-color-input__text::placeholder {
+	color: var(--vgui-muted-foreground);
+	opacity: 1;
+}
+
+.vgui-admin .vgui-color-input input.vgui-color-input__text:disabled {
+	background: transparent;
+	color: var(--vgui-foreground);
+	cursor: not-allowed;
+}
+
+@media (forced-colors: active) {
+	.vgui-admin .vgui-color-input {
+		border-color: CanvasText;
+	}
+
+	.vgui-admin .vgui-color-input:focus-within {
+		outline-color: Highlight;
+	}
+
+	.vgui-admin .vgui-color-input[data-state="empty"] .vgui-color-input__overlay,
+	.vgui-admin .vgui-color-input[data-state="invalid"] .vgui-color-input__overlay {
+		forced-color-adjust: none;
+	}
+}

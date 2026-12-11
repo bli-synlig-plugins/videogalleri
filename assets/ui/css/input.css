@@ -1,22 +1,22 @@
 /* wpui input@1.0.0 */
 /* Beat forms.css: input[type=text] is (0,1,1); focus is (0,2,1). */
 
-.vg-admin .vg-input {
+.vgui-admin .vgui-input {
 	appearance: none;
 	display: block;
 	box-sizing: border-box;
 	width: 100%;
 	max-width: 100%;
-	height: var(--vg-h-md);
-	min-height: var(--vg-h-md);
+	height: var(--vgui-h-md);
+	min-height: var(--vgui-h-md);
 	margin: 0;
 	padding: 0 12px;
-	border: 1px solid var(--vg-input);
-	border-radius: var(--vg-radius-control);
-	background: var(--vg-card);
-	background-color: var(--vg-card);
+	border: 1px solid var(--vgui-input);
+	border-radius: var(--vgui-radius-control);
+	background: var(--vgui-card);
+	background-color: var(--vgui-card);
 	box-shadow: none;
-	color: var(--vg-foreground);
+	color: var(--vgui-foreground);
 	font-family: inherit;
 	font-size: 13px;
 	font-weight: 400;
@@ -26,42 +26,42 @@
 	transition: border-color 120ms ease, outline-color 120ms ease;
 }
 
-.vg-admin .vg-input::placeholder {
-	color: var(--vg-muted-foreground);
+.vgui-admin .vgui-input::placeholder {
+	color: var(--vgui-muted-foreground);
 	opacity: 1;
 }
 
-.vg-admin .vg-input:hover {
-	border-color: var(--vg-input-hover);
+.vgui-admin .vgui-input:hover {
+	border-color: var(--vgui-input-hover);
 }
 
-.vg-admin input.vg-input:focus,
-.vg-admin input.vg-input:focus-visible {
-	border-color: var(--vg-primary);
-	background: var(--vg-card);
-	background-color: var(--vg-card);
+.vgui-admin input.vgui-input:focus,
+.vgui-admin input.vgui-input:focus-visible {
+	border-color: var(--vgui-primary);
+	background: var(--vgui-card);
+	background-color: var(--vgui-card);
 	box-shadow: none;
-	outline: 2px solid var(--vg-ring);
+	outline: 2px solid var(--vgui-ring);
 	outline-offset: 2px;
 }
 
-.vg-admin .vg-input[aria-invalid="true"],
-.vg-admin .vg-input[aria-invalid="true"]:hover,
-.vg-admin .vg-input[aria-invalid="true"]:focus,
-.vg-admin .vg-input[aria-invalid="true"]:focus-visible {
-	border-color: var(--vg-destructive);
-	outline-color: var(--vg-destructive);
+.vgui-admin .vgui-input[aria-invalid="true"],
+.vgui-admin .vgui-input[aria-invalid="true"]:hover,
+.vgui-admin .vgui-input[aria-invalid="true"]:focus,
+.vgui-admin .vgui-input[aria-invalid="true"]:focus-visible {
+	border-color: var(--vgui-destructive);
+	outline-color: var(--vgui-destructive);
 }
 
-.vg-admin .vg-input:disabled {
-	background: var(--vg-background);
-	background-color: var(--vg-background);
-	color: var(--vg-disabled-fg);
+.vgui-admin .vgui-input:disabled {
+	background: var(--vgui-background);
+	background-color: var(--vgui-background);
+	color: var(--vgui-disabled-fg);
 	cursor: not-allowed;
 }
 
 @media (forced-colors: active) {
-	.vg-admin .vg-input {
+	.vgui-admin .vgui-input {
 		border: 1px solid ButtonText;
 		background: Canvas;
 		color: CanvasText;
@@ -69,7 +69,7 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-	.vg-admin .vg-input {
+	.vgui-admin .vgui-input {
 		transition: none;
 	}
 }

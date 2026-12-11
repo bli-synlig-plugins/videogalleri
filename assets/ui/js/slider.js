@@ -2,13 +2,13 @@
 (function () {
 	'use strict';
 
-	if (!window.Vg || !window.Vg.register) {
+	if (!window.Vgui || !window.Vgui.register) {
 		return;
 	}
 
-	window.Vg.register('slider', function (root) {
+	window.Vgui.register('slider', function (root) {
 		var input = root.querySelector('input');
-		var output = root.querySelector('.vg-slider__value');
+		var output = root.querySelector('.vgui-slider__value');
 		if (!input || !output) {
 			return;
 		}
