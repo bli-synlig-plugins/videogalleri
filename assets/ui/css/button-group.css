@@ -1,0 +1,32 @@
+/* wpui button-group@1.0.2 */
+.vgui-admin .vgui-btn-group {
+	display: inline-flex;
+	align-items: stretch;
+	max-width: 100%;
+}
+
+.vgui-admin .vgui-btn-group .vgui-btn {
+	border-radius: 0;
+}
+
+.vgui-admin .vgui-btn-group .vgui-btn:first-child {
+	border-radius: var(--vgui-radius-control) 0 0 var(--vgui-radius-control);
+}
+
+.vgui-admin .vgui-btn-group .vgui-btn:last-child {
+	border-radius: 0 var(--vgui-radius-control) var(--vgui-radius-control) 0;
+}
+
+.vgui-admin .vgui-btn-group .vgui-btn:only-child {
+	border-radius: var(--vgui-radius-control);
+}
+
+.vgui-admin .vgui-btn-group .vgui-btn + .vgui-btn {
+	margin-left: -1px;
+}
+
+/* The focused button paints above its neighbours, so their borders do not cover the focus ring. */
+.vgui-admin .vgui-btn-group .vgui-btn:focus-visible {
+	position: relative;
+	z-index: 1;
+}

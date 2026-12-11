@@ -1,0 +1,122 @@
+/* wpui dialog@1.3.0 */
+/* Above the admin bar (99999) and the save bar (100000). showModal() also uses the top layer. */
+
+.vgui-admin dialog.vgui-dialog {
+	z-index: var(--vgui-z-dialog);
+	width: min(420px, calc(100% - 32px));
+	max-width: 420px;
+	margin: auto;
+	padding: 0;
+	border: 1px solid var(--vgui-border);
+	border-radius: var(--vgui-radius-card);
+	background: var(--vgui-card);
+	color: var(--vgui-foreground);
+	box-shadow: var(--vgui-shadow-pop);
+}
+
+.vgui-admin dialog.vgui-dialog::backdrop {
+	background: #161a2380;
+}
+
+.vgui-admin .vgui-dialog__panel {
+	position: relative;
+	display: flex;
+	flex-direction: column;
+	gap: 8px;
+	margin: 0;
+	padding: 20px;
+}
+
+.vgui-admin .vgui-dialog__close {
+	position: absolute;
+	top: 12px;
+	right: 12px;
+	width: 28px;
+	height: 28px;
+	min-height: 28px;
+	color: var(--vgui-muted-foreground);
+}
+
+.vgui-admin .vgui-dialog__close:hover {
+	color: var(--vgui-foreground);
+}
+
+/* Room for the X button. */
+.vgui-admin .vgui-dialog:not([data-dismissible="false"]) .vgui-dialog__title {
+	padding-right: 28px;
+}
+
+.vgui-admin .vgui-dialog__title {
+	margin: 0;
+	color: var(--vgui-foreground);
+	font-size: 17px;
+	font-weight: 600;
+	line-height: 24px;
+}
+
+.vgui-admin .vgui-dialog__description {
+	margin: 0;
+	color: var(--vgui-muted-foreground);
+	font-size: 13px;
+	line-height: 20px;
+}
+
+.vgui-admin .vgui-dialog__actions {
+	display: flex;
+	justify-content: flex-end;
+	gap: 8px;
+	margin-top: 8px;
+}
+
+/* (0,4,0): beats the text-style destructive button variant (0,3,0). In a dialog the destructive confirm is a filled button. */
+.vgui-admin .vgui-dialog__actions .vgui-btn[data-variant="destructive"] {
+	background: var(--vgui-destructive);
+	border-color: var(--vgui-destructive);
+	color: var(--vgui-primary-foreground);
+	text-decoration: none;
+}
+
+.vgui-admin .vgui-dialog__actions .vgui-btn[data-variant="destructive"]:hover {
+	background: var(--vgui-destructive-hover);
+	border-color: var(--vgui-destructive-hover);
+	color: var(--vgui-primary-foreground);
+}
+
+/* Motion: fades in and rises a little on open, and fades out on close. Browsers without
+ * @starting-style or allow-discrete open and close instantly, as before. */
+.vgui-admin dialog.vgui-dialog {
+	transition:
+		opacity var(--vgui-duration, 180ms) var(--vgui-ease-out, cubic-bezier(0.22, 1, 0.36, 1)),
+		transform var(--vgui-duration, 180ms) var(--vgui-ease-out, cubic-bezier(0.22, 1, 0.36, 1)),
+		overlay var(--vgui-duration, 180ms) allow-discrete,
+		display var(--vgui-duration, 180ms) allow-discrete;
+}
+
+.vgui-admin dialog.vgui-dialog:not([open]) {
+	opacity: 0;
+	transform: translateY(8px) scale(0.98);
+}
+
+@starting-style {
+	.vgui-admin dialog.vgui-dialog[open] {
+		opacity: 0;
+		transform: translateY(8px) scale(0.98);
+	}
+}
+
+.vgui-admin dialog.vgui-dialog::backdrop {
+	transition:
+		opacity var(--vgui-duration, 180ms) ease,
+		overlay var(--vgui-duration, 180ms) allow-discrete,
+		display var(--vgui-duration, 180ms) allow-discrete;
+}
+
+.vgui-admin dialog.vgui-dialog:not([open])::backdrop {
+	opacity: 0;
+}
+
+@starting-style {
+	.vgui-admin dialog.vgui-dialog[open]::backdrop {
+		opacity: 0;
+	}
+}

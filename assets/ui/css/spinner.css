@@ -1,0 +1,32 @@
+/* wpui spinner@1.0.0 */
+.vgui-admin .vgui-spinner {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	width: 20px;
+	height: 20px;
+	margin: 0;
+	color: var(--vgui-foreground);
+	vertical-align: middle;
+}
+
+.vgui-admin .vgui-spinner[data-size="sm"] {
+	width: 16px;
+	height: 16px;
+}
+
+.vgui-admin .vgui-spinner__icon {
+	animation: vgui-spin 0.7s linear infinite;
+}
+
+@keyframes vgui-spin {
+	to {
+		transform: rotate(360deg);
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.vgui-admin .vgui-spinner__icon {
+		animation: none;
+	}
+}

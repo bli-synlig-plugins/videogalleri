@@ -1,4 +1,4 @@
-/* wpui slider@1.0.0 */
+/* wpui slider@1.0.1 */
 .vgui-admin .vgui-slider {
 	display: flex;
 	align-items: center;
@@ -80,4 +80,13 @@
 		appearance: auto;
 		-webkit-appearance: auto;
 	}
+}
+
+/* Disabled: dimmed track, thumb and value, and no pointer. */
+.vgui-admin .vgui-slider:has(input:disabled) {
+	opacity: 0.45;
+}
+
+.vgui-admin input.vgui-slider__input:disabled {
+	cursor: not-allowed;
 }

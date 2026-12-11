@@ -4,172 +4,65 @@ if (!defined('ABSPATH')) exit;
 
 class VG_Admin {
 
+	const ORDER_ACTION = 'vg_save_order';
+	const ORDER_SLUG   = 'vg-rekkefolge';
+
 	public static function init() {
 		add_action('save_post_' . VG_POST_TYPE, array(__CLASS__, 'save_video'), 10, 2);
 		add_action('admin_enqueue_scripts', array(__CLASS__, 'enqueue_assets'));
 		add_action('admin_menu', array(__CLASS__, 'register_order_page'));
 		add_action('wp_ajax_vg_search_posts', array(__CLASS__, 'ajax_search_posts'));
-		add_action('wp_ajax_vg_save_order', array(__CLASS__, 'ajax_save_order'));
 		add_filter('manage_' . VG_POST_TYPE . '_posts_columns', array(__CLASS__, 'columns'));
 		add_action('manage_' . VG_POST_TYPE . '_posts_custom_column', array(__CLASS__, 'column_content'), 10, 2);
-	}
 
-	public static function enqueue_assets($hook) {
-		$screen = function_exists('get_current_screen') ? get_current_screen() : null;
-		if (!$screen) {
-			return;
-		}
-
-		$is_order_page = $hook === VG_POST_TYPE . '_page_vg-rekkefolge';
-		if (!$is_order_page) {
-			return;
-		}
-
-		wp_enqueue_style(
-			'vg-admin-settings',
-			VG_PLUGIN_URL . 'assets/admin-settings.css',
-			array(),
-			VG_VERSION
-		);
-		wp_enqueue_style(
-			'vg-admin',
-			VG_PLUGIN_URL . 'assets/admin.css',
-			array('vg-admin-settings'),
-			VG_VERSION
-		);
-
-		wp_enqueue_script(
-			'vg-admin-order',
-			VG_PLUGIN_URL . 'assets/admin.js',
-			array('jquery', 'jquery-ui-sortable'),
-			VG_VERSION,
-			true
-		);
-		wp_localize_script('vg-admin-order', 'vgOrder', array(
-			'ajaxUrl' => admin_url('admin-ajax.php'),
-			'nonce'   => wp_create_nonce('vg_save_order'),
-			'i18n'    => array(
-				'saving' => 'Lagrer…',
-				'saved'  => 'Rekkefølge lagret.',
-				'error'  => 'Kunne ikke lagre.',
+		vgui_ajax_register(array(
+			'action'     => self::ORDER_ACTION,
+			'capability' => 'edit_posts',
+			'sanitize'   => array(
+				'order' => array(
+					'type'   => 'list',
+					'fields' => array('id' => 'int'),
+				),
+			),
+			'callback'   => array(__CLASS__, 'save_order_from_ajax'),
+			'messages'   => array(
+				'forbidden' => 'Du har ikke tilgang til å endre rekkefølgen.',
+				'failed'    => 'Kunne ikke lagre rekkefølgen. Prøv igjen.',
 			),
 		));
 	}
 
-	public static function render_links_panel($post) {
-		$links = VG_Repository::get_links($post->ID);
-		$count = count($links);
-		?>
-		<div class="vg-links" data-vg-links>
-			<div class="vg-links__head">
-				<span class="vg-links__count" data-vg-links-count><?php echo esc_html(self::links_count_label($count)); ?></span>
-			</div>
-
-			<div class="vg-links__list" data-vg-links-list>
-				<?php foreach ($links as $index => $link) : ?>
-					<?php self::render_link_card($index, $link); ?>
-				<?php endforeach; ?>
-			</div>
-
-			<div class="vg-links__add">
-				<span class="vg-links__add-label">Legg til innhold</span>
-				<input type="hidden" data-vg-links-type value="page">
-				<div class="vg-seg" role="tablist" aria-label="Innholdstype">
-					<?php
-					$tabs = array(
-						'page'          => 'Side',
-						'post'          => 'Innlegg',
-						'featured_item' => 'Prosjekt',
-					);
-					$first = true;
-					foreach ($tabs as $value => $label) :
-						?>
-						<button
-							type="button"
-							role="tab"
-							data-value="<?php echo esc_attr($value); ?>"
-							aria-pressed="<?php echo $first ? 'true' : 'false'; ?>"
-						><?php echo esc_html($label); ?></button>
-						<?php
-						$first = false;
-					endforeach;
-					?>
-				</div>
-				<input
-					type="search"
-					id="vg_links_search"
-					class="vg-input vg-links__search"
-					placeholder="Søk etter tittel…"
-					data-vg-links-search
-					autocomplete="off"
-				>
-				<p class="vg-h" data-vg-links-hint>Skriv minst 2 tegn, eller velg fra listen.</p>
-				<div class="vg-links__results" data-vg-links-results hidden></div>
-			</div>
-		</div>
-		<template id="vg-link-card-template">
-			<?php self::render_link_card('__i__', array(
-				'type'        => '',
-				'id'          => 0,
-				'show_button' => true,
-				'label'       => '',
-				'title'       => '',
-				'subtitle'    => '',
-				'type_label'  => '',
-			)); ?>
-		</template>
-		<?php
+	public static function is_order_screen($hook) {
+		return $hook === VG_POST_TYPE . '_page_' . self::ORDER_SLUG;
 	}
 
-	private static function links_count_label($count) {
-		$count = (int) $count;
-		return $count === 1 ? '1 kobling' : $count . ' koblinger';
+	/**
+	 * kodekassa-ui (prefiks vgui) på pluginens tre skjermer: videoeditoren,
+	 * Rekkefølge og Innstillinger. assets/admin.js og admin.css er det lille
+	 * som er pluginens eget (søk etter koblinger og flytting i Rekkefølge).
+	 */
+	public static function enqueue_assets($hook) {
+		$is_editor = VG_Editor::is_editor_screen();
+		$is_order = self::is_order_screen($hook);
+		$is_settings = VG_Settings::is_settings_screen($hook);
+
+		vgui_enqueue_assets($is_editor || $is_order || $is_settings);
+
+		if (!$is_editor && !$is_order) {
+			return;
+		}
+
+		if ($is_editor) {
+			wp_enqueue_media();
+		}
+		wp_enqueue_style('vg-admin', VG_PLUGIN_URL . 'assets/admin.css', array(), VG_VERSION . '.' . filemtime(VG_PLUGIN_DIR . 'assets/admin.css'));
+		wp_enqueue_script('vg-admin', VG_PLUGIN_URL . 'assets/admin.js', array('vgui-core'), VG_VERSION . '.' . filemtime(VG_PLUGIN_DIR . 'assets/admin.js'), true);
 	}
 
-	private static function render_link_card($index, array $link) {
-		$show = !isset($link['show_button']) || $link['show_button'];
-		?>
-		<article class="vg-link-card" data-vg-link-card data-id="<?php echo esc_attr((string) $link['id']); ?>">
-			<input type="hidden" name="vg_links[<?php echo esc_attr((string) $index); ?>][type]" value="<?php echo esc_attr($link['type']); ?>" data-vg-link-type>
-			<input type="hidden" name="vg_links[<?php echo esc_attr((string) $index); ?>][id]" value="<?php echo esc_attr((string) $link['id']); ?>" data-vg-link-id>
-			<div class="vg-link-card__top">
-				<div class="vg-link-card__meta">
-					<strong class="vg-link-card__title" data-vg-link-title><?php echo esc_html($link['title']); ?></strong>
-					<?php if (!empty($link['subtitle'])) : ?>
-						<span class="vg-link-card__sub" data-vg-link-sub><?php echo esc_html($link['subtitle']); ?></span>
-					<?php else : ?>
-						<span class="vg-link-card__sub" data-vg-link-sub hidden></span>
-					<?php endif; ?>
-				</div>
-				<div class="vg-link-card__actions">
-					<span class="vg-link-card__badge" data-vg-link-badge><?php echo esc_html($link['type_label']); ?></span>
-					<button type="button" class="vg-btn vg-link-card__remove" data-vg-link-remove>Fjern</button>
-				</div>
-			</div>
-			<div class="vg-link-card__fields">
-				<div class="vg-row is-toggle">
-					<span class="vg-t">Vis knapp</span>
-					<input type="hidden" name="vg_links[<?php echo esc_attr((string) $index); ?>][show_button]" value="0">
-					<label class="vg-switch">
-						<input type="checkbox" name="vg_links[<?php echo esc_attr((string) $index); ?>][show_button]" value="1" <?php checked($show); ?>>
-						<i></i>
-					</label>
-				</div>
-				<label class="vg-link-card__label">
-					<span>Knappetekst</span>
-					<input
-						type="text"
-						class="vg-input"
-						name="vg_links[<?php echo esc_attr((string) $index); ?>][label]"
-						value="<?php echo esc_attr($link['label']); ?>"
-						placeholder="Les mer"
-					>
-				</label>
-			</div>
-		</article>
-		<?php
-	}
-
+	/**
+	 * Vanlig skjema-POST fra post.php (uten JS). Lagringslinjen bruker
+	 * VG_Editor::save_from_ajax, og da mangler vg_video_nonce, så dette hoppes over.
+	 */
 	public static function save_video($post_id, $post) {
 		if (!isset($_POST['vg_video_nonce']) || !wp_verify_nonce(sanitize_text_field(wp_unslash($_POST['vg_video_nonce'])), 'vg_save_video')) {
 			return;
@@ -194,8 +87,20 @@ class VG_Admin {
 			$raw_links = array();
 		}
 		VG_Repository::set_links($post_id, $raw_links);
+
+		if (isset($_POST['vg_thumbnail'])) {
+			$thumb = absint($_POST['vg_thumbnail']);
+			if ($thumb > 0) {
+				set_post_thumbnail($post_id, $thumb);
+			} else {
+				delete_post_thumbnail($post_id);
+			}
+		}
 	}
 
+	/**
+	 * Søk etter innhold å koble til. Svarer med data og ferdig markup (vgui_item per treff).
+	 */
 	public static function ajax_search_posts() {
 		check_ajax_referer('vg_admin', 'nonce');
 
@@ -209,37 +114,29 @@ class VG_Admin {
 		}
 
 		$term = isset($_GET['q']) ? sanitize_text_field(wp_unslash($_GET['q'])) : '';
-		if (strlen($term) < 2) {
-			wp_send_json_success(array(
-				'items' => VG_Repository::get_recent_linkable_posts($type),
+		$items = strlen($term) < 2
+			? VG_Repository::get_recent_linkable_posts($type)
+			: VG_Repository::search_linkable_posts($type, $term);
+
+		$html = '';
+		foreach ($items as $item) {
+			$html .= VG_Editor::search_result($item);
+		}
+		if ($html !== '') {
+			$html = vgui_item_group(array(), $html);
+		} else {
+			$html = vgui_empty(array(
+				'icon'        => 'search',
+				'title'       => strlen($term) < 2 ? 'Ingenting å vise' : 'Ingen treff',
+				'description' => strlen($term) < 2 ? 'Det finnes ikke noe publisert innhold av denne typen ennå.' : 'Prøv et annet søkeord, eller bytt type over.',
 			));
 		}
 
 		wp_send_json_success(array(
-			'items' => VG_Repository::search_linkable_posts($type, $term),
+			'items'  => $items,
+			'recent' => strlen($term) < 2,
+			'html'   => wp_kses($html, vgui_allowed_html()),
 		));
-	}
-
-	public static function render_nav($current = '') {
-		$items = array(
-			'new' => array(
-				'label' => 'Legg til ny video',
-				'url'   => admin_url('post-new.php?post_type=' . VG_POST_TYPE),
-			),
-		);
-		if (current_user_can('manage_options')) {
-			$items['settings'] = array(
-				'label' => 'Innstillinger',
-				'url'   => admin_url('edit.php?post_type=' . VG_POST_TYPE . '&page=vg-innstillinger'),
-			);
-		}
-
-		echo '<nav class="vg-nav" aria-label="Videogalleri">';
-		foreach ($items as $id => $item) {
-			$current_attr = ($id === $current) ? ' aria-current="page"' : '';
-			echo '<a href="' . esc_url($item['url']) . '"' . $current_attr . '>' . esc_html($item['label']) . '</a>';
-		}
-		echo '</nav>';
 	}
 
 	public static function register_order_page() {
@@ -248,23 +145,26 @@ class VG_Admin {
 			'Rekkefølge',
 			'Rekkefølge',
 			'edit_posts',
-			'vg-rekkefolge',
+			self::ORDER_SLUG,
 			array(__CLASS__, 'render_order_page')
 		);
 	}
 
-	public static function ajax_save_order() {
-		check_ajax_referer('vg_save_order', 'nonce');
-
-		if (!current_user_can('edit_posts')) {
-			wp_send_json_error(array('message' => 'Ingen tilgang'), 403);
+	/**
+	 * @return array
+	 */
+	public static function save_order_from_ajax(array $data) {
+		$order = array();
+		foreach (isset($data['order']) ? $data['order'] : array() as $row) {
+			$id = isset($row['id']) ? (int) $row['id'] : 0;
+			if ($id > 0) {
+				$order[] = $id;
+			}
 		}
 
-		$order = isset($_POST['order']) ? (array) wp_unslash($_POST['order']) : array();
-		$order = array_values(array_filter(array_map('intval', $order)));
-
 		VG_Repository::save_order($order);
-		wp_send_json_success();
+
+		return array('message' => 'Rekkefølgen er lagret');
 	}
 
 	public static function render_order_page() {
@@ -273,88 +173,118 @@ class VG_Admin {
 		}
 
 		$posts = VG_Repository::get_all_for_order();
-		?>
-		<div class="wrap vg-admin vg-order-wrap">
-			<div class="vg-app">
-				<header class="vg-top">
-					<div>
-						<h1>Rekkefølge</h1>
-						<p>Dra radene i den rekkefølgen du vil vise dem i galleriet.</p>
-					</div>
-					<span class="vg-pill">v<?php echo esc_html(VG_VERSION); ?></span>
-				</header>
-				<?php self::render_nav(); ?>
-				<main class="vg-main">
-					<section class="vg-card">
-			<?php if (empty($posts)) : ?>
-				<p class="vg-sub">Ingen videoer ennå.</p>
-			<?php else : ?>
-				<div class="vg-order-bar">
-					<p class="vg-order-intro">Rekkefølgen gjelder UX-elementet Videogalleri og «Se flere videoer».</p>
-					<div class="vg-order-actions">
-						<span id="vg-order-status" class="vg-order-status" aria-live="polite"></span>
-						<button type="button" id="vg-order-save" class="vg-btn is-primary" disabled>
-							Lagre rekkefølge
-						</button>
-					</div>
-				</div>
 
-				<ul id="vg-order-list" class="vg-order-list">
-					<?php foreach ($posts as $index => $post) :
-						$item = VG_Repository::format_item($post);
-						$links = isset($item['links']) ? $item['links'] : array();
+		vgui_e(vgui_admin_start(array(
+			'title'       => 'Rekkefølge',
+			'description' => 'Bestem hvilken rekkefølge videoene vises i. Gjelder UX-elementet Videogalleri, [videogalleri] og «Se flere videoer».',
+			'version'     => 'v' . VG_VERSION,
+		)));
 
-						$status_label = '';
-						if ($post->post_status !== 'publish') {
-							$status_obj = get_post_status_object($post->post_status);
-							$status_label = $status_obj ? $status_obj->label : $post->post_status;
-						}
+		if (empty($posts)) {
+			$content = vgui_empty(
+				array(
+					'icon'        => 'info',
+					'title'       => 'Ingen videoer ennå',
+					'description' => 'Når du har lagt til videoer, kan du sortere dem her.',
+				),
+				vgui_button(array(
+					'label' => 'Legg til ny video',
+					'icon'  => 'plus',
+					'href'  => admin_url('post-new.php?post_type=' . VG_POST_TYPE),
+				))
+			);
+		} else {
+			$rows = '';
+			$count = count($posts);
+			foreach ($posts as $index => $post) {
+				$rows .= self::order_row($post, $index, $count);
+			}
+			$content  = '<ol class="vg-order" data-field-list="order" data-vg-order="" aria-label="Videoer i rekkefølge">' . $rows . '</ol>';
+			$content .= '<p class="vgui-sr-only" aria-live="polite" data-vg-order-live=""></p>';
+		}
 
-						$thumb = get_the_post_thumbnail($post->ID, array(40, 40), array(
-							'class' => 'vg-order-thumb',
-							'alt'   => '',
-						));
-						?>
-						<li class="vg-order-item" data-id="<?php echo esc_attr($post->ID); ?>">
-							<span class="vg-order-handle" title="Dra for å flytte" aria-label="Dra for å endre rekkefølge">
-								<span class="dashicons dashicons-menu"></span>
-							</span>
-							<span class="vg-order-num"><?php echo esc_html($index + 1); ?></span>
-							<?php if ($thumb) : ?>
-								<?php echo $thumb; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
-							<?php else : ?>
-								<span class="vg-order-thumb vg-order-thumb--empty" aria-hidden="true">
-									<span class="dashicons dashicons-video-alt3"></span>
-								</span>
-							<?php endif; ?>
-							<span class="vg-order-meta">
-								<span class="vg-order-name"><?php echo esc_html($post->post_title); ?></span>
-								<?php if ($links) : ?>
-									<span class="vg-order-sub">
-										<?php
-										$labels = array();
-										foreach ($links as $link) {
-											$labels[] = $link['type_label'] . ': ' . $link['title'];
-										}
-										echo esc_html(implode(' · ', $labels));
-										?>
-									</span>
-								<?php elseif (!$item['video']) : ?>
-									<span class="vg-order-sub" style="color:#b32d2e;">Mangler gyldig videolenke</span>
-								<?php endif; ?>
-							</span>
-							<?php if ($status_label) : ?>
-								<span class="vg-order-badge"><?php echo esc_html($status_label); ?></span>
-							<?php endif; ?>
-						</li>
-					<?php endforeach; ?>
-				</ul>
-			<?php endif; ?>
-					</section>
-				</main>
-			</div>
-		</div>
-		<?php
+		vgui_e(vgui_card(
+			array(),
+			vgui_card_header(array(
+				'title'       => 'Videoer',
+				'description' => 'Flytt med pilknappene, eller dra en rad. Trykk Lagre rekkefølge når du er ferdig.',
+			)) . vgui_card_content(array(), $content)
+		));
+
+		vgui_e(vgui_admin_end(array(
+			'action' => self::ORDER_ACTION,
+			'labels' => array(
+				'message' => 'Rekkefølgen er endret',
+				'save'    => 'Lagre rekkefølge',
+				'saved'   => 'Rekkefølgen er lagret',
+			),
+		)));
+	}
+
+	private static function order_row(WP_Post $post, $index, $count) {
+		$item = VG_Repository::format_item($post);
+		$title = $post->post_title !== '' ? $post->post_title : '(uten tittel)';
+
+		$parts = array();
+		foreach ($item['links'] as $link) {
+			$parts[] = $link['type_label'] . ': ' . $link['title'];
+		}
+		$description = $parts ? implode(' · ', $parts) : 'Ingen koblinger';
+
+		$actions = '';
+		if ($post->post_status !== 'publish') {
+			$status = get_post_status_object($post->post_status);
+			$actions .= vgui_badge(array(
+				'label'   => $status ? $status->label : $post->post_status,
+				'variant' => 'secondary',
+			));
+		}
+		if (!$item['video']) {
+			$actions .= vgui_badge(array(
+				'label'   => 'Mangler video',
+				'variant' => 'destructive',
+			));
+		}
+		if (!VG_Repository::is_in_gallery($post->ID)) {
+			$actions .= vgui_badge(array(
+				'label'   => 'Skjult i galleriet',
+				'variant' => 'outline',
+			));
+		}
+		$actions .= vgui_button(array(
+			'icon'       => 'chevron-up',
+			'variant'    => 'ghost',
+			'size'       => 'icon',
+			'aria_label' => 'Flytt «' . $title . '» opp',
+			'disabled'   => $index === 0,
+			'attrs'      => array('data-vg-move' => 'up'),
+		));
+		$actions .= vgui_button(array(
+			'icon'       => 'chevron-down',
+			'variant'    => 'ghost',
+			'size'       => 'icon',
+			'aria_label' => 'Flytt «' . $title . '» ned',
+			'disabled'   => $index === $count - 1,
+			'attrs'      => array('data-vg-move' => 'down'),
+		));
+
+		$thumb_id = (int) get_post_thumbnail_id($post);
+		$thumb_url = $thumb_id ? (string) wp_get_attachment_image_url($thumb_id, 'thumbnail') : '';
+		$row = vgui_item(
+			array(
+				'title'       => $title,
+				'description' => $description,
+				'image'       => $thumb_url,
+				'icon'        => 'image',
+			),
+			$actions
+		);
+
+		return '<li class="vg-order__row" data-field-row="" data-title="' . esc_attr($title) . '">'
+			. '<input type="hidden" data-field="id" value="' . esc_attr((string) $post->ID) . '" />'
+			. '<span class="vg-order__num" aria-hidden="true">' . esc_html((string) ($index + 1)) . '</span>'
+			. $row
+			. '</li>';
 	}
 
 	public static function columns($columns) {

@@ -1,0 +1,81 @@
+/* wpui textarea@1.0.0 */
+/*
+ * Beat forms.css. textarea is (0,0,1); textarea:focus is (0,1,1).
+ * textarea.vgui-textarea under .vgui-admin is (0,2,1); focus is (0,3,1).
+ */
+
+.vgui-admin textarea.vgui-textarea {
+	appearance: none;
+	display: block;
+	box-sizing: border-box;
+	width: 100%;
+	max-width: 100%;
+	height: auto;
+	min-height: 96px;
+	margin: 0;
+	padding: 8px 12px;
+	border: 1px solid var(--vgui-input);
+	border-radius: var(--vgui-radius-control);
+	background: var(--vgui-card);
+	background-color: var(--vgui-card);
+	box-shadow: none;
+	color: var(--vgui-foreground);
+	font-family: inherit;
+	font-size: 13px;
+	font-weight: 400;
+	line-height: 20px;
+	vertical-align: top;
+	outline: none;
+	resize: vertical;
+	overflow: auto;
+	transition: border-color 120ms ease, outline-color 120ms ease;
+}
+
+.vgui-admin textarea.vgui-textarea::placeholder {
+	color: var(--vgui-muted-foreground);
+	opacity: 1;
+}
+
+.vgui-admin textarea.vgui-textarea:hover {
+	border-color: var(--vgui-input-hover);
+}
+
+.vgui-admin textarea.vgui-textarea:focus,
+.vgui-admin textarea.vgui-textarea:focus-visible {
+	border-color: var(--vgui-primary);
+	background: var(--vgui-card);
+	background-color: var(--vgui-card);
+	box-shadow: none;
+	outline: 2px solid var(--vgui-ring);
+	outline-offset: 2px;
+}
+
+.vgui-admin textarea.vgui-textarea[aria-invalid="true"],
+.vgui-admin textarea.vgui-textarea[aria-invalid="true"]:hover,
+.vgui-admin textarea.vgui-textarea[aria-invalid="true"]:focus,
+.vgui-admin textarea.vgui-textarea[aria-invalid="true"]:focus-visible {
+	border-color: var(--vgui-destructive);
+	outline-color: var(--vgui-destructive);
+}
+
+.vgui-admin textarea.vgui-textarea:disabled {
+	background: var(--vgui-background);
+	background-color: var(--vgui-background);
+	color: var(--vgui-disabled-fg);
+	cursor: not-allowed;
+	resize: none;
+}
+
+@media (forced-colors: active) {
+	.vgui-admin textarea.vgui-textarea {
+		border: 1px solid ButtonText;
+		background: Canvas;
+		color: CanvasText;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.vgui-admin textarea.vgui-textarea {
+		transition: none;
+	}
+}

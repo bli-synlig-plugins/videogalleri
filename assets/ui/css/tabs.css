@@ -1,4 +1,4 @@
-/* wpui tabs@1.1.1 */
+/* wpui tabs@1.2.0 */
 .vgui-admin .vgui-tabs {
 	display: flex;
 	flex-direction: column;
@@ -116,5 +116,21 @@
 
 	.vgui-admin .vgui-tabs__panel {
 		flex: 1 1 auto;
+	}
+}
+
+/* Motion: a new panel fades in and rises a little. */
+.vgui-admin .vgui-tabs__tab {
+	transition: background-color var(--vgui-duration-fast, 120ms) ease, color var(--vgui-duration-fast, 120ms) ease;
+}
+
+.vgui-admin .vgui-tabs__panel:not([hidden]) {
+	transition: opacity var(--vgui-duration, 180ms) ease, transform var(--vgui-duration, 180ms) var(--vgui-ease-out, cubic-bezier(0.22, 1, 0.36, 1));
+}
+
+@starting-style {
+	.vgui-admin .vgui-tabs__panel:not([hidden]) {
+		opacity: 0;
+		transform: translateY(4px);
 	}
 }

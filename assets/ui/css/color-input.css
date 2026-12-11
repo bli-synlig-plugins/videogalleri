@@ -1,10 +1,11 @@
-/* wpui color-input@2.0.0 */
+/* wpui color-input@3.0.0 */
 /*
  * Color Input. Same frame as Input (36px, field border, 9px radius), with the native picker as a
  * chip on the left. The text field is styled at (0,3,1), above WP forms.css
  * (input[type="text"] at (0,1,1) and :focus at (0,2,1)), and every property WP sets is written out.
  */
 .vgui-admin .vgui-color-input {
+	position: relative;
 	display: inline-flex;
 	align-items: center;
 	box-sizing: border-box;
@@ -20,7 +21,8 @@
 	vertical-align: middle;
 }
 
-.vgui-admin .vgui-color-input:focus-within {
+.vgui-admin .vgui-color-input:has(> .vgui-color-input__text:focus),
+.vgui-admin .vgui-color-input:has(> .vgui-color-input__swatch:focus-visible) {
 	border-color: var(--vgui-ring);
 	outline: 2px solid var(--vgui-ring);
 	outline-offset: 2px;
@@ -36,11 +38,17 @@
 	opacity: 0.5;
 }
 
-.vgui-admin .vgui-color-input__chip {
+.vgui-admin .vgui-color-input button.vgui-color-input__swatch {
 	position: relative;
+	display: block;
 	flex: 0 0 24px;
+	box-sizing: border-box;
 	width: 24px;
 	height: 24px;
+	min-height: 0;
+	margin: 0;
+	padding: 0;
+	border: 0;
 	border-radius: 5px;
 	/* Checkerboard under transparent colors. */
 	background-color: var(--vgui-card);
@@ -49,49 +57,24 @@
 		linear-gradient(45deg, var(--vgui-border) 25%, transparent 25%, transparent 75%, var(--vgui-border) 75%);
 	background-position: 0 0, 4px 4px;
 	background-size: 8px 8px;
-	overflow: hidden;
-}
-
-.vgui-admin .vgui-color-input input.vgui-color-input__swatch {
-	display: block;
-	appearance: none;
-	box-sizing: border-box;
-	width: 24px;
-	min-width: 0;
-	height: 24px;
-	min-height: 0;
-	margin: 0;
-	padding: 0;
-	border: 1px solid var(--vgui-border);
-	border-radius: 5px;
-	background: none;
 	box-shadow: none;
 	cursor: pointer;
 }
 
-.vgui-admin .vgui-color-input input.vgui-color-input__swatch:disabled {
+.vgui-admin .vgui-color-input button.vgui-color-input__swatch:disabled {
 	cursor: not-allowed;
 }
 
-.vgui-admin .vgui-color-input__swatch::-webkit-color-swatch-wrapper {
-	padding: 0;
+/* The field gets the ring, so the swatch needs none of its own. */
+.vgui-admin .vgui-color-input button.vgui-color-input__swatch:focus-visible {
+	outline: none;
 }
 
-.vgui-admin .vgui-color-input__swatch::-webkit-color-swatch {
-	border: none;
-	border-radius: 4px;
-}
-
-.vgui-admin .vgui-color-input__swatch::-moz-color-swatch {
-	border: none;
-	border-radius: 4px;
-}
-
-/* The overlay lets clicks through to the picker. */
+/* The color itself. JS sets background-color. */
 .vgui-admin .vgui-color-input__overlay {
 	position: absolute;
 	inset: 0;
-	display: none;
+	display: block;
 	border: 1px solid var(--vgui-border);
 	border-radius: 5px;
 	pointer-events: none;
@@ -110,15 +93,6 @@
 			transparent calc(50% + 1px)
 		),
 		var(--vgui-card);
-}
-
-/* Alpha: JS sets the rgba color on the overlay, over the checkerboard. */
-.vgui-admin .vgui-color-input[data-alpha="true"] .vgui-color-input__overlay {
-	display: block;
-}
-
-.vgui-admin .vgui-color-input[data-alpha="true"] input.vgui-color-input__swatch {
-	opacity: 0;
 }
 
 .vgui-admin .vgui-color-input input.vgui-color-input__text,
@@ -156,17 +130,176 @@
 	cursor: not-allowed;
 }
 
+/* Picker popover. */
+.vgui-admin .vgui-color-input__popover {
+	position: absolute;
+	top: calc(100% + 6px);
+	left: -1px;
+	z-index: 50;
+	display: flex;
+	flex-direction: column;
+	gap: 12px;
+	box-sizing: border-box;
+	width: 240px;
+	padding: 12px;
+	border: 1px solid var(--vgui-border);
+	border-radius: var(--vgui-radius-card);
+	background: var(--vgui-card);
+	box-shadow: var(--vgui-shadow-pop);
+}
+
+.vgui-admin .vgui-color-input__popover[hidden] {
+	display: none;
+}
+
+/* JS sets --vgui-hue (0–360). White to the right is less saturated, black down is darker. */
+.vgui-admin .vgui-color-input__area {
+	position: relative;
+	height: 150px;
+	border-radius: 6px;
+	background:
+		linear-gradient(to top, #000, transparent),
+		linear-gradient(to right, #fff, transparent),
+		hsl(var(--vgui-hue, 0) 100% 50%);
+	cursor: crosshair;
+	touch-action: none;
+}
+
+.vgui-admin .vgui-color-input__area:focus-visible {
+	outline: 2px solid var(--vgui-ring);
+	outline-offset: 2px;
+}
+
+.vgui-admin .vgui-color-input__thumb {
+	position: absolute;
+	top: 0;
+	left: 0;
+	width: 14px;
+	height: 14px;
+	border: 2px solid #fff;
+	border-radius: 50%;
+	box-shadow: 0 0 0 1px #0000004d, 0 1px 3px #00000040;
+	transform: translate(-50%, -50%);
+	pointer-events: none;
+}
+
+.vgui-admin .vgui-color-input input.vgui-color-input__hue,
+.vgui-admin .vgui-color-input input.vgui-color-input__alpha {
+	appearance: none;
+	-webkit-appearance: none;
+	display: block;
+	box-sizing: border-box;
+	width: 100%;
+	height: 12px;
+	margin: 0;
+	padding: 0;
+	border: 0;
+	border-radius: var(--vgui-radius-pill);
+	box-shadow: inset 0 0 0 1px #0000001a;
+	cursor: pointer;
+}
+
+.vgui-admin .vgui-color-input input.vgui-color-input__hue {
+	background: linear-gradient(to right, #f00 0%, #ff0 17%, #0f0 33%, #0ff 50%, #00f 67%, #f0f 83%, #f00 100%);
+}
+
+/* JS sets --vgui-color-rgb ("r, g, b"). The checkerboard shows through the transparent end. */
+.vgui-admin .vgui-color-input input.vgui-color-input__alpha {
+	background:
+		linear-gradient(to right, rgb(var(--vgui-color-rgb, 0 0 0) / 0), rgb(var(--vgui-color-rgb, 0 0 0) / 1)),
+		repeating-conic-gradient(var(--vgui-border) 0 25%, var(--vgui-card) 0 50%) 0 0 / 8px 8px;
+}
+
+.vgui-admin .vgui-color-input input.vgui-color-input__hue::-webkit-slider-thumb,
+.vgui-admin .vgui-color-input input.vgui-color-input__alpha::-webkit-slider-thumb {
+	-webkit-appearance: none;
+	appearance: none;
+	width: 16px;
+	height: 16px;
+	border: 2px solid #fff;
+	border-radius: 50%;
+	background: transparent;
+	box-shadow: 0 0 0 1px #0000004d, 0 1px 3px #00000040;
+}
+
+.vgui-admin .vgui-color-input input.vgui-color-input__hue::-moz-range-thumb,
+.vgui-admin .vgui-color-input input.vgui-color-input__alpha::-moz-range-thumb {
+	box-sizing: border-box;
+	width: 16px;
+	height: 16px;
+	border: 2px solid #fff;
+	border-radius: 50%;
+	background: transparent;
+	box-shadow: 0 0 0 1px #0000004d, 0 1px 3px #00000040;
+}
+
+.vgui-admin .vgui-color-input input.vgui-color-input__hue:focus-visible,
+.vgui-admin .vgui-color-input input.vgui-color-input__alpha:focus-visible {
+	outline: 2px solid var(--vgui-ring);
+	outline-offset: 2px;
+}
+
+.vgui-admin .vgui-color-input__presets {
+	display: grid;
+	grid-template-columns: repeat(8, 1fr);
+	gap: 6px;
+}
+
+.vgui-admin .vgui-color-input button.vgui-color-input__preset {
+	aspect-ratio: 1;
+	width: 100%;
+	height: auto;
+	min-height: 0;
+	margin: 0;
+	padding: 0;
+	border: 0;
+	border-radius: 5px;
+	box-shadow: inset 0 0 0 1px #0000001a;
+	cursor: pointer;
+}
+
+.vgui-admin .vgui-color-input button.vgui-color-input__preset[aria-pressed="true"] {
+	outline: 2px solid var(--vgui-foreground);
+	outline-offset: 2px;
+}
+
+.vgui-admin .vgui-color-input button.vgui-color-input__preset:focus-visible {
+	outline: 2px solid var(--vgui-ring);
+	outline-offset: 2px;
+}
+
 @media (forced-colors: active) {
 	.vgui-admin .vgui-color-input {
 		border-color: CanvasText;
 	}
 
-	.vgui-admin .vgui-color-input:focus-within {
+	.vgui-admin .vgui-color-input:has(> .vgui-color-input__text:focus),
+	.vgui-admin .vgui-color-input:has(> .vgui-color-input__swatch:focus-visible) {
 		outline-color: Highlight;
 	}
 
 	.vgui-admin .vgui-color-input[data-state="empty"] .vgui-color-input__overlay,
 	.vgui-admin .vgui-color-input[data-state="invalid"] .vgui-color-input__overlay {
 		forced-color-adjust: none;
+	}
+}
+
+/* Motion: the picker drops down from the field. */
+.vgui-admin .vgui-color-input__popover {
+	transition:
+		opacity var(--vgui-duration-fast, 120ms) ease,
+		transform var(--vgui-duration-fast, 120ms) var(--vgui-ease-out, cubic-bezier(0.22, 1, 0.36, 1)),
+		display var(--vgui-duration-fast, 120ms) allow-discrete;
+}
+
+.vgui-admin .vgui-color-input__popover[hidden] {
+	opacity: 0;
+	transform: translateY(-4px);
+}
+
+@starting-style {
+	.vgui-admin .vgui-color-input__popover:not([hidden]) {
+		opacity: 0;
+		transform: translateY(-4px);
 	}
 }

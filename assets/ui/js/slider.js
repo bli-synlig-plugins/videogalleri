@@ -1,4 +1,4 @@
-/* wpui slider@1.0.0 */
+/* wpui slider@1.0.1 */
 (function () {
 	'use strict';
 

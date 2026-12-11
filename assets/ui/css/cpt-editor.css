@@ -1,0 +1,210 @@
+/* wpui cpt-editor@3.0.0 */
+/* CPT editor: title card, main column and a 280px sticky sidebar from 960px. */
+
+.vgui-admin .vgui-cpt-layout {
+	display: flex;
+	flex-direction: column;
+	gap: var(--vgui-space-5);
+	box-sizing: border-box;
+	max-width: 1280px;
+	margin: var(--vgui-space-4) 0 0;
+	padding-bottom: 96px;
+}
+
+.vgui-admin .vgui-cpt-main {
+	display: flex;
+	flex-direction: column;
+	gap: var(--vgui-space-4);
+	min-width: 0;
+}
+
+.vgui-admin .vgui-cpt-sidebar {
+	display: flex;
+	flex-direction: column;
+	gap: var(--vgui-space-4);
+	min-width: 0;
+}
+
+@media (min-width: 960px) {
+	.vgui-admin .vgui-cpt-layout {
+		flex-direction: row;
+		align-items: flex-start;
+	}
+
+	.vgui-admin .vgui-cpt-main {
+		flex: 1 1 0;
+	}
+
+	.vgui-admin .vgui-cpt-sidebar {
+		position: sticky;
+		top: var(--vgui-sticky-top);
+		flex: 0 0 280px;
+		width: 280px;
+	}
+}
+
+.vgui-admin .vgui-cpt-title {
+	gap: var(--vgui-space-1);
+	padding: 14px 16px;
+}
+
+/* (0,3,0) so WP forms.css input[type=text] (0,1,1) never wins. */
+.vgui-admin .vgui-cpt-title .vgui-cpt-title__input {
+	appearance: none;
+	box-sizing: border-box;
+	width: 100%;
+	height: auto;
+	min-height: 44px;
+	margin: 0;
+	padding: 4px 12px;
+	border: 1px solid var(--vgui-input);
+	border-radius: var(--vgui-radius-control);
+	background: var(--vgui-card);
+	box-shadow: none;
+	color: var(--vgui-foreground);
+	font-family: inherit;
+	font-size: var(--vgui-text-h1-size);
+	font-weight: 600;
+	line-height: var(--vgui-text-h1-line);
+	outline: none;
+	vertical-align: middle;
+	transition: border-color 120ms ease, background-color 120ms ease;
+}
+
+.vgui-admin .vgui-cpt-title .vgui-cpt-title__input::placeholder {
+	color: var(--vgui-muted-foreground);
+	opacity: 1;
+}
+
+.vgui-admin .vgui-cpt-title .vgui-cpt-title__input:hover {
+	border-color: var(--vgui-input-hover);
+}
+
+.vgui-admin .vgui-cpt-title .vgui-cpt-title__input:focus {
+	border-color: var(--vgui-primary);
+	background: var(--vgui-card);
+	box-shadow: none;
+}
+
+.vgui-admin .vgui-cpt-title .vgui-cpt-title__input:focus-visible {
+	outline: 2px solid var(--vgui-ring);
+	outline-offset: 2px;
+}
+
+.vgui-admin .vgui-cpt-title .vgui-cpt-title__permalink {
+	margin: 0;
+	padding: 0 2px;
+	overflow-wrap: anywhere;
+	color: var(--vgui-muted-foreground);
+	font-size: var(--vgui-text-muted-size);
+	line-height: var(--vgui-text-muted-line);
+}
+
+.vgui-admin .vgui-cpt-title .vgui-cpt-title__permalink a {
+	color: var(--vgui-primary);
+}
+
+.vgui-admin .vgui-publish-box .vgui-publish-box__fields {
+	gap: var(--vgui-space-4);
+}
+
+.vgui-admin .vgui-publish-box .vgui-publish-box__date {
+	margin: 0;
+	color: var(--vgui-muted-foreground);
+	font-size: var(--vgui-text-muted-size);
+	line-height: var(--vgui-text-muted-line);
+}
+
+.vgui-admin .vgui-publish-box .vgui-publish-box__date span {
+	color: var(--vgui-foreground);
+	font-weight: 600;
+}
+
+.vgui-admin .vgui-publish-box .vgui-publish-box__footer {
+	align-items: center;
+	justify-content: space-between;
+	padding-top: var(--vgui-space-3);
+	border-top: 1px solid var(--vgui-border);
+}
+
+.vgui-admin .vgui-publish-box .vgui-publish-box__actions {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 8px;
+	margin-left: auto;
+}
+
+.vgui-admin .vgui-publish-box .vgui-publish-box__trash {
+	color: var(--vgui-destructive);
+	font-size: var(--vgui-text-body-size);
+	line-height: var(--vgui-text-body-line);
+	text-decoration: underline;
+	text-underline-offset: 2px;
+}
+
+.vgui-admin .vgui-publish-box .vgui-publish-box__trash:hover {
+	color: var(--vgui-destructive-hover);
+}
+
+.vgui-admin .vgui-publish-box .vgui-publish-box__trash:focus-visible {
+	border-radius: 2px;
+	box-shadow: none;
+	outline: 2px solid var(--vgui-ring);
+	outline-offset: 2px;
+}
+
+@media (max-width: 782px) {
+	.vgui-admin .vgui-publish-box .vgui-publish-box__trash {
+		display: inline-flex;
+		align-items: center;
+		min-height: 44px;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.vgui-admin .vgui-cpt-title .vgui-cpt-title__input {
+		transition: none;
+	}
+}
+
+@media (forced-colors: active) {
+	.vgui-admin .vgui-cpt-title .vgui-cpt-title__input {
+		border-color: CanvasText;
+	}
+}
+
+/*
+ * post.php takeover (vgui_cpt_editor_screen). Ported from Lokale tjenestesider.
+ * body.vgui-screen-editor #id is (1,1,1) and beats WP's #poststuff rules without !important.
+ */
+body.vgui-screen-editor #wpcontent,
+body.vgui-screen-editor #wpbody-content {
+	background: var(--vgui-background);
+}
+
+body.vgui-screen-editor .wrap > h1.wp-heading-inline,
+body.vgui-screen-editor .wrap > .page-title-action,
+body.vgui-screen-editor #titlediv,
+body.vgui-screen-editor #uxbuilder-enable-disable,
+body.vgui-screen-editor #postdivrich,
+body.vgui-screen-editor #postbox-container-1,
+body.vgui-screen-editor #postbox-container-2 #normal-sortables,
+body.vgui-screen-editor #postbox-container-2 #advanced-sortables,
+body.vgui-screen-editor #side-sortables {
+	display: none;
+}
+
+body.vgui-screen-editor #poststuff #post-body.columns-2 {
+	margin-right: 0;
+}
+
+body.vgui-screen-editor #poststuff #post-body.columns-2 #post-body-content {
+	float: none;
+	width: 100%;
+	margin-bottom: 0;
+}
+
+body.vgui-screen-editor #poststuff #post-body.columns-2 #postbox-container-2 {
+	float: none;
+	width: 100%;
+}

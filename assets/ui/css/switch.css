@@ -1,0 +1,103 @@
+/* wpui switch@1.0.3 */
+.vgui-admin .vgui-switch {
+	/* Only the control and its text are clickable, not the rest of a stretched row. */
+	align-self: flex-start;
+	width: fit-content;
+	display: inline-flex;
+	align-items: center;
+	gap: 8px;
+	margin: 0;
+	color: var(--vgui-foreground);
+	font-size: 13px;
+	line-height: 20px;
+	cursor: pointer;
+}
+
+.vgui-admin input.vgui-switch__input {
+	appearance: none;
+	-webkit-appearance: none;
+	position: relative;
+	display: inline-block;
+	box-sizing: border-box;
+	flex: none;
+	width: 42px;
+	height: 24px;
+	min-width: 42px;
+	min-height: 24px;
+	margin: 0;
+	padding: 0;
+	border: 1px solid var(--vgui-switch-off);
+	border-radius: var(--vgui-radius-pill);
+	background: var(--vgui-switch-off);
+	background-color: var(--vgui-switch-off);
+	background-image: none;
+	box-shadow: none;
+	color: var(--vgui-foreground);
+	font: inherit;
+	line-height: 24px;
+	vertical-align: middle;
+	outline: none;
+	cursor: pointer;
+	transition: background-color 120ms ease, border-color 120ms ease;
+}
+
+.vgui-admin input.vgui-switch__input::before,
+.vgui-admin input.vgui-switch__input:checked::before {
+	content: none;
+	display: none;
+}
+
+.vgui-admin input.vgui-switch__input::after {
+	content: "";
+	position: absolute;
+	top: 2px;
+	left: 2px;
+	width: 18px;
+	height: 18px;
+	border-radius: var(--vgui-radius-pill);
+	background: #ffffff;
+	box-shadow: var(--vgui-shadow-thumb);
+	transition: transform 120ms ease;
+}
+
+.vgui-admin input.vgui-switch__input:checked {
+	background: var(--vgui-primary);
+	background-color: var(--vgui-primary);
+	border-color: var(--vgui-primary);
+}
+
+.vgui-admin input.vgui-switch__input:checked::after {
+	transform: translateX(18px);
+}
+
+.vgui-admin input.vgui-switch__input:focus,
+.vgui-admin input.vgui-switch__input:focus-visible {
+	box-shadow: none;
+	outline: 2px solid var(--vgui-ring);
+	outline-offset: 2px;
+}
+
+.vgui-admin input.vgui-switch__input:disabled {
+	opacity: 0.45;
+	cursor: not-allowed;
+}
+
+@media (forced-colors: active) {
+	.vgui-admin input.vgui-switch__input {
+		appearance: auto;
+		-webkit-appearance: auto;
+		border: 1px solid ButtonText;
+		background: Canvas;
+	}
+
+	.vgui-admin input.vgui-switch__input::after {
+		display: none;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.vgui-admin input.vgui-switch__input,
+	.vgui-admin input.vgui-switch__input::after {
+		transition: none;
+	}
+}

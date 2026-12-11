@@ -17,7 +17,6 @@ class VG_Settings {
 
 	public static function init() {
 		add_action('admin_menu', array(__CLASS__, 'register_page'));
-		add_action('admin_enqueue_scripts', array(__CLASS__, 'enqueue_assets'));
 		self::register_ajax();
 	}
 
@@ -51,14 +50,6 @@ class VG_Settings {
 
 	public static function is_settings_screen($hook) {
 		return $hook === VG_POST_TYPE . '_page_' . self::PAGE_SLUG;
-	}
-
-	/**
-	 * kodekassa-ui (prefiks vgui) laster tokens, komponent-CSS og JS fra
-	 * includes/ui/ui.manifest.json, bare på innstillingssiden.
-	 */
-	public static function enqueue_assets($hook) {
-		vgui_enqueue_assets(self::is_settings_screen($hook));
 	}
 
 	/**

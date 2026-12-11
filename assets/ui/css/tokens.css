@@ -1,4 +1,4 @@
-/* wpui core@1.2.1 */
+/* wpui core@1.3.0 */
 /* kodekassa-ui tokens. Scoped so they never leak into WordPress. */
 
 .vgui-admin,
@@ -51,6 +51,9 @@ body.vgui-screen-editor {
 	--vgui-h-sm: 30px;
 	--vgui-h-md: 36px;
 	--vgui-h-icon: 28px;
+	--vgui-duration-fast: 120ms;
+	--vgui-duration: 180ms;
+	--vgui-ease-out: cubic-bezier(0.22, 1, 0.36, 1);
 	--vgui-z-save: 100000;
 	--vgui-z-toast: 100001;
 	--vgui-z-dialog: 100002;

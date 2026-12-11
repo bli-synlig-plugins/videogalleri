@@ -1,4 +1,4 @@
-/* wpui button@1.1.1 */
+/* wpui button@1.2.0 */
 /* Checklist: appearance, background, border, radius, shadow, color, font, height, margin, padding, width, outline, transition, vertical-align. */
 
 .vgui-admin .vgui-btn {
@@ -69,17 +69,15 @@
 }
 
 .vgui-admin .vgui-btn[data-variant="destructive"] {
-	background: transparent;
-	border-color: transparent;
-	color: var(--vgui-destructive);
-	text-decoration: underline;
-	text-underline-offset: 2px;
+	background: var(--vgui-destructive);
+	border-color: var(--vgui-destructive);
+	color: #ffffff;
 }
 
 .vgui-admin .vgui-btn[data-variant="destructive"]:hover {
-	background: var(--vgui-destructive-soft);
-	border-color: transparent;
-	color: var(--vgui-destructive);
+	background: var(--vgui-destructive-hover);
+	border-color: var(--vgui-destructive-hover);
+	color: #ffffff;
 }
 
 .vgui-admin .vgui-btn[data-variant="link"] {
