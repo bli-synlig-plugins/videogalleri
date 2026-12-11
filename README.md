@@ -30,11 +30,11 @@ Videoundersider bruker slug **`/video/{navn}/`**.
 
 ## UI-bibliotek (kodekassa-ui)
 
-Innstillingssiden er bygd med [kodekassa-ui](https://ui.kodekassa.no), kopiert inn med `wpui` og prefikset `vgui` (`vgui_button()`, `.vgui-btn`, `window.Vgui`). Bibliotekets filer ligger i `includes/ui/` og `assets/ui/`, og `wpui.json` og `wpui.lock.json` sier hvilke versjoner som er installert.
+Innstillingssiden er bygd med [kodekassa-ui](https://ui.kodekassa.no), kopiert inn med `wpui` og prefikset `vgui` (`vgui_button()`, `.vgui-btn`, `window.Vgui`). Bibliotekets filer ligger i `includes/ui/` og `assets/ui/`, og `wpui.json` og `wpui.lock.json` sier hvilke versjoner som er installert. Registeret er låst til v1.0.0 (`https://ui.kodekassa.no/r/v1.0.0/{name}.json`), som aldri endres.
 
 - Ikke rediger `includes/ui/` og `assets/ui/` for hånd. Lokale endringer er lov, men `wpui diff` viser dem, og `wpui update` spør før den skriver over.
-- Se hva som er endret oppstrøms: `npx @kodekassa/ui diff` (eller `node <kodekassa-ui>/cli/bin/wpui.js diff` til pakken er på npm).
-- Oppdater: `npx @kodekassa/ui update`, eller `update --to v1.1.0` for å bytte til en ny frosset registerversjon. Les changeloggen, test innstillingssiden, commit.
+- Se lokale endringer mot den låste versjonen: `npx @kodekassa/ui diff`.
+- Ny versjon av biblioteket: `npx @kodekassa/ui diff --to v1.1.0` viser hva som endres, og `npx @kodekassa/ui update --to v1.1.0` oppdaterer filene og låsen. Les changeloggen, test innstillingssiden, commit.
 - CSS og JS lastes bare på innstillingssiden, fra `includes/ui/ui.manifest.json`. Rekkefølgesiden og videoeditoren bruker fortsatt `assets/admin.css` og `assets/admin-settings.css`.
 
 ## Shortcodes
