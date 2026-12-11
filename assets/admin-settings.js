@@ -17,8 +17,9 @@
 
 	var saved = clone(boot.settings);
 	var current = clone(boot.settings);
+	var hideTimer = 0;
 
-	function $(id) {
+	function byId(id) {
 		return document.getElementById(id);
 	}
 
@@ -51,60 +52,49 @@
 					$field.wpColorPicker('color', el.value);
 				}
 			}
-			paintRange(el);
+			if (el.type === 'range') {
+				el.dispatchEvent(new Event('input', { bubbles: true }));
+			}
 		});
 	}
 
 	function syncBar() {
 		current = readFields();
-		var bar = $('vg-save');
+		var bar = byId('vg-save');
 		if (bar) {
 			bar.classList.toggle('is-show', isDirty());
 		}
 	}
 
-	function showToast(message) {
-		var toast = $('vg-toast');
-		if (!toast) {
-			return;
-		}
-		if (message) {
-			toast.textContent = message;
-		}
-		toast.classList.add('is-show');
-		window.setTimeout(function () {
-			toast.classList.remove('is-show');
-		}, 2200);
+	function hideAlerts() {
+		window.clearTimeout(hideTimer);
+		['vg-toast', 'vg-toast-error'].forEach(function (id) {
+			var el = byId(id);
+			if (el) {
+				el.hidden = true;
+			}
+		});
 	}
 
-	root.querySelectorAll('.vg-nav button').forEach(function (button) {
-		button.addEventListener('click', function () {
-			var target = button.getAttribute('data-tab');
-			root.querySelectorAll('.vg-nav button').forEach(function (item) {
-				item.setAttribute('aria-selected', item === button ? 'true' : 'false');
-			});
-			root.querySelectorAll('.vg-tab').forEach(function (tab) {
-				var on = tab.id === 'vg-tab-' + target;
-				tab.classList.toggle('is-on', on);
-				tab.hidden = !on;
-			});
-		});
-	});
-
-	function paintRange(el) {
-		if (!el || el.type !== 'range') {
+	function showAlert(id, message) {
+		hideAlerts();
+		var el = byId(id);
+		if (!el) {
 			return;
 		}
-		var out = root.querySelector('[data-range-for="' + el.id + '"]');
-		if (out) {
-			out.textContent = el.value + ' px';
+		var title = el.querySelector('.vg-alert__title');
+		if (title && message) {
+			title.textContent = message;
 		}
+		el.hidden = false;
+		hideTimer = window.setTimeout(function () {
+			el.hidden = true;
+		}, id === 'vg-toast-error' ? 5000 : 2200);
 	}
 
 	root.addEventListener('input', function (event) {
 		var el = event.target;
 		if (el.getAttribute && el.getAttribute('data-field')) {
-			paintRange(el);
 			syncBar();
 		}
 	});
@@ -127,23 +117,22 @@
 		});
 	}
 
-	var reset = $('vg-rst');
-	if (reset) {
-		reset.addEventListener('click', function () {
-			current = clone(saved);
-			writeFields(current);
-			syncBar();
-		});
-	}
+	root.addEventListener('vg:confirm', function () {
+		current = clone(saved);
+		writeFields(current);
+		syncBar();
+	});
 
-	var save = $('vg-sv');
+	var save = byId('vg-sv');
 	if (save) {
+		var labelEl = save.querySelector('.vg-btn__label');
+		var label = boot.i18n.save || 'Lagre endringer';
 		save.addEventListener('click', function () {
-			var label = boot.i18n.save || 'Lagre endringer';
 			save.disabled = true;
-			save.classList.add('is-busy');
 			save.setAttribute('aria-busy', 'true');
-			save.textContent = boot.i18n.saving || 'Lagrer…';
+			if (labelEl) {
+				labelEl.textContent = boot.i18n.saving || 'Lagrer…';
+			}
 			current = readFields();
 			var body = new window.FormData();
 			body.append('action', 'vg_save_settings');
@@ -167,16 +156,17 @@
 					current = clone(saved);
 					writeFields(current);
 					syncBar();
-					showToast((payload.data && payload.data.message) || boot.i18n.saved);
+					showAlert('vg-toast', (payload.data && payload.data.message) || boot.i18n.saved);
 				})
 				.catch(function () {
-					window.alert(boot.i18n.error);
+					showAlert('vg-toast-error', boot.i18n.error);
 				})
 				.then(function () {
 					save.disabled = false;
-					save.classList.remove('is-busy');
 					save.removeAttribute('aria-busy');
-					save.textContent = label;
+					if (labelEl) {
+						labelEl.textContent = label;
+					}
 				});
 		});
 	}

@@ -1,0 +1,7 @@
+{
+  "registry": "https://kodekassa-ui.vercel.app/r/{name}.json",
+  "prefix": "vg",
+  "textdomain": "videogalleri",
+  "dir": "includes/ui",
+  "assets": "assets/ui"
+}

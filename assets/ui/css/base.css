@@ -1,0 +1,55 @@
+/* wpui core@1.0.0 */
+/* Reset inside the shell. Component rules stay at (0, 2, 0) or higher. */
+
+.vg-admin,
+.vg-admin *,
+.vg-admin *::before,
+.vg-admin *::after {
+	box-sizing: border-box;
+}
+
+.vg-admin .vg-app h1,
+.vg-admin .vg-app h2,
+.vg-admin .vg-app h3,
+.vg-admin .vg-card h1,
+.vg-admin .vg-card h2,
+.vg-admin .vg-card h3 {
+	margin: 0;
+	padding: 0;
+	color: var(--vg-foreground);
+	font-family: inherit;
+}
+
+.vg-admin .vg-app h1,
+.vg-admin .vg-h1 {
+	font-size: var(--vg-text-h1-size);
+	font-weight: 400;
+	line-height: var(--vg-text-h1-line);
+}
+
+.vg-admin .vg-sr-only {
+	position: absolute;
+	width: 1px;
+	height: 1px;
+	padding: 0;
+	margin: -1px;
+	overflow: hidden;
+	clip: rect(0, 0, 0, 0);
+	white-space: nowrap;
+	border: 0;
+}
+
+.vg-admin :focus-visible {
+	outline: 2px solid var(--vg-ring);
+	outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.vg-admin,
+	.vg-admin * {
+		animation-duration: 0.01ms !important;
+		animation-iteration-count: 1 !important;
+		transition-duration: 0.01ms !important;
+		scroll-behavior: auto !important;
+	}
+}

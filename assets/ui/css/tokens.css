@@ -1,0 +1,98 @@
+/* wpui core@1.0.0 */
+/* kodekassa-ui tokens. Scoped so they never leak into WordPress. */
+
+.vg-admin,
+body.vg-screen-editor {
+	--vg-background: #f3f4f7;
+	--vg-card: #ffffff;
+	--vg-foreground: #161a23;
+	--vg-muted-foreground: #6a7183;
+	/* Text on the gray page background. muted-foreground is 4.44:1 there and stays on white only. */
+	--vg-subtle-foreground: #525868;
+	--vg-border: #e2e5ec;
+	--vg-input: #858c9b;
+	--vg-input-hover: #5c6370;
+	--vg-primary: #3341f5;
+	--vg-primary-hover: #2733d4;
+	--vg-primary-foreground: #ffffff;
+	--vg-accent: #eceeff;
+	--vg-accent-border: #c9cdfd;
+	--vg-muted: #f8f9fb;
+	--vg-muted-hover: #eaecf1;
+	--vg-success: #12805c;
+	--vg-success-soft: #eff8f4;
+	--vg-destructive: #c42b2b;
+	--vg-destructive-soft: #fdeded;
+	--vg-warning: #9a5800;
+	--vg-warning-soft: #fff4df;
+	--vg-warning-border: #e8b04a;
+	--vg-inverse: #2a303d;
+	--vg-inverse-border: #3d4455;
+	--vg-inverse-bar: #161a23;
+	--vg-disabled-fg: #a1a7b4;
+	--vg-track: #dde0e7;
+	--vg-switch-off: #858c9b;
+	--vg-ring: var(--vg-primary);
+	--vg-ring-inverse: #ffffff;
+	--vg-radius-card: 12px;
+	--vg-radius-control: 9px;
+	--vg-radius-pill: 99px;
+	--vg-space-1: 4px;
+	--vg-space-2: 8px;
+	--vg-space-3: 12px;
+	--vg-space-4: 16px;
+	--vg-space-5: 20px;
+	--vg-space-6: 22px;
+	--vg-shadow-thumb: 0 1px 2px #161a2333;
+	--vg-shadow-lift: 0 2px 8px #161a2314;
+	--vg-shadow-pop: 0 8px 24px #161a231f;
+	--vg-shadow-bar: 0 12px 32px #161a2347;
+	--vg-h-sm: 30px;
+	--vg-h-md: 36px;
+	--vg-h-icon: 28px;
+	--vg-z-save: 100000;
+	--vg-z-toast: 100001;
+	--vg-z-dialog: 100002;
+	--vg-adminbar-h: 32px;
+	--vg-sticky-top: calc(var(--vg-adminbar-h) + 14px);
+	--vg-font: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen-Sans, Ubuntu, Cantarell, "Helvetica Neue", sans-serif;
+	--vg-font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+	--vg-text-h1-size: 23px;
+	--vg-text-h1-line: 30px;
+	--vg-text-h2-size: 17px;
+	--vg-text-h2-line: 24px;
+	--vg-text-h3-size: 14px;
+	--vg-text-h3-line: 20px;
+	--vg-text-label-size: 13px;
+	--vg-text-label-line: 20px;
+	--vg-text-body-size: 13px;
+	--vg-text-body-line: 20px;
+	--vg-text-muted-size: 12px;
+	--vg-text-muted-line: 18px;
+	--vg-text-small-size: 11px;
+	--vg-text-small-line: 16px;
+	color: var(--vg-foreground);
+	font-family: var(--vg-font);
+	font-size: var(--vg-text-body-size);
+	line-height: var(--vg-text-body-line);
+}
+
+/* WordPress admin bar is 46px tall at max-width 782px (verified in 6.0 and 7.2). */
+@media (max-width: 782px) {
+	.vg-admin,
+	body.vg-screen-editor {
+		--vg-adminbar-h: 46px;
+	}
+}
+
+/*
+ * At max-width 600px, #wpadminbar is position:absolute and scrolls away
+ * (verified in wp-includes/css/admin-bar.css, WordPress 6.0 and 7.2).
+ * Sticky offsets use 0. The bar still covers the top 46px until the page scrolls.
+ */
+@media (max-width: 600px) {
+	.vg-admin,
+	body.vg-screen-editor {
+		--vg-adminbar-h: 0px;
+	}
+}

@@ -1,0 +1,41 @@
+{
+  "components": [
+    "core",
+    "icon",
+    "button",
+    "card",
+    "label",
+    "input",
+    "field",
+    "select",
+    "slider",
+    "badge",
+    "tabs",
+    "typography",
+    "alert",
+    "dialog"
+  ],
+  "css": [
+    "tokens.css",
+    "base.css",
+    "icon.css",
+    "button.css",
+    "card.css",
+    "label.css",
+    "input.css",
+    "field.css",
+    "select.css",
+    "slider.css",
+    "badge.css",
+    "tabs.css",
+    "typography.css",
+    "alert.css",
+    "dialog.css"
+  ],
+  "js": [
+    "core.js",
+    "slider.js",
+    "tabs.js",
+    "dialog.js"
+  ]
+}
