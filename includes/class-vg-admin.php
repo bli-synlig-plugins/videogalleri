@@ -11,7 +11,6 @@ class VG_Admin {
 		add_action('save_post_' . VG_POST_TYPE, array(__CLASS__, 'save_video'), 10, 2);
 		add_action('admin_enqueue_scripts', array(__CLASS__, 'enqueue_assets'));
 		add_action('admin_menu', array(__CLASS__, 'register_order_page'));
-		add_action('wp_ajax_vg_search_posts', array(__CLASS__, 'ajax_search_posts'));
 		add_filter('manage_' . VG_POST_TYPE . '_posts_columns', array(__CLASS__, 'columns'));
 		add_action('manage_' . VG_POST_TYPE . '_posts_custom_column', array(__CLASS__, 'column_content'), 10, 2);
 
@@ -40,6 +39,7 @@ class VG_Admin {
 	 * kodekassa-ui (prefiks vgui) på pluginens tre skjermer: videoeditoren,
 	 * Rekkefølge og Innstillinger. assets/admin.js og admin.css er det lille
 	 * som er pluginens eget (søk etter koblinger og flytting i Rekkefølge).
+	 * De avhenger av håndtaket vgui-ui, så de lastes etter komponentene.
 	 */
 	public static function enqueue_assets($hook) {
 		$is_editor = VG_Editor::is_editor_screen();
@@ -55,8 +55,8 @@ class VG_Admin {
 		if ($is_editor) {
 			wp_enqueue_media();
 		}
-		wp_enqueue_style('vg-admin', VG_PLUGIN_URL . 'assets/admin.css', array(), VG_VERSION . '.' . filemtime(VG_PLUGIN_DIR . 'assets/admin.css'));
-		wp_enqueue_script('vg-admin', VG_PLUGIN_URL . 'assets/admin.js', array('vgui-core'), VG_VERSION . '.' . filemtime(VG_PLUGIN_DIR . 'assets/admin.js'), true);
+		wp_enqueue_style('vg-admin', VG_PLUGIN_URL . 'assets/admin.css', array('vgui-ui'), VG_VERSION . '.' . filemtime(VG_PLUGIN_DIR . 'assets/admin.css'));
+		wp_enqueue_script('vg-admin', VG_PLUGIN_URL . 'assets/admin.js', array('vgui-ui'), VG_VERSION . '.' . filemtime(VG_PLUGIN_DIR . 'assets/admin.js'), true);
 	}
 
 	/**
@@ -96,47 +96,6 @@ class VG_Admin {
 				delete_post_thumbnail($post_id);
 			}
 		}
-	}
-
-	/**
-	 * Søk etter innhold å koble til. Svarer med data og ferdig markup (vgui_item per treff).
-	 */
-	public static function ajax_search_posts() {
-		check_ajax_referer('vg_admin', 'nonce');
-
-		if (!current_user_can('edit_posts')) {
-			wp_send_json_error(array('message' => 'Ingen tilgang'), 403);
-		}
-
-		$type = isset($_GET['post_type']) ? sanitize_key(wp_unslash($_GET['post_type'])) : '';
-		if (!array_key_exists($type, VG_Repository::get_link_types())) {
-			wp_send_json_error(array('message' => 'Ugyldig innholdstype'), 400);
-		}
-
-		$term = isset($_GET['q']) ? sanitize_text_field(wp_unslash($_GET['q'])) : '';
-		$items = strlen($term) < 2
-			? VG_Repository::get_recent_linkable_posts($type)
-			: VG_Repository::search_linkable_posts($type, $term);
-
-		$html = '';
-		foreach ($items as $item) {
-			$html .= VG_Editor::search_result($item);
-		}
-		if ($html !== '') {
-			$html = vgui_item_group(array(), $html);
-		} else {
-			$html = vgui_empty(array(
-				'icon'        => 'search',
-				'title'       => strlen($term) < 2 ? 'Ingenting å vise' : 'Ingen treff',
-				'description' => strlen($term) < 2 ? 'Det finnes ikke noe publisert innhold av denne typen ennå.' : 'Prøv et annet søkeord, eller bytt type over.',
-			));
-		}
-
-		wp_send_json_success(array(
-			'items'  => $items,
-			'recent' => strlen($term) < 2,
-			'html'   => wp_kses($html, vgui_allowed_html()),
-		));
 	}
 
 	public static function register_order_page() {
@@ -275,13 +234,14 @@ class VG_Admin {
 				'title'       => $title,
 				'description' => $description,
 				'image'       => $thumb_url,
-				'icon'        => 'image',
+				'icon'        => 'video',
 			),
 			$actions
 		);
 
 		return '<li class="vg-order__row" data-field-row="" data-title="' . esc_attr($title) . '">'
 			. '<input type="hidden" data-field="id" value="' . esc_attr((string) $post->ID) . '" />'
+			. '<span class="vg-order__grip" aria-hidden="true">' . vgui_icon('grip-vertical', array('size' => 16)) . '</span>'
 			. '<span class="vg-order__num" aria-hidden="true">' . esc_html((string) ($index + 1)) . '</span>'
 			. $row
 			. '</li>';

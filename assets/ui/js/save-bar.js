@@ -1,4 +1,4 @@
-/* wpui save-bar@2.1.1 */
+/* wpui save-bar@2.2.0 */
 /* Save bar, toast and dirty tracking. Strings come from data-* set by PHP. */
 (function () {
 	'use strict';

@@ -1,5 +1,5 @@
 <?php
-/* wpui repeater@2.1.0 */
+/* wpui repeater@2.2.0 */
 /**
  * Repeater: Accordion rows with move up/down, delete (confirmed in a Dialog)
  * and new rows from a <template>.
@@ -30,6 +30,8 @@ if ( ! defined( 'ABSPATH' ) ) {
  *     @type string $field     data-field-list key for the save bar. Default $name.
  *     @type string $template  Row HTML from vgui_repeater_row( array( 'template' => true ), … ).
  *     @type string $add_label Text on the add button. Default "Legg til rad".
+ *     @type bool   $add_button Show the add button. Default true. With false, rows are added
+ *                             from code with Vgui.repeater.add( root, values ).
  *     @type string $empty     Text shown when there are no rows.
  *     @type array  $labels    confirm_title, confirm_description, confirm_label, cancel_label,
  *                             added, removed, moved (%1$s position, %2$s count).
@@ -42,14 +44,15 @@ function vgui_repeater( array $args = array(), $children = '' ) {
 	$a = wp_parse_args(
 		$args,
 		array(
-			'label'     => '',
-			'name'      => '',
-			'field'     => null,
-			'template'  => '',
-			'add_label' => __( 'Legg til rad', 'videogalleri' ),
-			'empty'     => __( 'Ingen rader ennå.', 'videogalleri' ),
-			'labels'    => array(),
-			'class'     => '',
+			'label'      => '',
+			'name'       => '',
+			'field'      => null,
+			'template'   => '',
+			'add_label'  => __( 'Legg til rad', 'videogalleri' ),
+			'add_button' => true,
+			'empty'      => __( 'Ingen rader ennå.', 'videogalleri' ),
+			'labels'     => array(),
+			'class'      => '',
 		)
 	);
 
@@ -104,7 +107,7 @@ function vgui_repeater( array $args = array(), $children = '' ) {
 	$html .= '<div' . vgui_attrs( $list ) . '>' . $rows . '</div>';
 	$html .= '<p class="vgui-repeater__empty"' . ( '' === trim( $rows ) ? '' : ' hidden' ) . '>' . esc_html( (string) $a['empty'] ) . '</p>';
 
-	$html .= '<div class="vgui-repeater__footer">';
+	$html .= '<div class="vgui-repeater__footer"' . ( $a['add_button'] ? '' : ' hidden' ) . '>';
 	$html .= vgui_button(
 		array(
 			'label'   => (string) $a['add_label'],

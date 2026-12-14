@@ -1,4 +1,4 @@
-/* wpui media-field@2.0.0 */
+/* wpui media-field@2.1.0 */
 /* Media field: wp.media picker. Strings come from data-* on the root. */
 (function () {
 	'use strict';
@@ -129,5 +129,74 @@
 		input.addEventListener('vgui:reset', function () {
 			render(false);
 		});
+
+		// From code: set( 12 ), set( { id, url, name, meta } ) or set( '' ) to clear.
+		function set(value, emit) {
+			var info = value && typeof value === 'object' ? value : { id: value };
+			var id = info.id === undefined || info.id === null ? '' : String(info.id);
+			input.value = id;
+			if (id && info.url) {
+				seen[id] = {
+					url: String(info.url),
+					name: String(info.name || info.filename || ''),
+					meta: String(info.meta || '')
+				};
+			}
+			render(false);
+			// Only an id: ask wp.media for the attachment when it is loaded on the screen.
+			if (id && !seen[id] && window.wp && window.wp.media && window.wp.media.attachment) {
+				var attachment = window.wp.media.attachment(id);
+				attachment.fetch().then(function () {
+					var data = attachment.toJSON();
+					var sizes = data.sizes || {};
+					var pick = featured
+						? sizes.medium_large || sizes.large || sizes.full
+						: sizes.thumbnail || sizes.medium || sizes.full;
+					seen[id] = {
+						url: pick && pick.url ? pick.url : data.url,
+						name: data.filename || data.title || '',
+						meta: describe(data)
+					};
+					if (input.value === id) {
+						render(false);
+					}
+				});
+			}
+			if (emit !== false) {
+				changed();
+			}
+		}
+
+		root.vgui_media = { set: set };
 	});
+
+	function find(target) {
+		var el = typeof target === 'string' ? document.getElementById(target) : target;
+		var root = el && el.closest ? el.closest('.vgui-media-field') : null;
+		if (root && Vgui.scan) {
+			Vgui.scan(root);
+		}
+		return root && root.vgui_media ? root.vgui_media : null;
+	}
+
+	/*
+	 * Vgui.mediaField.set( el, value ): value is an attachment id, or { id, url, name, meta }
+	 * so the preview shows without a request. With only an id, wp.media fetches the rest.
+	 * Vgui.mediaField.clear( el ). Both send change and vgui:change like a pick in the dialog.
+	 * el is the .vgui-media-field root, an element inside it, or its id.
+	 */
+	Vgui.mediaField = {
+		set: function (target, value) {
+			var api = find(target);
+			if (api) {
+				api.set(value);
+			}
+		},
+		clear: function (target) {
+			var api = find(target);
+			if (api) {
+				api.set('');
+			}
+		}
+	};
 }());

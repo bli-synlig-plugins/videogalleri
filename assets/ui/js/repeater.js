@@ -1,4 +1,4 @@
-/* wpui repeater@2.1.0 */
+/* wpui repeater@2.2.0 */
 /* Repeater: add from <template>, move up/down, delete through Dialog. Open/close is accordion.js. */
 (function () {
 	'use strict';
@@ -51,6 +51,73 @@
 			return v === undefined ? match : String(v);
 		});
 	}
+
+	// Set one field from code, the way a person would: the save bar and live titles follow.
+	function setValue(el, value) {
+		var media = el.closest('.vgui-media-field');
+		if (media && Vgui.mediaField) {
+			Vgui.mediaField.set(media, value);
+			return;
+		}
+		var combo = el.closest('.vgui-combo');
+		if (combo && Vgui.combobox && el.type === 'hidden') {
+			if (value && typeof value === 'object') {
+				Vgui.combobox.set(combo, value.value, value.label);
+			} else {
+				Vgui.combobox.set(combo, value);
+			}
+			return;
+		}
+		if (el.type === 'checkbox' || el.type === 'radio') {
+			el.checked = value === true || value === 1 || value === '1' || value === 'true' || value === 'on';
+		} else if (el.tagName === 'SELECT' && el.multiple && Array.isArray(value)) {
+			for (var o = 0; o < el.options.length; o++) {
+				el.options[o].selected = value.map(String).indexOf(el.options[o].value) !== -1;
+			}
+		} else {
+			el.value = value === undefined || value === null ? '' : String(value);
+		}
+		el.dispatchEvent(new Event('input', { bubbles: true }));
+		el.dispatchEvent(new Event('change', { bubbles: true }));
+		// Components that paint from their input (Color Input) repaint on vgui:reset.
+		if (el.closest('.vgui-color-input')) {
+			el.dispatchEvent(new CustomEvent('vgui:reset', { bubbles: false }));
+		}
+	}
+
+	function find(target) {
+		var el = typeof target === 'string' ? document.getElementById(target) : target;
+		var root = el && el.closest ? el.closest('.vgui-repeater') : null;
+		if (root && Vgui.scan) {
+			Vgui.scan(root);
+		}
+		return root && root.vgui_repeater ? root.vgui_repeater : null;
+	}
+
+	/*
+	 * Vgui.repeater.add( el, values, options ) adds a row from the template and returns it.
+	 *   values: { key: value } for the row's [data-field="key"] fields. A Media Field takes an
+	 *   id or { id, url, name, meta }; a Combobox takes a value or { value, label }.
+	 *   options: { open: false, focus: false } by default from code.
+	 * Vgui.repeater.rows( el ) lists the rows. Vgui.repeater.remove( row ) deletes without asking.
+	 * el is the .vgui-repeater root, an element inside it, or its id.
+	 */
+	Vgui.repeater = {
+		add: function (target, values, options) {
+			var api = find(target);
+			return api ? api.add(values || {}, options) : null;
+		},
+		rows: function (target) {
+			var api = find(target);
+			return api ? api.rows() : [];
+		},
+		remove: function (row) {
+			var api = row ? find(row) : null;
+			if (api) {
+				api.remove(row);
+			}
+		}
+	};
 
 	Vgui.register('repeater', function (root) {
 		var name = root.getAttribute('data-name') || '';
@@ -134,34 +201,61 @@
 			title.textContent = value || title.getAttribute('data-untitled') || '';
 		}
 
-		function add() {
+		// values: { key: value } for [data-field="key"] in the new row. options: { open, focus }.
+		function add(values, options) {
+			var opts = options || {};
+			var fromCode = values !== undefined;
 			var template = root.querySelector('.vgui-repeater__template');
 			var l = list();
 			if (!template || !l) {
-				return;
+				return null;
 			}
 			var holder = document.createElement('div');
 			holder.appendChild(document.importNode(template.content, true));
 			var row = holder.querySelector('.vgui-repeater-row');
 			if (!row) {
-				return;
+				return null;
 			}
 			uniqueIds(row);
 			var trigger = row.querySelector('.vgui-accordion__trigger');
 			var panel = row.querySelector('.vgui-accordion__panel');
+			var expand = opts.open === undefined ? !fromCode : !!opts.open;
 			if (trigger) {
-				trigger.setAttribute('aria-expanded', 'true');
+				trigger.setAttribute('aria-expanded', expand ? 'true' : 'false');
 			}
 			if (panel) {
-				panel.removeAttribute('hidden');
+				if (expand) {
+					panel.removeAttribute('hidden');
+				} else {
+					panel.setAttribute('hidden', 'hidden');
+				}
 			}
 			l.appendChild(row);
 			refresh();
 			document.dispatchEvent(new CustomEvent('vgui:init', { detail: { root: row } }));
-			var first = panel ? panel.querySelector('input:not([type="hidden"]), textarea, select, button') : null;
-			(first || trigger).focus();
+			if (values && typeof values === 'object') {
+				fill(row, values);
+			}
+			if (opts.focus === undefined ? !fromCode : opts.focus) {
+				var first = panel && expand ? panel.querySelector('input:not([type="hidden"]), textarea, select, button') : null;
+				(first || trigger).focus();
+			}
 			announce(root.getAttribute('data-msg-added'));
 			changed();
+			return row;
+		}
+
+		function fill(row, values) {
+			var fields = row.querySelectorAll('[data-field]');
+			for (var i = 0; i < fields.length; i++) {
+				var el = fields[i];
+				var key = el.getAttribute('data-field');
+				if (el.closest('[data-field-row]') !== row || !Object.prototype.hasOwnProperty.call(values, key)) {
+					continue;
+				}
+				setValue(el, values[key]);
+			}
+			syncTitle(row);
 		}
 
 		function move(row, delta, button) {
@@ -209,6 +303,16 @@
 			announce(root.getAttribute('data-msg-removed'));
 			changed();
 		}
+
+		root.vgui_repeater = {
+			add: add,
+			rows: rows,
+			remove: function (row) {
+				if (row && row.parentNode === list()) {
+					remove(row);
+				}
+			}
+		};
 
 		root.addEventListener('click', function (event) {
 			var target = event.target;

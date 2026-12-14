@@ -3,11 +3,6 @@
  * Dette er bare plassering av pluginens egne deler.
  */
 
-/* Koblinger: rader legges til fra søket, ikke som tomme rader. */
-.vgui-admin .vg-links .vgui-repeater__footer {
-	display: none;
-}
-
 .vgui-admin .vg-link-search {
 	display: flex;
 	flex-direction: column;
@@ -19,10 +14,6 @@
 
 .vgui-admin .vg-link-search .vgui-h3 {
 	margin: 0;
-}
-
-.vgui-admin .vg-link-results[aria-busy="true"] {
-	opacity: 0.6;
 }
 
 /* Rekkefølge */
@@ -52,6 +43,12 @@
 	min-width: 0;
 }
 
+.vgui-admin .vg-order__grip {
+	display: inline-flex;
+	flex: 0 0 auto;
+	color: var(--vgui-muted-foreground);
+}
+
 .vgui-admin .vg-order__num {
 	flex: 0 0 2.5ch;
 	color: var(--vgui-muted-foreground);
@@ -75,15 +72,5 @@
 
 	.vgui-admin .vg-order .vgui-item__actions {
 		width: 100%;
-	}
-}
-
-/*
- * Omvei for kodekassa-ui: vgui_admin_start() uten faner holder av 180px til
- * fane-navigasjonen fra 960px. Rekkefølge har ingen faner, så hovedfeltet tar hele bredden.
- */
-@media (min-width: 960px) {
-	.videogalleri_page_vg-rekkefolge .vgui-admin .vgui-app > .vgui-main {
-		grid-column: 1 / -1;
 	}
 }

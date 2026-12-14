@@ -1,4 +1,4 @@
-/* wpui dialog@1.3.0 */
+/* wpui dialog@1.4.0 */
 (function () {
 	'use strict';
 
@@ -141,6 +141,15 @@
 		if (opener) {
 			event.preventDefault();
 			window.Vgui.dialog.open(opener.getAttribute('data-vgui-dialog-open'));
+			return;
+		}
+		var confirmButton = target.closest('[data-vgui-dialog-confirm]');
+		if (confirmButton) {
+			var confirmDialog = confirmButton.closest('dialog');
+			if (confirmDialog) {
+				event.preventDefault();
+				window.Vgui.dialog.close(confirmDialog.id, 'confirm');
+			}
 			return;
 		}
 		var cancel = target.closest('[data-vgui-dialog-cancel]');

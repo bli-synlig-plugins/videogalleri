@@ -1,4 +1,4 @@
-/* wpui dialog@1.3.0 */
+/* wpui dialog@1.4.0 */
 /* Above the admin bar (99999) and the save bar (100000). showModal() also uses the top layer. */
 
 .vgui-admin dialog.vgui-dialog {
@@ -41,17 +41,21 @@
 	color: var(--vgui-foreground);
 }
 
-/* Room for the X button. */
-.vgui-admin .vgui-dialog:not([data-dismissible="false"]) .vgui-dialog__title {
-	padding-right: 28px;
-}
-
-.vgui-admin .vgui-dialog__title {
+/* #poststuff: wp-admin/css/edit.css styles `#poststuff h2` at (1,0,1) on post.php. */
+.vgui-admin .vgui-dialog__title,
+#poststuff .vgui-dialog__title {
 	margin: 0;
+	padding: 0;
 	color: var(--vgui-foreground);
 	font-size: 17px;
 	font-weight: 600;
 	line-height: 24px;
+}
+
+/* Room for the X button. */
+.vgui-admin .vgui-dialog:not([data-dismissible="false"]) .vgui-dialog__title,
+#poststuff .vgui-dialog:not([data-dismissible="false"]) .vgui-dialog__title {
+	padding-right: 28px;
 }
 
 .vgui-admin .vgui-dialog__description {

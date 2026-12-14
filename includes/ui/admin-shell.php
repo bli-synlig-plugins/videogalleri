@@ -1,5 +1,5 @@
 <?php
-/* wpui admin-shell@1.2.0 */
+/* wpui admin-shell@1.3.0 */
 /**
  * Admin Shell block.
  *
@@ -34,8 +34,10 @@ function vgui_admin_start( array $args = array() ) {
 		)
 	);
 
+	// Without tabs there is no nav column: the main area takes the full width.
+	$app   = empty( $a['tabs'] ) ? 'vgui-app vgui-app--single' : 'vgui-app';
 	$html  = '<div class="wrap vgui-admin">';
-	$html .= '<div class="vgui-app" data-vgui="tabs">';
+	$html .= '<div class="' . $app . '" data-vgui="tabs">';
 
 	// vgui_page_header() renders its own <header>, so the wrapper is a plain div.
 	$html .= '<div class="vgui-top">';

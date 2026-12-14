@@ -1,4 +1,4 @@
-/* wpui card@1.0.0 */
+/* wpui card@1.1.0 */
 .vgui-admin .vgui-card {
 	display: flex;
 	flex-direction: column;
@@ -26,7 +26,12 @@
 	min-width: 0;
 }
 
-.vgui-admin .vgui-card__title {
+/* #poststuff: wp-admin/css/edit.css styles `#poststuff h2` at (1,0,1) on post.php. */
+.vgui-admin .vgui-card__title,
+#poststuff .vgui-card__title {
+	margin: 0;
+	padding: 0;
+	color: var(--vgui-foreground);
 	font-size: var(--vgui-text-h2-size);
 	font-weight: 600;
 	line-height: var(--vgui-text-h2-line);

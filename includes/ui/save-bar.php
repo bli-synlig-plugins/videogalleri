@@ -1,5 +1,5 @@
 <?php
-/* wpui save-bar@2.1.1 */
+/* wpui save-bar@2.2.0 */
 /**
  * Save bar, toast region and the AJAX save helper.
  *
@@ -149,9 +149,13 @@ function vgui_toast_region( array $args = array() ) {
 /**
  * Sanitizes one value against a schema entry.
  *
- * Types: text, textarea, int, bool, url, and nested
+ * Types: text, textarea, int, bool, url, html, raw, and nested
  * array( 'type' => 'list'|'map', 'fields' => array( key => schema ) ).
  * A list is a list of maps with the given fields. A map is one map.
+ * html runs wp_kses_post(). raw keeps the string as sent (for embed code) when the
+ * user can unfiltered_html, and otherwise falls back to wp_kses_post().
+ * array( 'type' => 'callback', 'callback' => callable ) gets the raw value
+ * (strings, numbers, or arrays) and returns the clean value, or null to drop the key.
  * Anything without a known type returns null and is dropped.
  *
  * @param mixed        $value  Raw value (already unslashed and JSON-decoded).
@@ -162,6 +166,14 @@ function vgui_ajax_sanitize_value( $value, $schema ) {
 	if ( is_array( $schema ) ) {
 		$type   = isset( $schema['type'] ) ? (string) $schema['type'] : '';
 		$fields = isset( $schema['fields'] ) && is_array( $schema['fields'] ) ? $schema['fields'] : array();
+		if ( 'callback' === $type ) {
+			$callback = isset( $schema['callback'] ) ? $schema['callback'] : null;
+			// Closures and array callables only: a string is never called as a function name.
+			if ( $callback instanceof Closure || ( is_array( $callback ) && is_callable( $callback ) ) || ( is_object( $callback ) && method_exists( $callback, '__invoke' ) ) ) {
+				return call_user_func( $callback, $value );
+			}
+			return null;
+		}
 		if ( 'map' === $type ) {
 			return is_array( $value ) ? vgui_ajax_sanitize( $value, $fields ) : array();
 		}
@@ -195,6 +207,10 @@ function vgui_ajax_sanitize_value( $value, $schema ) {
 			return in_array( $value, array( true, 1, '1', 'true', 'on', 'yes' ), true );
 		case 'url':
 			return esc_url_raw( (string) $value );
+		case 'html':
+			return wp_kses_post( (string) $value );
+		case 'raw':
+			return current_user_can( 'unfiltered_html' ) ? (string) $value : wp_kses_post( (string) $value );
 	}
 	return null;
 }
@@ -235,8 +251,9 @@ function vgui_ajax_sanitize( array $raw, array $schema ) {
  * @param array $args {
  *     @type string   $action     AJAX action. Also the nonce action. Required.
  *     @type string   $capability Default manage_options. edit_post checks the posted post_id.
- *     @type array    $sanitize   key => text|textarea|int|bool|url, or
- *                                array( 'type' => 'list'|'map', 'fields' => array( … ) ).
+ *     @type array    $sanitize   key => text|textarea|int|bool|url|html|raw, or
+ *                                array( 'type' => 'list'|'map', 'fields' => array( … ) ), or
+ *                                array( 'type' => 'callback', 'callback' => fn ( $value ) ).
  *     @type callable $callback   function ( array $data, int $post_id ).
  *     @type array    $messages   forbidden, invalid, failed (error texts sent to the toast).
  * }

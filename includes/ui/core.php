@@ -1,5 +1,5 @@
 <?php
-/* wpui core@1.3.0 */
+/* wpui core@1.4.0 */
 /**
  * Core helpers for kodekassa-ui.
  *
@@ -11,7 +11,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 if ( ! defined( 'VGUI_UI_VERSION' ) ) {
-	define( 'VGUI_UI_VERSION', '1.3.0' );
+	define( 'VGUI_UI_VERSION', '1.4.0' );
 }
 
 /**
@@ -175,7 +175,7 @@ function vgui_allowed_html() {
 	);
 
 	$allowed = array();
-	foreach ( array( 'div', 'span', 'p', 'header', 'footer', 'main', 'nav', 'section', 'h1', 'h2', 'h3', 'h4', 'h5', 'hr', 'aside', 'ul', 'ol', 'li', 'strong', 'em', 'code', 'fieldset', 'legend', 'dialog' ) as $tag ) {
+	foreach ( array( 'div', 'span', 'p', 'header', 'footer', 'main', 'nav', 'section', 'h1', 'h2', 'h3', 'h4', 'h5', 'hr', 'aside', 'ul', 'ol', 'li', 'strong', 'em', 'code', 'br', 'fieldset', 'legend', 'dialog' ) as $tag ) {
 		$allowed[ $tag ] = $common;
 	}
 
@@ -192,7 +192,9 @@ function vgui_allowed_html() {
 	$allowed['a'] = array_merge(
 		$common,
 		array(
-			'href' => true,
+			'href'   => true,
+			'target' => true,
+			'rel'    => true,
 		)
 	);
 	$allowed['label'] = array_merge(
@@ -313,6 +315,25 @@ function vgui_allowed_html() {
 }
 
 /**
+ * Inline markup allowed in short help texts (card descriptions): code, strong, em, br, a.
+ *
+ * @return array
+ */
+function vgui_inline_html() {
+	return array(
+		'code'   => array(),
+		'strong' => array(),
+		'em'     => array(),
+		'br'     => array(),
+		'a'      => array(
+			'href'   => true,
+			'target' => true,
+			'rel'    => true,
+		),
+	);
+}
+
+/**
  * Echo component HTML through the allow-list.
  *
  * M0 checked this against real wp_kses in WordPress 6.0 and 7.2. Components
@@ -375,6 +396,8 @@ function vgui_is_own_screen( $callback ) {
  * Enqueue tokens, base, installed component CSS, and JS on the plugin's own screens.
  *
  * The file list comes from ui.manifest.json written by the CLI. Assets are not globbed.
+ * Every component file gets the handle vgui-<file>. The handle vgui-ui (style and script)
+ * depends on all of them, so plugin CSS and JS can depend on 'vgui-ui' and load last.
  *
  * @param mixed $is_own_screen Closure, array callable, or bool. Strings are ignored.
  * @return void
@@ -400,7 +423,9 @@ function vgui_enqueue_assets( $is_own_screen ) {
 	$anchor = $root . '/wpui.json';
 
 	$css_files = isset( $manifest['css'] ) && is_array( $manifest['css'] ) ? $manifest['css'] : array();
-	$prev = array();
+	$prev        = array();
+	$css_handles = array();
+	$js_handles  = array();
 	foreach ( $css_files as $file ) {
 		$file = basename( (string) $file );
 		if ( '' === $file ) {
@@ -410,7 +435,8 @@ function vgui_enqueue_assets( $is_own_screen ) {
 		$path = $root . '/' . $assets . '/css/' . $file;
 		$ver = file_exists( $path ) ? (string) filemtime( $path ) : VGUI_UI_VERSION;
 		wp_enqueue_style( $handle, plugins_url( $assets . '/css/' . $file, $anchor ), $prev, $ver );
-		$prev = array( $handle );
+		$prev          = array( $handle );
+		$css_handles[] = $handle;
 	}
 
 	$js_files = isset( $manifest['js'] ) && is_array( $manifest['js'] ) ? $manifest['js'] : array();
@@ -424,5 +450,13 @@ function vgui_enqueue_assets( $is_own_screen ) {
 		$ver = file_exists( $path ) ? (string) filemtime( $path ) : VGUI_UI_VERSION;
 		$deps = ( 'vgui-core' === $handle ) ? array() : array( 'vgui-core' );
 		wp_enqueue_script( $handle, plugins_url( $assets . '/js/' . $file, $anchor ), $deps, $ver, true );
+		$js_handles[] = $handle;
 	}
+
+	// Stable handles for the plugin's own assets: depend on 'vgui-ui' and they load after
+	// every installed component, whichever components the manifest lists.
+	wp_register_style( 'vgui-ui', false, $css_handles, VGUI_UI_VERSION );
+	wp_enqueue_style( 'vgui-ui' );
+	wp_register_script( 'vgui-ui', false, $js_handles, VGUI_UI_VERSION, true );
+	wp_enqueue_script( 'vgui-ui' );
 }

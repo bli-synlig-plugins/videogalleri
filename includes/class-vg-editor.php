@@ -11,7 +11,8 @@ if (!defined('ABSPATH')) exit;
  */
 class VG_Editor {
 
-	const AJAX_ACTION = 'vg_save_editor';
+	const AJAX_ACTION   = 'vg_save_editor';
+	const SEARCH_ACTION = 'vg_search_links';
 
 	public static function init() {
 		vgui_cpt_editor_screen(array(
@@ -27,6 +28,12 @@ class VG_Editor {
 				'post_title'    => 'text',
 				'post_name'     => 'text',
 				'post_status'   => 'text',
+				// Kontainer sin iframe-kode må komme fram urørt. set_video_url() trekker ut
+				// og vasker lenken, så her slippes bare skalarverdier gjennom.
+				'vg_video_url'  => array(
+					'type'     => 'callback',
+					'callback' => array(__CLASS__, 'sanitize_video_input'),
+				),
 				'vg_info'       => 'textarea',
 				'vg_in_gallery' => 'bool',
 				'vg_thumbnail'  => 'int',
@@ -46,6 +53,49 @@ class VG_Editor {
 				'failed'    => 'Kunne ikke lagre videoen. Prøv igjen.',
 			),
 		));
+
+		vgui_combobox_register_source(array(
+			'action'     => self::SEARCH_ACTION,
+			'capability' => 'edit_posts',
+			'callback'   => array(__CLASS__, 'search_links'),
+			'limit'      => 20,
+		));
+	}
+
+	/**
+	 * @param mixed $value
+	 * @return string|null
+	 */
+	public static function sanitize_video_input($value) {
+		return is_scalar($value) ? (string) $value : null;
+	}
+
+	/**
+	 * Serversøket bak «Legg til kobling»: sider, innlegg og prosjekter i ett.
+	 * Verdien er «type:id», så JS vet hva som skal inn i raden.
+	 *
+	 * @return array<int, array{value:string, label:string, description:string}>
+	 */
+	public static function search_links($query) {
+		$rows = array();
+		foreach (array_keys(VG_Repository::get_link_types()) as $type) {
+			if (!post_type_exists($type)) {
+				continue;
+			}
+			foreach (VG_Repository::search_linkable_posts($type, $query, 10) as $item) {
+				$description = $item['type_label'];
+				if ($item['subtitle'] !== '') {
+					$description .= ' · ' . $item['subtitle'];
+				}
+				$rows[] = array(
+					'value'       => $item['type'] . ':' . (int) $item['id'],
+					'label'       => $item['title'] !== '' ? $item['title'] : '(uten tittel)',
+					'description' => $description,
+				);
+			}
+		}
+
+		return $rows;
 	}
 
 	public static function is_editor_screen() {
@@ -85,12 +135,15 @@ class VG_Editor {
 		);
 	}
 
+	/**
+	 * @param string $description Tekst med enkel HTML (<code>, <strong>), via description_html.
+	 */
 	private static function card($title, $description, $content) {
 		return vgui_card(
 			array(),
 			vgui_card_header(array(
-				'title'       => $title,
-				'description' => $description,
+				'title'            => $title,
+				'description_html' => $description,
 			)) . vgui_card_content(array(), $content)
 		);
 	}
@@ -153,7 +206,9 @@ class VG_Editor {
 				'name'      => 'vg_links',
 				'field'     => 'vg_links',
 				'template'  => self::link_row(array(), true),
-				'add_label' => 'Legg til kobling',
+				'add_label'  => 'Legg til kobling',
+				// Rader kommer fra søket under, ikke som tomme rader.
+				'add_button' => false,
 				'empty'     => 'Ingen koblinger ennå. Finn en side, et innlegg eller et prosjekt under.',
 				'class'     => 'vg-links',
 				'labels'    => array(
@@ -170,7 +225,7 @@ class VG_Editor {
 
 		return self::card(
 			'Koblet innhold',
-			'Koble videoen til prosjekter, sider eller innlegg. Hver kobling kan få en egen knapp på videosiden. Rekkefølgen her er rekkefølgen på knappene. Vis videoen på en koblet side med [videogalleri_video].',
+			'Koble videoen til prosjekter, sider eller innlegg. Hver kobling kan få en egen knapp på videosiden. Rekkefølgen her er rekkefølgen på knappene. Vis videoen på en koblet side med <code>[videogalleri_video]</code>.',
 			$repeater . self::link_search()
 		);
 	}
@@ -239,79 +294,25 @@ class VG_Editor {
 	}
 
 	private static function link_search() {
-		$options = array();
-		foreach (array('page' => 'Side', 'post' => 'Innlegg', 'featured_item' => 'Prosjekt') as $value => $label) {
-			if (post_type_exists($value)) {
-				$options[] = array('value' => $value, 'label' => $label);
-			}
-		}
-
-		$html  = '<div class="vg-link-search" data-vg-link-search="" data-ajax-url="' . esc_url(admin_url('admin-ajax.php')) . '" data-nonce="' . esc_attr(wp_create_nonce('vg_admin')) . '">';
+		$html  = '<div class="vg-link-search" data-vg-link-search="">';
 		$html .= vgui_heading(array('level' => 3, 'text' => 'Legg til kobling'));
-		$html .= vgui_toggle_group(array(
-			'legend'  => 'Innholdstype',
-			'name'    => 'vg_link_search_type',
-			'value'   => 'page',
-			'options' => $options,
-			'attrs'   => array('data-vg-link-type' => ''),
-		));
 		$html .= vgui_field(
 			array(
-				'label'       => 'Søk etter tittel',
-				'description' => 'Skriv minst to tegn. Uten søk ser du det nyeste innholdet.',
+				'label'       => 'Søk etter side, innlegg eller prosjekt',
+				'description' => 'Skriv minst to tegn, og velg et treff for å legge det til i listen over.',
 			),
-			vgui_input_group(
-				array('icon' => 'search'),
-				vgui_input(array(
-					'type'  => 'search',
-					'attrs' => array(
-						'autocomplete'      => 'off',
-						'data-vg-link-query' => '',
-					),
-				))
-			)
+			vgui_combobox(array(
+				'source'      => vgui_combobox_source(self::SEARCH_ACTION),
+				'min_chars'   => 2,
+				'placeholder' => 'Søk etter tittel …',
+				'empty'       => 'Ingen treff. Prøv et annet søkeord.',
+				'attrs'       => array('data-vg-link-combo' => ''),
+			))
 		);
 		$html .= '<p class="vgui-sr-only" aria-live="polite" data-vg-link-status=""></p>';
-		$html .= '<div class="vg-link-results" data-vg-link-results=""></div>';
 		$html .= '</div>';
 
 		return $html;
-	}
-
-	/**
-	 * Ett søketreff. Knappen bærer verdiene som skal inn i en ny rad.
-	 *
-	 * @param array{id:int, title:string, subtitle:string, type:string, type_label:string} $item
-	 */
-	public static function search_result(array $item) {
-		$description = $item['type_label'];
-		if ($item['subtitle'] !== '') {
-			$description .= ' · ' . $item['subtitle'];
-		}
-		$title = $item['title'] !== '' ? $item['title'] : '(uten tittel)';
-
-		return vgui_item(
-			array(
-				'title'       => $title,
-				'description' => $description,
-				'attrs'       => array('data-vg-result' => ''),
-			),
-			vgui_button(array(
-				'label'      => 'Legg til',
-				'variant'    => 'secondary',
-				'size'       => 'sm',
-				'icon'       => 'plus',
-				'aria_label' => 'Legg til ' . $title,
-				'attrs'      => array(
-					'data-vg-add'         => '',
-					'data-type'           => $item['type'],
-					'data-id'             => (string) $item['id'],
-					'data-title'          => $title,
-					'data-description'    => $description,
-					'data-added-label'    => 'Lagt til',
-				),
-			))
-		);
 	}
 
 	private static function publish_box(WP_Post $post) {
@@ -404,9 +405,7 @@ class VG_Editor {
 			return $result;
 		}
 
-		// Videolenken kan være Kontainer sin iframe-kode. vgui_ajax_sanitize kjenner bare
-		// typer som fjerner HTML, så den hentes rå her og vaskes av set_video_url().
-		VG_Repository::set_video_url($post_id, self::raw_payload_value('vg_video_url'));
+		VG_Repository::set_video_url($post_id, isset($data['vg_video_url']) ? $data['vg_video_url'] : '');
 		VG_Repository::set_info($post_id, isset($data['vg_info']) ? $data['vg_info'] : '');
 		VG_Repository::set_in_gallery($post_id, !empty($data['vg_in_gallery']));
 		VG_Repository::set_links($post_id, isset($data['vg_links']) && is_array($data['vg_links']) ? $data['vg_links'] : array());
@@ -436,8 +435,8 @@ class VG_Editor {
 			'thumbnailId'  => $thumb_id,
 		);
 		if ($thumb_id !== $thumb_posted) {
-			// YouTube/Vimeo fylte inn bildet. Feltet tegnes på nytt med samme komponent.
-			$response['thumbnailHtml'] = wp_kses(self::media_field($thumb_id), vgui_allowed_html());
+			// YouTube/Vimeo fylte inn bildet. JS setter det med Vgui.mediaField.set().
+			$response['thumbnail'] = self::thumbnail_payload($thumb_id);
 		}
 		if ($was_new) {
 			$response['redirect'] = add_query_arg('vg-saved', '1', get_edit_post_link($fresh->ID, 'raw'));
@@ -447,17 +446,23 @@ class VG_Editor {
 	}
 
 	/**
-	 * Ett felt fra lagringslinjens JSON, uten vgui-sanering. Nonce og rettighet er sjekket.
+	 * Det Vgui.mediaField.set() trenger for å vise bildet uten et nytt kall.
+	 *
+	 * @return array{id:int, url:string, name:string, meta:string}|array{id:int}
 	 */
-	private static function raw_payload_value($key) {
-		// phpcs:ignore WordPress.Security.NonceVerification.Missing, WordPress.Security.ValidatedSanitizedInput.InputNotSanitized
-		$json = isset($_POST['data']) ? wp_unslash($_POST['data']) : '';
-		$raw = json_decode(is_string($json) ? $json : '', true);
-		if (!is_array($raw) || !isset($raw[$key]) || !is_scalar($raw[$key])) {
-			return '';
+	private static function thumbnail_payload($thumb_id) {
+		if ($thumb_id <= 0) {
+			return array('id' => 0);
 		}
+		$meta = wp_get_attachment_metadata($thumb_id);
+		$file = get_attached_file($thumb_id);
 
-		return (string) $raw[$key];
+		return array(
+			'id'   => $thumb_id,
+			'url'  => (string) wp_get_attachment_image_url($thumb_id, 'medium'),
+			'name' => $file ? wp_basename($file) : '',
+			'meta' => is_array($meta) && !empty($meta['width']) ? $meta['width'] . ' × ' . $meta['height'] : '',
+		);
 	}
 
 	private static function sanitize_status($status) {

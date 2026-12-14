@@ -4,42 +4,42 @@
   "textdomain": "videogalleri",
   "components": {
     "core": {
-      "version": "1.3.0",
+      "version": "1.4.0",
       "files": {
         "includes/ui/core.php": {
           "source": "core/core.php",
-          "upstream": "74503e248436dff7d6323a779f8e515a8cd9256ce61f2274545f080a51a26fe5",
-          "written": "0d9b041e62894f918ca840100d7655a393ef25431595d1bbcc3836b358983539"
+          "upstream": "93caa82fb762e31f2b80ae53774f2e297eec092f9cc1393fd2c3e678a7b78a5d",
+          "written": "210a9520ccb42edc4d8a9bfc9e2e7d79d2f0602276e373f7a03de4d1545d7e79"
         },
         "assets/ui/js/core.js": {
           "source": "core/core.js",
           "upstream": "fff53ad779081acaa732f27cb835c1d7d8f7528778c84ce3618d2c261312c576",
-          "written": "bed917ebbd4f255bc3be16858c7684112cbf22cc3fccc6fae4a284a4e4d29ae3"
+          "written": "14233101004ee8ae2ce05bb7a8ef03f09f495c143b8db39b7f81e99fdd59807c"
         },
         "assets/ui/css/tokens.css": {
           "source": "core/tokens.css",
           "upstream": "c144143a0ca08808492cb97fa6074f3877a50f60cba4cfa673049d826d52cd4a",
-          "written": "8eb4b5007a6b3d1aeef37bd760a7e32e5735a44c64bc7f77d4b1925aa3b9a67e"
+          "written": "7f988189dac210251f515a9b35a176c79dd604c945a4c72bfc25c9bad781468f"
         },
         "assets/ui/css/base.css": {
           "source": "core/base.css",
           "upstream": "ccf2d8262a4c76531a6eb316dc6b9f052988f87e6cfb4ae1d02ccf64ef518dfb",
-          "written": "823ddeb6c1c082cd78bcc067c2e4beb3e97685234c42ad3c08f61afecda2b9cf"
+          "written": "04753a85079dbb80b7f98e7061ef11b26d1ff0f4269628ef3ac32854733743b7"
         }
       }
     },
     "icon": {
-      "version": "1.2.0",
+      "version": "1.3.0",
       "files": {
         "includes/ui/icon.php": {
           "source": "components/icon/icon.php",
-          "upstream": "96c0819d90f83b7a365e102039e3d39df7985b0fb2ba081016ff83ad4748c843",
-          "written": "5aa553fe8eff0abb586dfafbdd034fcf463d4ef85156a2eadff3e71d0c9489a6"
+          "upstream": "6a9774713db5befdf909111f775ed080aa196030f4f0610669ca90aa565a6f76",
+          "written": "8669d857a63e365f044a8ebf1daeaed80ea677ba93a8a814d89dc6e43f54d6aa"
         },
         "assets/ui/css/icon.css": {
           "source": "components/icon/icon.css",
           "upstream": "cc65f227521ef0de44980ac81b1d44a4a97275695cd1fd33c82968afc9c6f259",
-          "written": "b0fe279a1c9a92c020eadafcd2a4e4f9eb87da7cbffb6693b60dedcadb1bd82f"
+          "written": "e62b4c727cb8538ffc44046de5ac7bd4b760a293e3a0b06bd95929ef0bf07f60"
         },
         "includes/ui/LICENSE-lucide": {
           "source": "components/icon/LICENSE",
@@ -119,52 +119,52 @@
       }
     },
     "save-bar": {
-      "version": "2.1.1",
+      "version": "2.2.0",
       "files": {
         "includes/ui/save-bar.php": {
           "source": "blocks/save-bar/save-bar.php",
-          "upstream": "4c676b3b0fa8f3d94e9e8b97564e6b66d5f4fb439380ddf248b7a01ca594b21e",
-          "written": "658925d0672c9fb6abeb9ad3da9e7f9206f7771171b86be49e94daa259173dd0"
+          "upstream": "8cab1656503f953bdf7415cff66e577380fe0e2fa1db479e83c7671b685971c0",
+          "written": "684224cc566a8ca394dc5fef01a1268754394f748d6c7e6e79abb1d1bf675abf"
         },
         "assets/ui/css/save-bar.css": {
           "source": "blocks/save-bar/save-bar.css",
           "upstream": "ead80a673b71df28f86659f4780dc410a16e56a12dd4081d8e96d7e28cbfa64f",
-          "written": "e4a32b7fe9b53ff73a86a47afb6dcabc3b56c121299ec0c17f15328f35b4cb03"
+          "written": "b889155f58e57a110d4644131b34dc477f48d938d96339806227a84282f11c27"
         },
         "assets/ui/js/save-bar.js": {
           "source": "blocks/save-bar/save-bar.js",
           "upstream": "55cb5d4bc3534c28a66203249d0ebb1756385562c8aa7488664153cdf7bb74aa",
-          "written": "b6a0132ecb6283dd6a8e3d196e89da74cdd83cf8d7ab4992c26f49cd8d205f14"
+          "written": "4443a9f8641488fd4813567a1daf62ccf202eeacf0f1d21ffcf564ac2bda006e"
         }
       }
     },
     "admin-shell": {
-      "version": "1.2.0",
+      "version": "1.3.0",
       "files": {
         "includes/ui/admin-shell.php": {
           "source": "blocks/admin-shell/admin-shell.php",
-          "upstream": "0eb55b1e88cbba9548b9f09ab0847dfc959169bf42ec2ea1dbdf5890271fc82b",
-          "written": "2c2dc74fef60236eebdf37aa8ae09ce903e2c0524daff007ff92e28b63b2cd07"
+          "upstream": "041410656f4e824f032ead797e5a867d25a35eb8534026ff4e3a156dddf8c2c1",
+          "written": "767be4761bb302666bc6d505ba6a4518a76d3a99d1f5ec5b0581432ad6b113fb"
         },
         "assets/ui/css/admin-shell.css": {
           "source": "blocks/admin-shell/admin-shell.css",
-          "upstream": "0df198d373cb758dbcceb011ad340347231ca0e7835eb64729c89592cb01fa75",
-          "written": "67390b4507132a8f27a7594ef5334a3c368842208d4b734ca8e49eebdca8d5ae"
+          "upstream": "19695bba8040b84d1026f8878e0b9ef009d8309c97752b6da237af0017b62cce",
+          "written": "0b7952d579f2ddb0488bb09faa643913f9ebb17c66433f8043a9cffeb79e5b4e"
         }
       }
     },
     "card": {
-      "version": "1.0.0",
+      "version": "1.1.0",
       "files": {
         "includes/ui/card.php": {
           "source": "components/card/card.php",
-          "upstream": "eeefa8b995cbe77e6f358b260266af3c5527aea2323f24752404a6cc54b27d32",
-          "written": "b52fe2914a13c57c0aad3c119def5f72f10ef2e56a3c52fe1c4b532eee6efba6"
+          "upstream": "e8dff43f9a4bbf112b3e4d1b0c17e2786a96927142d1bc52bba912241a9bebcd",
+          "written": "f723d8cdd9f1d11e234c0b92cd5d6191b4f5a359cccf4e24c0d0cb7c54625918"
         },
         "assets/ui/css/card.css": {
           "source": "components/card/card.css",
-          "upstream": "cfc573802e7bce226ee593a53daa85d4288c3b548b030cfbb050e7762adc8d9d",
-          "written": "99e0c96b29fd38638b49cda190359c03b7e8fd8414b2b2807e55098e3b2fe2da"
+          "upstream": "84d76b4a03e5c47e6c196dfa4c6d377b2063acbac466771b317c94dd36593e64",
+          "written": "b4f3ecb6b62bc376ba7789d368df806c7e12d11d9c5fa013a6935ea01086606c"
         }
       }
     },
@@ -304,62 +304,62 @@
       }
     },
     "media-field": {
-      "version": "2.0.0",
+      "version": "2.1.0",
       "files": {
         "includes/ui/media-field.php": {
           "source": "blocks/media-field/media-field.php",
           "upstream": "6c2b1ffaf367e47b13267b67ce6803ac0b7a37d812bf475dbd4255e44f415f49",
-          "written": "c8df99bd975c740d50dfa12a9dfebb8ba73525f23377f904433bb53b91768cdb"
+          "written": "1f900af02dc098b6342d2fd4ab54ced91300bbfac94e4ed9d574fc0763cb4ed2"
         },
         "assets/ui/css/media-field.css": {
           "source": "blocks/media-field/media-field.css",
           "upstream": "5c0d3bf011d9ae92e75b4e177616930d92d5695922fecdda3160fdb5eb5bf110",
-          "written": "58db4471ae129227f1aacdb1074bbc5a492a785d94618f38df66b9a31ffb16a5"
+          "written": "46f8f70f2386791accc7d92077e30fe80dfa020cea0f800c756cfa9154380ba8"
         },
         "assets/ui/js/media-field.js": {
           "source": "blocks/media-field/media-field.js",
-          "upstream": "b59ad8874a9209ea2384d20c39b7c1a5e099b9e4833e2e7338b6e84814390a09",
-          "written": "5af7648fb11c727670bdbe7e21c65c28a0eb6b95b64644348ad7633ea77fb775"
+          "upstream": "0d0e94afe5a2c06bca9373f6a2213d3b0216efd8eccb364a43f92fd739d1a9af",
+          "written": "652733eaf42c58401a7ba79ee9b54e6a805dd29ac438e95e1d8ec75b5b73e10f"
         }
       }
     },
     "accordion": {
-      "version": "1.3.0",
+      "version": "1.3.1",
       "files": {
         "includes/ui/accordion.php": {
           "source": "components/accordion/accordion.php",
           "upstream": "1cdafe9f76ea11111893a58ad3a846bf96f17812bf240877baeeb74d25da722b",
-          "written": "bee0828100ee613b136f2364dbeea2cda4446bc160ca17edd9f20994cb75cf5b"
+          "written": "061860472e595ab1c679726d3b1bb6f6657a344141d3f12761ebc97f9472ded1"
         },
         "assets/ui/css/accordion.css": {
           "source": "components/accordion/accordion.css",
-          "upstream": "9e83525893d7c6feb200086ea0f057c36a383e90f333441d1f680a61a412ba40",
-          "written": "78e8bcef54ca3d4c3347e83ceab4408f107145ae7c71c4a55c07ac5f35d9ea54"
+          "upstream": "3c1077bb14566350afea35c8f9eb40ff9be59ff9b03f045d217dbb5e8db6f361",
+          "written": "163dc47a3ff00181a7d0bace264e7db34644f890d3f5a4e33ed991ed62fbd2a7"
         },
         "assets/ui/js/accordion.js": {
           "source": "components/accordion/accordion.js",
           "upstream": "d85c6d718a02bbb77ff5b2f0ac9a0b7de07e890f2a8151059cde9011dc6e4137",
-          "written": "5ad28a704995e5c9a010df34e8a82a2824e42fae5dd155d647839964ae3d902a"
+          "written": "0c542f6f983ce51367e8872e6971ccc705eea42fbe51cc2954247f14edf3bad8"
         }
       }
     },
     "dialog": {
-      "version": "1.3.0",
+      "version": "1.4.0",
       "files": {
         "includes/ui/dialog.php": {
           "source": "components/dialog/dialog.php",
-          "upstream": "88b86dde07ac6bae4d2cc66de0f02c15b2ef6f108baf80c6ffe37932c8077047",
-          "written": "24e875a9a58bc8968b739413b5638ee8dde633368c36c89e90b0a7475c3af52c"
+          "upstream": "f31e27f3e8d4847aebf1dc2d4490ebccb29f9f4b86065826371c4f2918ef4631",
+          "written": "1d3ad271449074df51e7607eea49e06236cc58a0f8765852e1f64378d4c55d71"
         },
         "assets/ui/css/dialog.css": {
           "source": "components/dialog/dialog.css",
-          "upstream": "f82b0a9aec1981072cb38e78ecc369a50e720c4efa489e1391f19c4d6552de53",
-          "written": "947f81cb7ca50c3200a35f1b7374732e44c8e825530b2244df1c96db73e8ac20"
+          "upstream": "f567a3dcaa69bfba61e067633ea6bf2d091c764c636e2d992fd6927a43ca49af",
+          "written": "3ba9998e6268586664b8461c20b5050215de6c880141d7c99ddce60319f2c72f"
         },
         "assets/ui/js/dialog.js": {
           "source": "components/dialog/dialog.js",
-          "upstream": "4956d0bb114c0123e59b3077556853c9619a42384dea2f4d996e421f39a8ece8",
-          "written": "e6d266fd599f5f76fad12008265315aac3f003632e1398156c5fd3b875983a3f"
+          "upstream": "8d0c13fd147cfaddb8a98dcb5f340653526d347d34e877a24824c05bd78fdd5d",
+          "written": "fc61bef26dc4a2d4bce3325a3dd85160215f6473d0845525ce296aaaa478775f"
         }
       }
     },
@@ -379,22 +379,22 @@
       }
     },
     "repeater": {
-      "version": "2.1.0",
+      "version": "2.2.0",
       "files": {
         "includes/ui/repeater.php": {
           "source": "blocks/repeater/repeater.php",
-          "upstream": "7c1d329935a7b2e3703aa441dead773382cfe43f5845aea9c8ed5aa42daecb38",
-          "written": "0a0ca2da339625934ca27f5b4a975fbeb5563d0c812621a2a368832ab456005c"
+          "upstream": "5dd1bf4f47c83d5791cfcf308dd1ce7164a29722c471698b79fe47e151bc10a8",
+          "written": "fbd48739880d9cd96a636cbeac96c4ccb0fce169bbba16a1eec02447e0dde2c6"
         },
         "assets/ui/css/repeater.css": {
           "source": "blocks/repeater/repeater.css",
-          "upstream": "255c6f331a064d3b14ac1063117c00a255735048bfdc971b931668a2545b1a8b",
-          "written": "c7ce63b4b3719a13f4fe9271d9f1965e90d8a5982fd7767f982481ad946a09cf"
+          "upstream": "12d787f0d6c6a16557719cd12393787fe34793f76794dac8cde709914c935e0c",
+          "written": "ec59a537f394b8c4c5ad3ff3cca6984982b97bdc62e56684e989f35d13151b94"
         },
         "assets/ui/js/repeater.js": {
           "source": "blocks/repeater/repeater.js",
-          "upstream": "b746fee859346ba78ce10d28354f77fff4eb9b40647811a49edf48173b948d8e",
-          "written": "ec07cd55085a8afba5e95e56417e204fa54095d98f3b41efc372536934998245"
+          "upstream": "fb210952013b7cdae6dd16c7e24b05b634e44477b36a6ea490f76668e50055e5",
+          "written": "74ec083861f3d8ab0fa56541a1e338670b8f5429e2368ef7c89fc134ab8fdf4a"
         }
       }
     },
@@ -485,6 +485,26 @@
           "source": "components/spinner/spinner.css",
           "upstream": "cb8e8f3cb063c513ae5a7bf856838a71879ee4a32015dc2806fa438a7e92711b",
           "written": "266b0b48ed3856554f60c4d660615287f154d1b0651cb44eb442536b83db7592"
+        }
+      }
+    },
+    "combobox": {
+      "version": "1.2.0",
+      "files": {
+        "includes/ui/combobox.php": {
+          "source": "components/combobox/combobox.php",
+          "upstream": "469eac8b3756460629a2c4568aecf9cf4e6d1d6a89e6d21ea2bba9eb7f47b0b5",
+          "written": "956c43cc081c7a58b925b60acecedcc4062362d03fe38c7a7996b09199d6487f"
+        },
+        "assets/ui/css/combobox.css": {
+          "source": "components/combobox/combobox.css",
+          "upstream": "6e56849118d6a275d76a740886ccfe00ea74269ec9d7a3444cac5888fce06f63",
+          "written": "3b97f72adb3e5cfa2cdbce82cb3cc7bfe01da19b389e74aeafa1a4a2e875ccd9"
+        },
+        "assets/ui/js/combobox.js": {
+          "source": "components/combobox/combobox.js",
+          "upstream": "ee659d32b226e8a0dcf9556244adb6c3183ecbeeb89fcc5a201aa4b57b7be7c5",
+          "written": "14ba4a932d27ac2c962c341e51da5a235d6144e11ae3bd0f12c6b5ff2b40cdfc"
         }
       }
     }

@@ -1,7 +1,7 @@
 /*
  * Videogalleri admin. Det meste kommer fra kodekassa-ui (window.Vgui).
  * Her ligger bare det som er pluginens eget:
- * 1. Søk etter innhold og legg det til som rad i Koblinger (repeater).
+ * 1. Legg et søketreff (combobox med serversøk) inn som rad i Koblinger (repeater).
  * 2. Oppdater editoren etter lagring (lenke, dato, kortnavn, varighet, bilde).
  * 3. Flytt opp/ned og dra i Rekkefølge.
  */
@@ -30,160 +30,72 @@
 
 	/* ---------- 1. Koblinger: søk og legg til ---------- */
 
+	// Combobox med serversøk (vg_search_links). Et valgt treff blir en ny rad i repeateren.
 	function initLinkSearch(box) {
 		var card = box.closest('.vgui-card__content') || box.parentNode;
 		var repeater = card.querySelector('.vg-links');
-		var query = box.querySelector('[data-vg-link-query]');
-		var results = box.querySelector('[data-vg-link-results]');
+		var combo = box.querySelector('[data-vg-link-combo]');
 		var status = box.querySelector('[data-vg-link-status]');
-		var ajaxUrl = box.getAttribute('data-ajax-url');
-		var nonce = box.getAttribute('data-nonce');
-		var timer = null;
-		var seq = 0;
-
-		if (!repeater || !query || !results) {
+		if (!repeater || !combo || !Vgui.combobox || !Vgui.repeater) {
 			return;
 		}
 
-		function currentType() {
-			var checked = box.querySelector('[data-vg-link-type] input:checked');
-			return checked ? checked.value : 'page';
-		}
-
-		function rows() {
-			var list = repeater.querySelector('.vgui-repeater__list');
-			return list ? Array.prototype.filter.call(list.children, function (el) {
-				return el.classList.contains('vgui-repeater-row');
-			}) : [];
-		}
-
-		function linkedKeys() {
-			var keys = {};
-			rows().forEach(function (row) {
-				var type = row.querySelector('[data-field="type"]');
-				var id = row.querySelector('[data-field="id"]');
-				if (type && id) {
-					keys[type.value + ':' + id.value] = true;
-				}
-			});
-			return keys;
-		}
-
-		// Treff som allerede er koblet kan ikke legges til en gang til.
-		function markAdded() {
-			var keys = linkedKeys();
-			var buttons = results.querySelectorAll('[data-vg-add]');
-			for (var i = 0; i < buttons.length; i++) {
-				var btn = buttons[i];
-				var added = !!keys[btn.getAttribute('data-type') + ':' + btn.getAttribute('data-id')];
-				var label = btn.querySelector('.vgui-btn__label');
-				if (label && !btn.hasAttribute('data-label')) {
-					btn.setAttribute('data-label', label.textContent);
-				}
-				btn.disabled = added;
-				if (label) {
-					label.textContent = added ? btn.getAttribute('data-added-label') : btn.getAttribute('data-label');
-				}
-			}
-		}
-
-		function load() {
-			var mine = ++seq;
-			var term = query.value.trim();
-			var url = ajaxUrl + '?action=vg_search_posts&nonce=' + encodeURIComponent(nonce)
-				+ '&post_type=' + encodeURIComponent(currentType())
-				+ '&q=' + encodeURIComponent(term.length >= 2 ? term : '');
-			results.setAttribute('aria-busy', 'true');
-			window.fetch(url, { credentials: 'same-origin' })
+		// Husk beskrivelsen til hvert treff, så raden får «Side · Forelder» som i lagret tilstand.
+		var url = combo.getAttribute('data-source');
+		var described = {};
+		Vgui.combobox.source(combo, function (query, signal) {
+			var full = url + '&q=' + encodeURIComponent(query);
+			return window.fetch(full, { credentials: 'same-origin', signal: signal })
 				.then(function (res) {
+					if (!res.ok) {
+						throw new Error('HTTP ' + res.status);
+					}
 					return res.json();
 				})
 				.then(function (json) {
-					if (mine !== seq) {
-						return;
-					}
-					results.removeAttribute('aria-busy');
-					if (!json || !json.success) {
-						results.innerHTML = '';
-						announce(status, 'Kunne ikke søke. Prøv igjen.');
-						return;
-					}
-					// Markupen er laget av vgui_item()/vgui_empty() på serveren og vasket med wp_kses.
-					results.innerHTML = json.data.html;
-					markAdded();
-					var count = json.data.items.length;
-					if (json.data.recent) {
-						announce(status, count ? 'Viser ' + count + ' nyeste.' : 'Ingenting å vise.');
-					} else {
-						announce(status, count === 1 ? '1 treff.' : count + ' treff.');
-					}
-				})
-				.catch(function () {
-					if (mine === seq) {
-						results.removeAttribute('aria-busy');
-						announce(status, 'Kunne ikke søke. Prøv igjen.');
-					}
+					var items = json && json.success && Array.isArray(json.data) ? json.data : [];
+					items.forEach(function (item) {
+						described[item.value] = item.description || '';
+					});
+					return items;
 				});
+		});
+
+		function linked(type, id) {
+			return Vgui.repeater.rows(repeater).some(function (row) {
+				var t = row.querySelector('[data-field="type"]');
+				var i = row.querySelector('[data-field="id"]');
+				return t && i && t.value === type && i.value === id;
+			});
 		}
 
-		function add(btn) {
-			var addButton = repeater.querySelector('.vgui-repeater__add');
-			if (!addButton) {
+		combo.addEventListener('vgui:change', function (event) {
+			var value = event.detail && event.detail.value ? String(event.detail.value) : '';
+			var label = event.detail && event.detail.label ? String(event.detail.label) : '';
+			var parts = value.split(':');
+			if (parts.length !== 2) {
 				return;
 			}
-			// Repeateren lager raden fra malen (id-er, navn, nummer, fokus, melding).
-			addButton.click();
-			var all = rows();
-			var row = all[all.length - 1];
+			// Tøm søket igjen, så neste søk starter blankt.
+			Vgui.combobox.set(combo, '', '');
+
+			if (linked(parts[0], parts[1])) {
+				announce(status, '«' + label + '» er allerede koblet.');
+				return;
+			}
+			var row = Vgui.repeater.add(repeater, { type: parts[0], id: parts[1] });
 			if (!row) {
 				return;
 			}
-			var type = row.querySelector('[data-field="type"]');
-			var id = row.querySelector('[data-field="id"]');
 			var title = row.querySelector('.vgui-repeater-row__title');
 			var description = row.querySelector('.vgui-repeater-row__description');
-			type.value = btn.getAttribute('data-type');
-			id.value = btn.getAttribute('data-id');
 			if (title) {
-				title.textContent = btn.getAttribute('data-title');
+				title.textContent = label;
 			}
 			if (description) {
-				description.textContent = btn.getAttribute('data-description');
-			}
-			// Lagringslinjen ser endringen på input.
-			id.dispatchEvent(new Event('input', { bubbles: true }));
-			markAdded();
-		}
-
-		query.addEventListener('input', function () {
-			window.clearTimeout(timer);
-			timer = window.setTimeout(load, 250);
-		});
-		// Enter i søket skal ikke sende form#post (det blir lagring).
-		query.addEventListener('keydown', function (event) {
-			if (event.key === 'Enter') {
-				event.preventDefault();
-				window.clearTimeout(timer);
-				load();
+				description.textContent = described[value] || '';
 			}
 		});
-		box.addEventListener('change', function (event) {
-			if (event.target && event.target.closest('[data-vg-link-type]')) {
-				load();
-			}
-		});
-		results.addEventListener('click', function (event) {
-			var btn = event.target.closest ? event.target.closest('[data-vg-add]') : null;
-			if (btn && !btn.disabled) {
-				event.preventDefault();
-				add(btn);
-			}
-		});
-		// Rad fjernet, eller Tilbakestill: knappene i treffene følger listen.
-		repeater.addEventListener('vgui:change', markAdded);
-		repeater.addEventListener('vgui:reset', markAdded);
-
-		load();
 	}
 
 	/* ---------- 2. Editoren etter lagring ---------- */
@@ -234,14 +146,14 @@
 				hint.textContent = data.durationHint || '';
 				hint.hidden = !data.durationHint;
 			}
-			if (data.thumbnailHtml) {
+			if (data.thumbnail && Vgui.mediaField) {
 				var field = editor.querySelector('.vgui-media-field');
 				if (field) {
-					var holder = document.createElement('div');
-					holder.innerHTML = data.thumbnailHtml;
-					var fresh = holder.firstElementChild;
-					field.parentNode.replaceChild(fresh, field);
-					document.dispatchEvent(new CustomEvent('vgui:init', { detail: { root: fresh } }));
+					if (data.thumbnail.id) {
+						Vgui.mediaField.set(field, data.thumbnail);
+					} else {
+						Vgui.mediaField.clear(field);
+					}
 				}
 			}
 
@@ -375,27 +287,6 @@
 			}
 		});
 	}
-
-	/*
-	 * Midlertidig omvei for kodekassa-ui: vgui_dialog() lager <form method="dialog">,
-	 * men editoren ligger inne i form#post. Nøstede skjema forkastes av HTML-parseren,
-	 * så Fjern/Avbryt sender form#post (som lagrer) i stedet for å lukke dialogen.
-	 * Her lukkes dialogen med knappens verdi, slik method="dialog" ville gjort.
-	 */
-	document.addEventListener('click', function (event) {
-		var btn = event.target.closest ? event.target.closest('dialog.vgui-dialog button[type="submit"]') : null;
-		if (!btn || !btn.form || btn.closest('form') === btn.form && btn.form.getAttribute('method') === 'dialog') {
-			return;
-		}
-		var dialog = btn.closest('dialog');
-		event.preventDefault();
-		event.stopPropagation();
-		if (Vgui.dialog && dialog.id) {
-			Vgui.dialog.close(dialog.id, btn.value || 'cancel');
-		} else {
-			dialog.close(btn.value || 'cancel');
-		}
-	}, true);
 
 	onReady(function () {
 		var search = document.querySelector('[data-vg-link-search]');
