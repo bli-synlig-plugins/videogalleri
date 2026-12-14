@@ -1,4 +1,4 @@
-/* wpui repeater@2.3.0 */
+/* wpui repeater@2.3.1 */
 /*
  * Repeater. Rows are Accordion items (accordion.css styles trigger, chevron and panel);
  * this file adds the head row with the actions beside the trigger.
@@ -104,7 +104,6 @@
 .vgui-admin .vgui-repeater .vgui-repeater-row__panel {
 	display: flex;
 	flex-direction: column;
-	gap: var(--vgui-space-4);
 	padding: var(--vgui-space-4);
 	border-top: 1px solid var(--vgui-border);
 	background: var(--vgui-background);
@@ -122,8 +121,40 @@
 	border-bottom-left-radius: calc(var(--vgui-radius-card) - 1px);
 }
 
+/* Open and close animate all the way to zero. Accordion only collapses height and padding-bottom,
+ * so the top padding and the line stayed until the panel was removed and the row jumped 17px. */
+.vgui-admin .vgui-repeater .vgui-repeater-row__panel {
+	transition:
+		height var(--vgui-duration, 180ms) var(--vgui-ease-out, cubic-bezier(0.22, 1, 0.36, 1)),
+		padding-top var(--vgui-duration, 180ms) var(--vgui-ease-out, cubic-bezier(0.22, 1, 0.36, 1)),
+		padding-bottom var(--vgui-duration, 180ms) var(--vgui-ease-out, cubic-bezier(0.22, 1, 0.36, 1)),
+		border-top-width var(--vgui-duration, 180ms) var(--vgui-ease-out, cubic-bezier(0.22, 1, 0.36, 1)),
+		opacity var(--vgui-duration, 180ms) ease,
+		transform var(--vgui-duration, 180ms) var(--vgui-ease-out, cubic-bezier(0.22, 1, 0.36, 1)),
+		display var(--vgui-duration, 180ms) allow-discrete;
+}
+
 .vgui-admin .vgui-repeater .vgui-repeater-row__panel[hidden] {
 	display: none;
+	height: 0;
+	padding-top: 0;
+	padding-bottom: 0;
+	border-top-width: 0;
+}
+
+@starting-style {
+	.vgui-admin .vgui-repeater .vgui-repeater-row__panel:not([hidden]) {
+		height: 0;
+		padding-top: 0;
+		padding-bottom: 0;
+		border-top-width: 0;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.vgui-admin .vgui-repeater .vgui-repeater-row__panel {
+		transition: none;
+	}
 }
 
 .vgui-admin .vgui-repeater .vgui-repeater__footer {
