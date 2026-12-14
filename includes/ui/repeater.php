@@ -1,5 +1,5 @@
 <?php
-/* wpui repeater@2.3.0 */
+/* wpui repeater@2.3.1 */
 /**
  * Repeater: Accordion rows with move up/down, delete (confirmed in a Dialog)
  * and new rows from a <template>.

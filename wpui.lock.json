@@ -1,5 +1,5 @@
 {
-  "registry": "https://ui.kodekassa.no/r/v1.2.1/{name}.json",
+  "registry": "https://ui.kodekassa.no/r/v1.2.2/{name}.json",
   "prefix": "vgui",
   "textdomain": "videogalleri",
   "components": {
@@ -379,22 +379,22 @@
       }
     },
     "repeater": {
-      "version": "2.3.0",
+      "version": "2.3.1",
       "files": {
         "includes/ui/repeater.php": {
           "source": "blocks/repeater/repeater.php",
           "upstream": "5dd1bf4f47c83d5791cfcf308dd1ce7164a29722c471698b79fe47e151bc10a8",
-          "written": "c4ab174710bce1609575cf075982113efd19c5611bccb6d5ca342f9cc24b9a19"
+          "written": "48702940baedd410911d825ed84217149dee8ffccdcf8484358a38171b6084b1"
         },
         "assets/ui/css/repeater.css": {
           "source": "blocks/repeater/repeater.css",
-          "upstream": "8ba62f75f297737eb11d9c372e56c55230c1f63f9405ef85e70c3a2b409434b6",
-          "written": "8101161b69618a78901fca7b10df838b5685e2ec79b984eaf863a85ad8d40f35"
+          "upstream": "4e6b48a16454896003bb18ccd1123c54cd54c12937c4efbae124f18d35303a7c",
+          "written": "30aefb668655cf015010ae5906e8de10407db554c5e69cb6101ceed5aaa413a1"
         },
         "assets/ui/js/repeater.js": {
           "source": "blocks/repeater/repeater.js",
           "upstream": "fb210952013b7cdae6dd16c7e24b05b634e44477b36a6ea490f76668e50055e5",
-          "written": "743750f56b83269791b4b7ab7638fae28c84e0080e796a55bfec146e87484c0f"
+          "written": "67a0cdd76ab4c2d7e45d361e851ecea3347c8e5d43f6299e5cb3464c67ea09f8"
         }
       }
     },
