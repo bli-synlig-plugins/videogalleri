@@ -405,17 +405,19 @@ class VG_Editor {
 			return $result;
 		}
 
-		VG_Repository::set_video_url($post_id, isset($data['vg_video_url']) ? $data['vg_video_url'] : '');
-		VG_Repository::set_info($post_id, isset($data['vg_info']) ? $data['vg_info'] : '');
-		VG_Repository::set_in_gallery($post_id, !empty($data['vg_in_gallery']));
-		VG_Repository::set_links($post_id, isset($data['vg_links']) && is_array($data['vg_links']) ? $data['vg_links'] : array());
-
+		// Bildet først: set_video_url() henter bilde fra YouTube/Vimeo bare når innlegget
+		// ikke har et, så et bilde som nettopp ble fjernet må være borte før det.
 		$thumb_posted = isset($data['vg_thumbnail']) ? max(0, (int) $data['vg_thumbnail']) : $thumb_before;
 		if ($thumb_posted > 0 && $thumb_posted !== $thumb_before) {
 			set_post_thumbnail($post_id, $thumb_posted);
 		} elseif ($thumb_posted === 0 && $thumb_before > 0) {
 			delete_post_thumbnail($post_id);
 		}
+		VG_Repository::set_video_url($post_id, isset($data['vg_video_url']) ? $data['vg_video_url'] : '');
+		VG_Repository::set_info($post_id, isset($data['vg_info']) ? $data['vg_info'] : '');
+		VG_Repository::set_in_gallery($post_id, !empty($data['vg_in_gallery']));
+		VG_Repository::set_links($post_id, isset($data['vg_links']) && is_array($data['vg_links']) ? $data['vg_links'] : array());
+
 
 		$fresh = get_post($post_id);
 		if (!$fresh instanceof WP_Post) {
@@ -433,6 +435,8 @@ class VG_Editor {
 			'preview'      => self::preview_url($fresh),
 			'durationHint' => self::duration_hint($url, VG_Repository::format_duration(VG_Repository::get_duration($fresh->ID))),
 			'thumbnailId'  => $thumb_id,
+			// Kontainer-iframe lagres som ren lenke. Feltet får den lagrede verdien.
+			'videoUrl'     => $url,
 		);
 		if ($thumb_id !== $thumb_posted) {
 			// YouTube/Vimeo fylte inn bildet. JS setter det med Vgui.mediaField.set().

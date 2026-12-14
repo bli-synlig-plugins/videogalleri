@@ -80,7 +80,12 @@
 			Vgui.combobox.set(combo, '', '');
 
 			if (linked(parts[0], parts[1])) {
-				announce(status, '«' + label + '» er allerede koblet.');
+				var note = '«' + label + '» er allerede koblet.';
+				if (Vgui.toast) {
+					Vgui.toast(note);
+				} else {
+					announce(status, note);
+				}
 				return;
 			}
 			var row = Vgui.repeater.add(repeater, { type: parts[0], id: parts[1] });
@@ -140,6 +145,10 @@
 			var status = editor.querySelector('[data-field="post_status"]');
 			if (status && data.status) {
 				status.value = data.status;
+			}
+			var videoUrl = editor.querySelector('[data-field="vg_video_url"]');
+			if (videoUrl && typeof data.videoUrl === 'string') {
+				videoUrl.value = data.videoUrl;
 			}
 			var hint = editor.querySelector('[data-vg-duration-hint]');
 			if (hint) {
