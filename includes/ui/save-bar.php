@@ -1,5 +1,5 @@
 <?php
-/* wpui save-bar@2.2.0 */
+/* wpui save-bar@2.3.0 */
 /**
  * Save bar, toast region and the AJAX save helper.
  *
@@ -116,7 +116,7 @@ function vgui_save_bar( array $args = array() ) {
 }
 
 /**
- * Toast region: one polite (success) and one assertive (error) live region.
+ * Toast region: one polite (success, info) and one assertive (error) live region.
  *
  * Live regions must exist before content is added, so this is printed once per
  * page (vgui_save_bar() does it). Vgui.toast() finds the first region in the document.
@@ -139,6 +139,7 @@ function vgui_toast_region( array $args = array() ) {
 	$html .= '<div class="vgui-toaster__region" data-kind="alert" role="alert" aria-live="assertive" aria-atomic="false"></div>';
 	$html .= '<template class="vgui-toaster__icons">';
 	$html .= '<span data-icon="success">' . vgui_icon( 'circle-check', array( 'size' => 18 ) ) . '</span>';
+	$html .= '<span data-icon="info">' . vgui_icon( 'info', array( 'size' => 18 ) ) . '</span>';
 	$html .= '<span data-icon="error">' . vgui_icon( 'circle-alert', array( 'size' => 18 ) ) . '</span>';
 	$html .= '<span data-icon="close">' . vgui_icon( 'x', array( 'size' => 16 ) ) . '</span>';
 	$html .= '</template>';

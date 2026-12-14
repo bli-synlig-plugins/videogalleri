@@ -82,7 +82,7 @@
 			if (linked(parts[0], parts[1])) {
 				var note = '«' + label + '» er allerede koblet.';
 				if (Vgui.toast) {
-					Vgui.toast(note);
+					Vgui.toast(note, { type: 'info' });
 				} else {
 					announce(status, note);
 				}

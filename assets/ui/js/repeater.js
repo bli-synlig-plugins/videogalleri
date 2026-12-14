@@ -1,4 +1,4 @@
-/* wpui repeater@2.2.0 */
+/* wpui repeater@2.3.0 */
 /* Repeater: add from <template>, move up/down, delete through Dialog. Open/close is accordion.js. */
 (function () {
 	'use strict';

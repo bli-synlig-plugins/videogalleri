@@ -1,5 +1,5 @@
 <?php
-/* wpui combobox@1.2.0 */
+/* wpui combobox@1.2.1 */
 /**
  * Combobox.
  *

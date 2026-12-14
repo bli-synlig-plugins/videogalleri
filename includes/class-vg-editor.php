@@ -183,6 +183,7 @@ class VG_Editor {
 				'label'       => 'Vis i videogalleri',
 				'description' => 'Videoen vises i UX-elementet Videogalleri og i «Se flere videoer». Slå av for å bare bruke den på egen side eller i en spiller.',
 				'orientation' => 'horizontal',
+				'align'       => 'end',
 			),
 			vgui_switch(array(
 				'name'       => 'vg_in_gallery',
@@ -258,6 +259,7 @@ class VG_Editor {
 				'label'       => 'Vis knapp',
 				'description' => 'Knappen lenker til det koblede innholdet fra videosiden.',
 				'orientation' => 'horizontal',
+				'align'       => 'end',
 			),
 			vgui_switch(array(
 				'name'       => $name . '[show_button]',

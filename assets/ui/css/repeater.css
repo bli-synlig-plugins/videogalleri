@@ -1,4 +1,4 @@
-/* wpui repeater@2.2.0 */
+/* wpui repeater@2.3.0 */
 /*
  * Repeater. Rows are Accordion items (accordion.css styles trigger, chevron and panel);
  * this file adds the head row with the actions beside the trigger.
@@ -95,11 +95,31 @@
 	color: var(--vgui-destructive);
 }
 
+/* An open row keeps a white head. The content gets the page background and a line under the head,
+ * instead of the accent that Accordion gives the whole open item. */
+.vgui-admin .vgui-repeater .vgui-repeater-row.vgui-accordion__item:has(> * > .vgui-accordion__heading > .vgui-accordion__trigger[aria-expanded="true"]) {
+	background: var(--vgui-card);
+}
+
 .vgui-admin .vgui-repeater .vgui-repeater-row__panel {
 	display: flex;
 	flex-direction: column;
 	gap: var(--vgui-space-4);
-	padding: var(--vgui-space-1) var(--vgui-space-4) var(--vgui-space-4);
+	padding: var(--vgui-space-4);
+	border-top: 1px solid var(--vgui-border);
+	background: var(--vgui-background);
+	/* muted-foreground is 4.44:1 on the gray background. Descriptions in the panel use the darker one. */
+	--vgui-muted-foreground: var(--vgui-subtle-foreground);
+}
+
+/* A settings row (horizontal Field) first in the panel starts at the panel padding. */
+.vgui-admin .vgui-repeater .vgui-repeater-row__panel > .vgui-field[data-orientation="horizontal"]:first-child {
+	padding-top: 0;
+}
+
+.vgui-admin .vgui-repeater .vgui-repeater-row:last-child .vgui-repeater-row__panel {
+	border-bottom-right-radius: calc(var(--vgui-radius-card) - 1px);
+	border-bottom-left-radius: calc(var(--vgui-radius-card) - 1px);
 }
 
 .vgui-admin .vgui-repeater .vgui-repeater-row__panel[hidden] {

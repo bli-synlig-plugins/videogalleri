@@ -1,5 +1,5 @@
 {
-  "registry": "https://ui.kodekassa.no/r/v1.2.0/{name}.json",
+  "registry": "https://ui.kodekassa.no/r/v1.2.1/{name}.json",
   "prefix": "vgui",
   "textdomain": "videogalleri",
   "components": {
@@ -119,22 +119,22 @@
       }
     },
     "save-bar": {
-      "version": "2.2.0",
+      "version": "2.3.0",
       "files": {
         "includes/ui/save-bar.php": {
           "source": "blocks/save-bar/save-bar.php",
-          "upstream": "8cab1656503f953bdf7415cff66e577380fe0e2fa1db479e83c7671b685971c0",
-          "written": "684224cc566a8ca394dc5fef01a1268754394f748d6c7e6e79abb1d1bf675abf"
+          "upstream": "d4127188686f6fa73a2718af78606ed114830f88e9d11fc5b6771b005db30a8a",
+          "written": "f870f1e586fab0faa890cba5b9ca748ed7f8355c451b41c89660380b5a1405a6"
         },
         "assets/ui/css/save-bar.css": {
           "source": "blocks/save-bar/save-bar.css",
-          "upstream": "ead80a673b71df28f86659f4780dc410a16e56a12dd4081d8e96d7e28cbfa64f",
-          "written": "b889155f58e57a110d4644131b34dc477f48d938d96339806227a84282f11c27"
+          "upstream": "446cb4b5c9947d46d9573f151c9fd2416d298831b89b248e8151f9db983cbf3c",
+          "written": "c7e49c946896cb36e096eefb48073db7ee4afc20f6ec39b949ad02177868333a"
         },
         "assets/ui/js/save-bar.js": {
           "source": "blocks/save-bar/save-bar.js",
-          "upstream": "55cb5d4bc3534c28a66203249d0ebb1756385562c8aa7488664153cdf7bb74aa",
-          "written": "4443a9f8641488fd4813567a1daf62ccf202eeacf0f1d21ffcf564ac2bda006e"
+          "upstream": "0866e43a573b0dbe790e1f4fecaf2ecd04569a31ec2c17a54a9122b6eea28818",
+          "written": "e4dfce6cd3eeaa349b6cfb634b3389505c365bb9d2921dc4645bf08ea34c4508"
         }
       }
     },
@@ -199,17 +199,17 @@
       }
     },
     "field": {
-      "version": "1.2.0",
+      "version": "1.3.0",
       "files": {
         "includes/ui/field.php": {
           "source": "components/field/field.php",
-          "upstream": "db5855a76f790ec59e49534a3fbd81120a851da217d7ab6ca158319e7bbdfd78",
-          "written": "0c9aa2ceba7b8bbadc2111a28e5a7c4bcb61dceabe1843300c0763abe9770fd4"
+          "upstream": "39e64d9f2bb5aa0fec0b3a39c78563bf2cab2012b304e1ebbe8acdc57e5643a8",
+          "written": "615db4443f0b97115ff0111f04bddcef2e04cbe7f8c1d903b6be7ead2b6dce8d"
         },
         "assets/ui/css/field.css": {
           "source": "components/field/field.css",
-          "upstream": "319edfe06f519e08fe679647ce030fedee856f2dcb1aef80efd01a94e61666bc",
-          "written": "dcf8b6a7aac1f57622195f5ea1896785ba1f9c17216f0dd1c24e8567200b40de"
+          "upstream": "0aa2d68f514d930f583946f980bbcf6a9c0aac7ed78ed51ae3a7de8d5a058a9a",
+          "written": "b8c3da10a01d5d827f18d6ba376040a43e2bfd000378ce48af14f06826de167c"
         }
       }
     },
@@ -284,22 +284,22 @@
       }
     },
     "cpt-editor": {
-      "version": "3.0.0",
+      "version": "3.1.0",
       "files": {
         "includes/ui/cpt-editor.php": {
           "source": "blocks/cpt-editor/cpt-editor.php",
-          "upstream": "57c2de9511094ea7b73a5dabaf612c2decb96626fb82b5b3e5ee96387b2bda54",
-          "written": "d39b77a2d7b1bbda79dee08a32a1c6fa84d2217345d1b5fcc2fecb47a4d1f8d8"
+          "upstream": "e0f1618161fbe59377cbb9115d2da2ca5b6006e2fbc46734e532232a4c163844",
+          "written": "e2513d5ad78f2a9f701748f8f0a5f506fcbb58215d067afb71a348d188be8ded"
         },
         "assets/ui/css/cpt-editor.css": {
           "source": "blocks/cpt-editor/cpt-editor.css",
-          "upstream": "3b9fa83a786d6775841914d43e03d21f3a661ab0080a5b61267ecaca0fa02dc7",
-          "written": "fa4837001a3438679581d67bcbc2afb483bbf6634cf4a27e5de950282fc05f6e"
+          "upstream": "b23dce0d44570db714e2b1d91850fd5f219438402142497047336e568718c3c6",
+          "written": "ee33ee3405c5f9172057848c15923113d2217258e7dc41fd846f26b42c9bcd18"
         },
         "assets/ui/js/cpt-editor.js": {
           "source": "blocks/cpt-editor/cpt-editor.js",
           "upstream": "290c377b673162f96f6007c6548b42d952427de2b53da7f82afa7e422a4ff630",
-          "written": "301ec06604ce19b345dfafe46eb4f67a5e3d9a32e5111ef6d6adcd1a2b025289"
+          "written": "6cfe778b1b77778af5619a027dac3c04a1b90440c1da8afdbd6b0022ad31458f"
         }
       }
     },
@@ -379,22 +379,22 @@
       }
     },
     "repeater": {
-      "version": "2.2.0",
+      "version": "2.3.0",
       "files": {
         "includes/ui/repeater.php": {
           "source": "blocks/repeater/repeater.php",
           "upstream": "5dd1bf4f47c83d5791cfcf308dd1ce7164a29722c471698b79fe47e151bc10a8",
-          "written": "fbd48739880d9cd96a636cbeac96c4ccb0fce169bbba16a1eec02447e0dde2c6"
+          "written": "c4ab174710bce1609575cf075982113efd19c5611bccb6d5ca342f9cc24b9a19"
         },
         "assets/ui/css/repeater.css": {
           "source": "blocks/repeater/repeater.css",
-          "upstream": "12d787f0d6c6a16557719cd12393787fe34793f76794dac8cde709914c935e0c",
-          "written": "ec59a537f394b8c4c5ad3ff3cca6984982b97bdc62e56684e989f35d13151b94"
+          "upstream": "8ba62f75f297737eb11d9c372e56c55230c1f63f9405ef85e70c3a2b409434b6",
+          "written": "8101161b69618a78901fca7b10df838b5685e2ec79b984eaf863a85ad8d40f35"
         },
         "assets/ui/js/repeater.js": {
           "source": "blocks/repeater/repeater.js",
           "upstream": "fb210952013b7cdae6dd16c7e24b05b634e44477b36a6ea490f76668e50055e5",
-          "written": "74ec083861f3d8ab0fa56541a1e338670b8f5429e2368ef7c89fc134ab8fdf4a"
+          "written": "743750f56b83269791b4b7ab7638fae28c84e0080e796a55bfec146e87484c0f"
         }
       }
     },
@@ -489,22 +489,22 @@
       }
     },
     "combobox": {
-      "version": "1.2.0",
+      "version": "1.2.1",
       "files": {
         "includes/ui/combobox.php": {
           "source": "components/combobox/combobox.php",
           "upstream": "469eac8b3756460629a2c4568aecf9cf4e6d1d6a89e6d21ea2bba9eb7f47b0b5",
-          "written": "956c43cc081c7a58b925b60acecedcc4062362d03fe38c7a7996b09199d6487f"
+          "written": "44c7cc97b22a18029f6139e097dc390b5872aa365ebab060800a4e8d11ff5945"
         },
         "assets/ui/css/combobox.css": {
           "source": "components/combobox/combobox.css",
-          "upstream": "6e56849118d6a275d76a740886ccfe00ea74269ec9d7a3444cac5888fce06f63",
-          "written": "3b97f72adb3e5cfa2cdbce82cb3cc7bfe01da19b389e74aeafa1a4a2e875ccd9"
+          "upstream": "dd496b8e64cd2a7eda13defc8a6a318ea4576d7e4bb513dffe133c5fa7671a52",
+          "written": "a86a1cc36a4f2d8118d19ed0bb36a0e820eaa7fa012d737b624868aca5e1db89"
         },
         "assets/ui/js/combobox.js": {
           "source": "components/combobox/combobox.js",
-          "upstream": "ee659d32b226e8a0dcf9556244adb6c3183ecbeeb89fcc5a201aa4b57b7be7c5",
-          "written": "14ba4a932d27ac2c962c341e51da5a235d6144e11ae3bd0f12c6b5ff2b40cdfc"
+          "upstream": "70d9bf8728e3bb1bc6964fc661e9accfe0fa6e421b86ddafe7bd03fa6f0392c2",
+          "written": "0d68f12dc5f5835192eb81a39a9a2f19d4da306d2b5b850c5c37ea8328f2d88c"
         }
       }
     }

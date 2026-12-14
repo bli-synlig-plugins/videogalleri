@@ -1,4 +1,4 @@
-/* wpui combobox@1.2.0 */
+/* wpui combobox@1.2.1 */
 (function () {
 	'use strict';
 
@@ -117,8 +117,33 @@
 			}
 		}
 
+		// Opens upward when there is not room below: the window edge, or a visible save bar.
+		function place() {
+			root.removeAttribute('data-side');
+			var box = input.getBoundingClientRect();
+			var limit = window.innerHeight;
+			var bar = document.querySelector('.vgui-save-bar:not([data-state="hidden"])');
+			if (bar) {
+				var top = bar.getBoundingClientRect().top;
+				if (top > box.bottom) {
+					limit = Math.min(limit, top);
+				}
+			}
+			var need = Math.min(list.scrollHeight, 264) + 8;
+			var below = limit - box.bottom;
+			var above = box.top - (document.getElementById('wpadminbar') ? 46 : 0);
+			if (below < need && above > below) {
+				root.setAttribute('data-side', 'top');
+				root.style.setProperty('--vgui-combo-up', (root.getBoundingClientRect().bottom - box.top + 4) + 'px');
+			}
+		}
+
 		function open(announce) {
+			var wasHidden = list.hasAttribute('hidden');
 			list.removeAttribute('hidden');
+			if (wasHidden) {
+				place();
+			}
 			input.setAttribute('aria-expanded', 'true');
 			if (announce) {
 				var count = visible().length;
