@@ -581,8 +581,26 @@ class VG_Repository {
 		require_once ABSPATH . 'wp-admin/includes/media.php';
 		require_once ABSPATH . 'wp-admin/includes/image.php';
 
-		$attachment_id = media_sideload_image(esc_url_raw($image_url), $post_id, null, 'id');
+		$image_url = esc_url_raw($image_url);
+
+		// Samme miniatyr er allerede lastet ned: bruk vedlegget på nytt i stedet for å lage en kopi.
+		$existing = get_posts(array(
+			'post_type'      => 'attachment',
+			'post_status'    => 'inherit',
+			'posts_per_page' => 1,
+			'fields'         => 'ids',
+			'no_found_rows'  => true,
+			'meta_key'       => '_vg_source_url',
+			'meta_value'     => $image_url,
+		));
+		if (!empty($existing)) {
+			set_post_thumbnail($post_id, (int) $existing[0]);
+			return;
+		}
+
+		$attachment_id = media_sideload_image($image_url, $post_id, null, 'id');
 		if (!is_wp_error($attachment_id)) {
+			update_post_meta((int) $attachment_id, '_vg_source_url', $image_url);
 			set_post_thumbnail($post_id, (int) $attachment_id);
 		}
 	}

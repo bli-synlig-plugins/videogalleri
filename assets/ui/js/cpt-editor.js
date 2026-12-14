@@ -1,4 +1,4 @@
-/* wpui cpt-editor@3.0.0 */
+/* wpui cpt-editor@3.1.0 */
 /* post.php takeover: WP's own leave warning and autosave off, form#post submits go to the save bar. */
 (function () {
 	'use strict';

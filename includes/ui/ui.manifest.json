@@ -27,7 +27,8 @@
     "input-group",
     "item",
     "empty",
-    "spinner"
+    "spinner",
+    "combobox"
   ],
   "css": [
     "tokens.css",
@@ -58,7 +59,8 @@
     "input-group.css",
     "item.css",
     "empty.css",
-    "spinner.css"
+    "spinner.css",
+    "combobox.css"
   ],
   "js": [
     "core.js",
@@ -71,6 +73,7 @@
     "media-field.js",
     "accordion.js",
     "dialog.js",
-    "repeater.js"
+    "repeater.js",
+    "combobox.js"
   ]
 }

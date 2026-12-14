@@ -1,0 +1,107 @@
+/* wpui combobox@1.2.1 */
+.vgui-admin .vgui-combo {
+	position: relative;
+	display: flex;
+	flex-direction: column;
+	gap: 6px;
+	width: 100%;
+	min-width: 0;
+}
+
+/* Floats below the input, so opening it does not push the content underneath. */
+.vgui-admin .vgui-combo__list {
+	position: absolute;
+	top: calc(100% + 4px);
+	right: 0;
+	left: 0;
+	/* Above the save bar, which is fixed at the bottom of the screen. */
+	z-index: calc(var(--vgui-z-save, 100000) + 1);
+	display: flex;
+	flex-direction: column;
+	gap: 2px;
+	max-height: 264px;
+	overflow-y: auto;
+	margin: 0;
+	padding: 4px;
+	border: 1px solid var(--vgui-border);
+	border-radius: var(--vgui-radius-control);
+	background: var(--vgui-card);
+	box-shadow: var(--vgui-shadow-pop);
+	list-style: none;
+}
+
+/* display: flex above would otherwise beat the hidden attribute, and the list never closes. */
+.vgui-admin .vgui-combo__list[hidden] {
+	display: none;
+}
+
+.vgui-admin .vgui-combo__option {
+	margin: 0;
+	padding: 8px 10px;
+	border-radius: 6px;
+	color: var(--vgui-foreground);
+	font-size: 13px;
+	line-height: 20px;
+	cursor: pointer;
+}
+
+.vgui-admin .vgui-combo__option[data-active="true"],
+.vgui-admin .vgui-combo__option[aria-selected="true"] {
+	background: var(--vgui-accent);
+}
+
+/* Server results with a second line. */
+.vgui-admin .vgui-combo__option:has(.vgui-combo__description) {
+	display: flex;
+	flex-direction: column;
+}
+
+.vgui-admin .vgui-combo__description {
+	color: var(--vgui-muted-foreground);
+	font-size: 12px;
+	line-height: 16px;
+}
+
+.vgui-admin .vgui-combo__empty {
+	margin: 0;
+	padding: 8px 10px;
+	color: var(--vgui-muted-foreground);
+	font-size: 13px;
+	line-height: 20px;
+}
+
+/* Opens upward when there is no room below (set by JS). */
+.vgui-admin .vgui-combo[data-side="top"] .vgui-combo__list {
+	top: auto;
+	bottom: var(--vgui-combo-up, calc(100% + 4px));
+}
+
+/* Motion: the list drops down from the input. */
+.vgui-admin .vgui-combo__list {
+	transition:
+		opacity var(--vgui-duration-fast, 120ms) ease,
+		transform var(--vgui-duration-fast, 120ms) var(--vgui-ease-out, cubic-bezier(0.22, 1, 0.36, 1)),
+		display var(--vgui-duration-fast, 120ms) allow-discrete;
+}
+
+.vgui-admin .vgui-combo__list[hidden] {
+	opacity: 0;
+	transform: translateY(-4px);
+}
+
+@starting-style {
+	.vgui-admin .vgui-combo__list:not([hidden]) {
+		opacity: 0;
+		transform: translateY(-4px);
+	}
+}
+
+.vgui-admin .vgui-combo[data-side="top"] .vgui-combo__list[hidden] {
+	transform: translateY(4px);
+}
+
+@starting-style {
+	.vgui-admin .vgui-combo[data-side="top"] .vgui-combo__list:not([hidden]) {
+		transform: translateY(4px);
+	}
+}

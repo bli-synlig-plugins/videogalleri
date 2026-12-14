@@ -1,5 +1,5 @@
 <?php
-/* wpui media-field@2.0.0 */
+/* wpui media-field@2.1.0 */
 /**
  * Media Field.
  *

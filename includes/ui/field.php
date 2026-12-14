@@ -1,5 +1,5 @@
 <?php
-/* wpui field@1.2.0 */
+/* wpui field@1.3.0 */
 /**
  * Field: label, control, description, error.
  *
@@ -103,6 +103,7 @@ function vgui_field_bind_control( $html, $id, $describedby, $invalid, $required 
  *     @type string $description  Help text.
  *     @type string $error        Error text. Sets aria-invalid.
  *     @type string $orientation  vertical|horizontal.
+ *     @type string $align        start|end. With horizontal, end puts the control at the end of the row (a Switch).
  *     @type bool   $required     Required marker.
  *     @type string $id           Control id, used when the control has none.
  *     @type mixed  $counter      Character count, or null to hide.
@@ -121,6 +122,7 @@ function vgui_field( array $args = array(), $children = '' ) {
 			'description' => '',
 			'error'       => '',
 			'orientation' => 'vertical',
+			'align'       => 'start',
 			'required'    => false,
 			'id'          => '',
 			'counter'     => null,
@@ -131,17 +133,18 @@ function vgui_field( array $args = array(), $children = '' ) {
 	);
 
 	$a['orientation'] = vgui_enum( $a['orientation'], array( 'vertical', 'horizontal' ), 'vertical' );
-	$html = vgui_render_children( $children );
+	$a['align']       = vgui_enum( $a['align'], array( 'start', 'end' ), 'start' );
+	$html             = vgui_render_children( $children );
 
-	$control_id = '';
+	$control_id    = '';
 	$has_labelable = false;
-	$found = vgui_field_find_control( $html );
+	$found         = vgui_field_find_control( $html );
 	if ( null !== $found ) {
-		$control_id = $found['id'];
+		$control_id    = $found['id'];
 		$has_labelable = true;
 	} elseif ( preg_match( '/<button\b[^>]*\bid="([^"]+)"/i', $html, $button ) ) {
 		// A button with its own id can be labelled, but it is never rewritten.
-		$control_id = $button[1];
+		$control_id    = $button[1];
 		$has_labelable = true;
 	}
 	if ( '' === $control_id ) {
@@ -149,14 +152,14 @@ function vgui_field( array $args = array(), $children = '' ) {
 	}
 
 	$described = array();
-	$desc_id = '';
-	$error_id = '';
+	$desc_id   = '';
+	$error_id  = '';
 	if ( '' !== (string) $a['description'] ) {
-		$desc_id = $control_id . '-description';
+		$desc_id     = $control_id . '-description';
 		$described[] = $desc_id;
 	}
 	if ( '' !== (string) $a['error'] ) {
-		$error_id = $control_id . '-error';
+		$error_id    = $control_id . '-error';
 		$described[] = $error_id;
 	}
 
@@ -221,6 +224,9 @@ function vgui_field( array $args = array(), $children = '' ) {
 		'class'            => vgui_classes( 'vgui-field', $a['class'] ),
 		'data-orientation' => $a['orientation'],
 	);
+	if ( 'horizontal' === $a['orientation'] && 'end' === $a['align'] ) {
+		$attrs['data-align'] = 'end';
+	}
 	if ( is_array( $a['attrs'] ) ) {
 		$attrs = array_merge( $attrs, $a['attrs'] );
 	}

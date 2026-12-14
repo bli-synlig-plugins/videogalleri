@@ -1,4 +1,4 @@
-/* wpui repeater@2.1.0 */
+/* wpui repeater@2.3.0 */
 /*
  * Repeater. Rows are Accordion items (accordion.css styles trigger, chevron and panel);
  * this file adds the head row with the actions beside the trigger.
@@ -95,11 +95,31 @@
 	color: var(--vgui-destructive);
 }
 
+/* An open row keeps a white head. The content gets the page background and a line under the head,
+ * instead of the accent that Accordion gives the whole open item. */
+.vgui-admin .vgui-repeater .vgui-repeater-row.vgui-accordion__item:has(> * > .vgui-accordion__heading > .vgui-accordion__trigger[aria-expanded="true"]) {
+	background: var(--vgui-card);
+}
+
 .vgui-admin .vgui-repeater .vgui-repeater-row__panel {
 	display: flex;
 	flex-direction: column;
 	gap: var(--vgui-space-4);
-	padding: var(--vgui-space-1) var(--vgui-space-4) var(--vgui-space-4);
+	padding: var(--vgui-space-4);
+	border-top: 1px solid var(--vgui-border);
+	background: var(--vgui-background);
+	/* muted-foreground is 4.44:1 on the gray background. Descriptions in the panel use the darker one. */
+	--vgui-muted-foreground: var(--vgui-subtle-foreground);
+}
+
+/* A settings row (horizontal Field) first in the panel starts at the panel padding. */
+.vgui-admin .vgui-repeater .vgui-repeater-row__panel > .vgui-field[data-orientation="horizontal"]:first-child {
+	padding-top: 0;
+}
+
+.vgui-admin .vgui-repeater .vgui-repeater-row:last-child .vgui-repeater-row__panel {
+	border-bottom-right-radius: calc(var(--vgui-radius-card) - 1px);
+	border-bottom-left-radius: calc(var(--vgui-radius-card) - 1px);
 }
 
 .vgui-admin .vgui-repeater .vgui-repeater-row__panel[hidden] {
@@ -111,15 +131,45 @@
 	justify-content: flex-start;
 }
 
+/* Narrow screens: the title gets up to two lines, and an arrow that cannot be used
+ * (up on the first row, down on the last) gives its room to the title. */
 @media (max-width: 782px) {
 	.vgui-admin .vgui-repeater .vgui-repeater-row__head {
-		flex-wrap: wrap;
-		padding: 0 var(--vgui-space-2) var(--vgui-space-1) 0;
+		gap: 0;
+		padding-right: var(--vgui-space-1);
 	}
 
-	.vgui-admin .vgui-repeater .vgui-repeater-row__heading {
-		flex-basis: calc(100% - 140px);
+	.vgui-admin .vgui-repeater .vgui-repeater-row__trigger {
+		gap: 6px;
+		padding-left: var(--vgui-space-3);
+		padding-right: var(--vgui-space-1);
 	}
+
+	.vgui-admin .vgui-repeater .vgui-repeater-row__num {
+		min-width: 0;
+	}
+
+	.vgui-admin .vgui-repeater .vgui-repeater-row__title {
+		display: -webkit-box;
+		white-space: normal;
+		-webkit-box-orient: vertical;
+		-webkit-line-clamp: 2;
+		line-clamp: 2;
+		overflow-wrap: anywhere;
+	}
+
+	.vgui-admin .vgui-repeater .vgui-repeater-row__actions {
+		gap: 0;
+	}
+
+	.vgui-admin .vgui-repeater .vgui-repeater-row__actions .vgui-btn:disabled {
+		display: none;
+	}
+}
+
+/* No add button (add_button => false): rows come from Vgui.repeater.add(). */
+.vgui-admin .vgui-repeater .vgui-repeater__footer[hidden] {
+	display: none;
 }
 
 @media (forced-colors: active) {

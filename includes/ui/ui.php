@@ -31,3 +31,4 @@ require_once __DIR__ . '/input-group.php';
 require_once __DIR__ . '/item.php';
 require_once __DIR__ . '/empty.php';
 require_once __DIR__ . '/spinner.php';
+require_once __DIR__ . '/combobox.php';

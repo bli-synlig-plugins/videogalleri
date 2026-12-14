@@ -1,4 +1,4 @@
-/* wpui field@1.2.0 */
+/* wpui field@1.3.0 */
 .vgui-admin .vgui-field {
 	margin: 0;
 	min-width: 0;
@@ -32,7 +32,19 @@
 	align-items: flex-start;
 }
 
+/* A line between fields when one of them is horizontal (a settings row). Two vertical fields
+ * in a row are a form and keep only the space between them. */
 .vgui-admin .vgui-field[data-orientation="horizontal"] + .vgui-field[data-orientation="horizontal"] {
+	border-top: 1px solid var(--vgui-border);
+}
+
+.vgui-admin .vgui-field[data-orientation="horizontal"] + .vgui-field[data-orientation="vertical"] {
+	padding-top: 12px;
+	border-top: 1px solid var(--vgui-border);
+}
+
+.vgui-admin .vgui-field[data-orientation="vertical"] + .vgui-field[data-orientation="horizontal"] {
+	margin-top: 12px;
 	border-top: 1px solid var(--vgui-border);
 }
 
@@ -60,6 +72,14 @@
 	flex: 0 0 280px;
 	width: 280px;
 	max-width: 50%;
+}
+
+/* align => end: the control takes only its own width and sits at the end of the row (a Switch). */
+.vgui-admin .vgui-field[data-orientation="horizontal"][data-align="end"] .vgui-field__control {
+	flex: 0 0 auto;
+	width: auto;
+	max-width: 50%;
+	align-items: flex-end;
 }
 
 .vgui-admin .vgui-field[data-orientation="vertical"] .vgui-field__control {

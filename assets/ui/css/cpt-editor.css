@@ -1,4 +1,4 @@
-/* wpui cpt-editor@3.0.0 */
+/* wpui cpt-editor@3.1.0 */
 /* CPT editor: title card, main column and a 280px sticky sidebar from 960px. */
 
 .vgui-admin .vgui-cpt-layout {
@@ -120,18 +120,27 @@
 	font-weight: 600;
 }
 
+/* Preview and Update share the full width, Move to trash sits under them on the left. */
 .vgui-admin .vgui-publish-box .vgui-publish-box__footer {
-	align-items: center;
-	justify-content: space-between;
+	flex-direction: column;
+	align-items: stretch;
+	gap: var(--vgui-space-3);
 	padding-top: var(--vgui-space-3);
 	border-top: 1px solid var(--vgui-border);
 }
 
 .vgui-admin .vgui-publish-box .vgui-publish-box__actions {
 	display: flex;
-	flex-wrap: wrap;
 	gap: 8px;
-	margin-left: auto;
+}
+
+.vgui-admin .vgui-publish-box .vgui-publish-box__actions .vgui-btn {
+	flex: 1 1 0;
+	min-width: 0;
+}
+
+.vgui-admin .vgui-publish-box .vgui-publish-box__trash {
+	align-self: flex-start;
 }
 
 .vgui-admin .vgui-publish-box .vgui-publish-box__trash {

@@ -1,5 +1,5 @@
 <?php
-/* wpui dialog@1.3.0 */
+/* wpui dialog@1.4.0 */
 /**
  * Dialog.
  *
@@ -89,7 +89,9 @@ function vgui_dialog( array $args = array() ) {
 		$dialog = array_merge( $dialog, $a['attrs'] );
 	}
 	$html .= '<dialog' . vgui_attrs( $dialog ) . '>';
-	$html .= '<form class="vgui-dialog__panel" method="dialog">';
+	// A div, not <form method="dialog">: a form inside another form (form#post on post.php) is
+	// dropped by the HTML parser, and the confirm button would then submit the outer form.
+	$html .= '<div class="vgui-dialog__panel">';
 	if ( ! empty( $a['dismissible'] ) ) {
 		$html .= vgui_button(
 			array(
@@ -117,11 +119,13 @@ function vgui_dialog( array $args = array() ) {
 	$html .= vgui_button(
 		array(
 			'label'   => $confirm,
-			'type'    => 'submit',
 			'variant' => 'destructive' === $a['variant'] ? 'destructive' : 'primary',
-			'attrs'   => array( 'value' => 'confirm' ),
+			'attrs'   => array(
+				'value'                   => 'confirm',
+				'data-vgui-dialog-confirm' => 'true',
+			),
 		)
 	);
-	$html .= '</div></form></dialog></div>';
+	$html .= '</div></div></dialog></div>';
 	return $html;
 }

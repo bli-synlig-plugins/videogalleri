@@ -1,5 +1,5 @@
 <?php
-/* wpui cpt-editor@3.0.0 */
+/* wpui cpt-editor@3.1.0 */
 /**
  * CPT editor layout and publish box.
  *
@@ -303,11 +303,11 @@ function vgui_publish_box( array $args = array(), $children = '' ) {
 		)
 	);
 
-	$footer = '';
+	$footer  = '';
+	$footer .= '<div class="vgui-publish-box__actions" role="group" aria-label="' . esc_attr( (string) $labels['actions'] ) . '">' . $buttons . '</div>';
 	if ( '' !== (string) $a['trash_url'] ) {
 		$footer .= '<a class="vgui-publish-box__trash" href="' . esc_url( (string) $a['trash_url'] ) . '">' . esc_html( (string) $labels['trash'] ) . '</a>';
 	}
-	$footer .= '<div class="vgui-publish-box__actions" role="group" aria-label="' . esc_attr( (string) $labels['actions'] ) . '">' . $buttons . '</div>';
 
 	$html  = '<div class="vgui-card vgui-publish-box">';
 	$html .= '<div class="vgui-card__header"><h2 class="vgui-card__title">' . esc_html( (string) $a['title'] ) . '</h2></div>';

@@ -1,4 +1,4 @@
-/* wpui save-bar@2.1.1 */
+/* wpui save-bar@2.3.0 */
 /* Save bar, toast and dirty tracking. Strings come from data-* set by PHP. */
 (function () {
 	'use strict';
@@ -49,8 +49,8 @@
 	}
 
 	/**
-	 * Vgui.toast( message, { type: 'success'|'error', duration, action: { label, onClick } } )
-	 * Success: polite region, closes after duration (min 5000 ms), pauses on hover and focus.
+	 * Vgui.toast( message, { type: 'success'|'info'|'error', duration, action: { label, onClick } } )
+	 * Success and info: polite region, closes after duration (min 5000 ms), pauses on hover and focus.
 	 * Error: assertive region, stays until closed.
 	 */
 	Vgui.toast = function (message, options) {
@@ -60,6 +60,7 @@
 			return null;
 		}
 		var isError = opts.type === 'error';
+		var type = isError ? 'error' : (opts.type === 'info' ? 'info' : 'success');
 		var region = box.querySelector('.vgui-toaster__region[data-kind="' + (isError ? 'alert' : 'status') + '"]');
 		if (!region) {
 			return null;
@@ -73,13 +74,13 @@
 
 		var toast = document.createElement('div');
 		toast.className = 'vgui-toast';
-		toast.setAttribute('data-type', isError ? 'error' : 'success');
+		toast.setAttribute('data-type', type);
 		toast.setAttribute('data-state', 'open');
 
 		var icon = document.createElement('span');
 		icon.className = 'vgui-toast__icon';
 		icon.setAttribute('aria-hidden', 'true');
-		icon.innerHTML = iconHtml(isError ? 'error' : 'success');
+		icon.innerHTML = iconHtml(type);
 		toast.appendChild(icon);
 
 		var text = document.createElement('p');
