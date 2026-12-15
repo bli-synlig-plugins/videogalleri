@@ -1,47 +1,47 @@
 {
-  "registry": "https://ui.kodekassa.no/r/v1.2.2/{name}.json",
+  "registry": "https://ui.kodekassa.no/r/v1.4.0/{name}.json",
   "prefix": "vgui",
   "textdomain": "videogalleri",
   "components": {
     "core": {
-      "version": "1.4.0",
+      "version": "1.6.0",
       "files": {
-        "includes/ui/core.php": {
+        "src/ui/php/core.php": {
           "source": "core/core.php",
-          "upstream": "93caa82fb762e31f2b80ae53774f2e297eec092f9cc1393fd2c3e678a7b78a5d",
-          "written": "210a9520ccb42edc4d8a9bfc9e2e7d79d2f0602276e373f7a03de4d1545d7e79"
+          "upstream": "dd0f3d37af9d8c87d72a5553f476f5b0191842c0a4690c055458b9931c3cd0e2",
+          "written": "481985564cbb43c9ccf8d36ffd416c9204023e4eca4c9012a396aac039319dc0"
         },
-        "assets/ui/js/core.js": {
+        "src/ui/js/core.js": {
           "source": "core/core.js",
           "upstream": "fff53ad779081acaa732f27cb835c1d7d8f7528778c84ce3618d2c261312c576",
-          "written": "14233101004ee8ae2ce05bb7a8ef03f09f495c143b8db39b7f81e99fdd59807c"
+          "written": "e7b4c313fb896aa970823efd863e08c464aa7750770687af6c0fd06bb16ed9cb"
         },
-        "assets/ui/css/tokens.css": {
+        "src/ui/css/tokens.css": {
           "source": "core/tokens.css",
           "upstream": "c144143a0ca08808492cb97fa6074f3877a50f60cba4cfa673049d826d52cd4a",
-          "written": "7f988189dac210251f515a9b35a176c79dd604c945a4c72bfc25c9bad781468f"
+          "written": "b45381faf680de635e36894ea2107f6ac959efd090e688e8115dd53167ae6064"
         },
-        "assets/ui/css/base.css": {
+        "src/ui/css/base.css": {
           "source": "core/base.css",
           "upstream": "ccf2d8262a4c76531a6eb316dc6b9f052988f87e6cfb4ae1d02ccf64ef518dfb",
-          "written": "04753a85079dbb80b7f98e7061ef11b26d1ff0f4269628ef3ac32854733743b7"
+          "written": "7bf7795bf82d581c1afb3ccf456f3fe73059de821309f5338786f70629fb9efa"
         }
       }
     },
     "icon": {
-      "version": "1.3.0",
+      "version": "1.4.0",
       "files": {
-        "includes/ui/icon.php": {
+        "src/ui/php/icon.php": {
           "source": "components/icon/icon.php",
-          "upstream": "6a9774713db5befdf909111f775ed080aa196030f4f0610669ca90aa565a6f76",
-          "written": "8669d857a63e365f044a8ebf1daeaed80ea677ba93a8a814d89dc6e43f54d6aa"
+          "upstream": "7b7c3f5eb3621b7e38077e2bb83f5edfc78298071d5c8e5afe0c3d7aa1cc2c2b",
+          "written": "9a9613ef3b1f979d3229f6530a080ce19267fada5a9e9d3c6612a46d9f8422fd"
         },
-        "assets/ui/css/icon.css": {
+        "src/ui/css/icon.css": {
           "source": "components/icon/icon.css",
           "upstream": "cc65f227521ef0de44980ac81b1d44a4a97275695cd1fd33c82968afc9c6f259",
-          "written": "e62b4c727cb8538ffc44046de5ac7bd4b760a293e3a0b06bd95929ef0bf07f60"
+          "written": "63cfe68ae332b95d7d07ae689bc52f732b40814a2932866924ed840faeec021e"
         },
-        "includes/ui/LICENSE-lucide": {
+        "src/ui/php/LICENSE-lucide": {
           "source": "components/icon/LICENSE",
           "upstream": "430de6baaf74fed2116e185fe74ddffeed72457a2093e37cea6dc232724cf308",
           "written": "430de6baaf74fed2116e185fe74ddffeed72457a2093e37cea6dc232724cf308"
@@ -51,12 +51,12 @@
     "badge": {
       "version": "1.0.0",
       "files": {
-        "includes/ui/badge.php": {
+        "src/ui/php/badge.php": {
           "source": "components/badge/badge.php",
           "upstream": "31a4f9349a07cdf8ab7d2e311c24e24bcbf95be4c01d3bba5a7420df9451780e",
           "written": "633e7e35cb9da318bf4c2e211bc0e36b80ac34abf178c9cfa11bd5ff76d328ff"
         },
-        "assets/ui/css/badge.css": {
+        "src/ui/css/badge.css": {
           "source": "components/badge/badge.css",
           "upstream": "ffdf1ecc032ba505b7318c35da9ac71da674b070ea67bdb017d40c0cc8251568",
           "written": "c1b424f3c7819f3837bfa0ed32e8cbebc7cc986b318dbb65a64b50848132c24f"
@@ -66,12 +66,12 @@
     "typography": {
       "version": "1.0.0",
       "files": {
-        "includes/ui/typography.php": {
+        "src/ui/php/typography.php": {
           "source": "components/typography/typography.php",
           "upstream": "489e8cde70ae6a2c03576f12e1dcfae8feac7084217fd883be543cd578bde2f1",
           "written": "aab983c9a28a4d2d58f9c47e96103443ae68dfdd015108877db5f9becb560b1b"
         },
-        "assets/ui/css/typography.css": {
+        "src/ui/css/typography.css": {
           "source": "components/typography/typography.css",
           "upstream": "4d2bb9d1600730c540909dc647589fe9455c59513b930492435883a68adc4367",
           "written": "0f9095a99a3b9974fc4a56e09412122e35ba7543274bc6d85db871a463ad3775"
@@ -81,17 +81,17 @@
     "tabs": {
       "version": "1.2.0",
       "files": {
-        "includes/ui/tabs.php": {
+        "src/ui/php/tabs.php": {
           "source": "components/tabs/tabs.php",
           "upstream": "02ed28b4f00a235aed573f1ba872176df87e0c11655b593f832e3ce0ffea73bc",
           "written": "f723bbedb5458cd64cd2df30358a95ffbd83dafbecf20b524c145b5c0f00ad0b"
         },
-        "assets/ui/css/tabs.css": {
+        "src/ui/css/tabs.css": {
           "source": "components/tabs/tabs.css",
           "upstream": "caffc628a874b8571c4457087ff728f7dae2be6408c53cd4e55531dfa1949692",
           "written": "e6b0901525760d8b982928e89889fb530c66fcda621f4e8fa3b9720e06767fe0"
         },
-        "assets/ui/js/tabs.js": {
+        "src/ui/js/tabs.js": {
           "source": "components/tabs/tabs.js",
           "upstream": "4e7f29fd1a3a74de73a049b479d25c90abf6631835c67f868d6a67bcb4803268",
           "written": "74094ef651b4a21fbfa4343282e59732df1431974a3dfb94e3ba7d8be3883e25"
@@ -101,17 +101,17 @@
     "button": {
       "version": "1.2.0",
       "files": {
-        "includes/ui/button.php": {
+        "src/ui/php/button.php": {
           "source": "components/button/button.php",
           "upstream": "100306bf0ecccc260e06b899c5f33b9d5c7336adc8f1d3b26dff784ad5c38914",
           "written": "f5da9cc78aa47bb26f7b466694eeff3fbdfa72170331f8b34083d8ec758936a7"
         },
-        "assets/ui/css/button.css": {
+        "src/ui/css/button.css": {
           "source": "components/button/button.css",
           "upstream": "42e83bdc6ef5417f459faa1f5b0c41906944f3c04e29b1db95e373aad77f6153",
           "written": "81ae3eaeb199eca718e37c261ea671abbf79f90b7edf393e6793c4fc365662d8"
         },
-        "assets/ui/js/button.js": {
+        "src/ui/js/button.js": {
           "source": "components/button/button.js",
           "upstream": "06e1e0b39745ad6df93a89e9f98d9a04616abb93c852d5cb8d3be043b4c4d1fa",
           "written": "f85aeb8cfc4caa852500656acf30621877403406301cf192fc55ff27410a92f6"
@@ -121,17 +121,17 @@
     "save-bar": {
       "version": "2.3.0",
       "files": {
-        "includes/ui/save-bar.php": {
+        "src/ui/php/save-bar.php": {
           "source": "blocks/save-bar/save-bar.php",
           "upstream": "d4127188686f6fa73a2718af78606ed114830f88e9d11fc5b6771b005db30a8a",
           "written": "f870f1e586fab0faa890cba5b9ca748ed7f8355c451b41c89660380b5a1405a6"
         },
-        "assets/ui/css/save-bar.css": {
+        "src/ui/css/save-bar.css": {
           "source": "blocks/save-bar/save-bar.css",
           "upstream": "446cb4b5c9947d46d9573f151c9fd2416d298831b89b248e8151f9db983cbf3c",
           "written": "c7e49c946896cb36e096eefb48073db7ee4afc20f6ec39b949ad02177868333a"
         },
-        "assets/ui/js/save-bar.js": {
+        "src/ui/js/save-bar.js": {
           "source": "blocks/save-bar/save-bar.js",
           "upstream": "0866e43a573b0dbe790e1f4fecaf2ecd04569a31ec2c17a54a9122b6eea28818",
           "written": "e4dfce6cd3eeaa349b6cfb634b3389505c365bb9d2921dc4645bf08ea34c4508"
@@ -141,12 +141,12 @@
     "admin-shell": {
       "version": "1.3.0",
       "files": {
-        "includes/ui/admin-shell.php": {
+        "src/ui/php/admin-shell.php": {
           "source": "blocks/admin-shell/admin-shell.php",
           "upstream": "041410656f4e824f032ead797e5a867d25a35eb8534026ff4e3a156dddf8c2c1",
           "written": "767be4761bb302666bc6d505ba6a4518a76d3a99d1f5ec5b0581432ad6b113fb"
         },
-        "assets/ui/css/admin-shell.css": {
+        "src/ui/css/admin-shell.css": {
           "source": "blocks/admin-shell/admin-shell.css",
           "upstream": "19695bba8040b84d1026f8878e0b9ef009d8309c97752b6da237af0017b62cce",
           "written": "0b7952d579f2ddb0488bb09faa643913f9ebb17c66433f8043a9cffeb79e5b4e"
@@ -156,12 +156,12 @@
     "card": {
       "version": "1.1.0",
       "files": {
-        "includes/ui/card.php": {
+        "src/ui/php/card.php": {
           "source": "components/card/card.php",
           "upstream": "e8dff43f9a4bbf112b3e4d1b0c17e2786a96927142d1bc52bba912241a9bebcd",
           "written": "f723d8cdd9f1d11e234c0b92cd5d6191b4f5a359cccf4e24c0d0cb7c54625918"
         },
-        "assets/ui/css/card.css": {
+        "src/ui/css/card.css": {
           "source": "components/card/card.css",
           "upstream": "84d76b4a03e5c47e6c196dfa4c6d377b2063acbac466771b317c94dd36593e64",
           "written": "b4f3ecb6b62bc376ba7789d368df806c7e12d11d9c5fa013a6935ea01086606c"
@@ -171,12 +171,12 @@
     "label": {
       "version": "1.0.0",
       "files": {
-        "includes/ui/label.php": {
+        "src/ui/php/label.php": {
           "source": "components/label/label.php",
           "upstream": "d62a604db8297273c33a4af52b3d195bfce88a48c854130d15279ef550efc4df",
           "written": "a47bd8fd152f4d8c339ca0647536f38532dfca826c7823f88de3505223052b88"
         },
-        "assets/ui/css/label.css": {
+        "src/ui/css/label.css": {
           "source": "components/label/label.css",
           "upstream": "144cb27d2b17c8a5c7eeab4c64b5b8749908d26aa319feb73034e60c4218815e",
           "written": "7f27869fbf90d8ea5d8d4720e4013513efeb31041eafa8b28d9a02147d999eca"
@@ -186,12 +186,12 @@
     "input": {
       "version": "1.0.0",
       "files": {
-        "includes/ui/input.php": {
+        "src/ui/php/input.php": {
           "source": "components/input/input.php",
           "upstream": "67268b25e10101d9d684b3bf913d82cf48dabe67c9562803931115abc7f38607",
           "written": "a588082ea996361ca231af1395da12c80c91b6c02373030bcad5711c6aa093be"
         },
-        "assets/ui/css/input.css": {
+        "src/ui/css/input.css": {
           "source": "components/input/input.css",
           "upstream": "81205e2c4a5628159f15f1bcc9853aac6a8347526c4eb9334a7c272ce3531aaf",
           "written": "18e99f03617dd6f0bf46fae90beb11e77a609e2f6ede472479fa37652afeb6ca"
@@ -201,12 +201,12 @@
     "field": {
       "version": "1.3.0",
       "files": {
-        "includes/ui/field.php": {
+        "src/ui/php/field.php": {
           "source": "components/field/field.php",
           "upstream": "39e64d9f2bb5aa0fec0b3a39c78563bf2cab2012b304e1ebbe8acdc57e5643a8",
           "written": "615db4443f0b97115ff0111f04bddcef2e04cbe7f8c1d903b6be7ead2b6dce8d"
         },
-        "assets/ui/css/field.css": {
+        "src/ui/css/field.css": {
           "source": "components/field/field.css",
           "upstream": "0aa2d68f514d930f583946f980bbcf6a9c0aac7ed78ed51ae3a7de8d5a058a9a",
           "written": "b8c3da10a01d5d827f18d6ba376040a43e2bfd000378ce48af14f06826de167c"
@@ -216,12 +216,12 @@
     "select": {
       "version": "1.0.0",
       "files": {
-        "includes/ui/select.php": {
+        "src/ui/php/select.php": {
           "source": "components/select/select.php",
           "upstream": "acef11074e20c418f4f5b4fa8d9e715be358f6c1fda7fba9c42e4958a423bd26",
           "written": "4bef53ee9c267f0cf699fc22cde0e275eff337706e98858f228a1304911787a8"
         },
-        "assets/ui/css/select.css": {
+        "src/ui/css/select.css": {
           "source": "components/select/select.css",
           "upstream": "35d45f8bc2f43b48f5e3923d78cd4314e9ab63eb774cf4e971831720e667e3cb",
           "written": "fc55cf2a8918cc958d8210f75f8e30e438fc977371491e05697a9309d677e033"
@@ -231,17 +231,17 @@
     "slider": {
       "version": "1.0.1",
       "files": {
-        "includes/ui/slider.php": {
+        "src/ui/php/slider.php": {
           "source": "components/slider/slider.php",
           "upstream": "785c4e3723aece62ed38fdceb8616cbe51bf2601447557346e4ff49f68bd36a4",
           "written": "2d82e204661415fce83895e05b9f31dacb10f99f111aa358038a80edab623131"
         },
-        "assets/ui/css/slider.css": {
+        "src/ui/css/slider.css": {
           "source": "components/slider/slider.css",
           "upstream": "101548c16941d865559564d5034616c3db67ae43366395d2a483cf311895c7a3",
           "written": "8a231a6ca8425e393db49fc7f55494dba308c6396621d777df5f49ec230ca578"
         },
-        "assets/ui/js/slider.js": {
+        "src/ui/js/slider.js": {
           "source": "components/slider/slider.js",
           "upstream": "9fa86ab97844b71153cfd831de616a0360f3b83be822a06b7140e325e5080ea5",
           "written": "78dcda762f296909872a3b51edb871a592dfef51b78d7cf2becceb9ae2fb397f"
@@ -251,17 +251,17 @@
     "color-input": {
       "version": "3.0.0",
       "files": {
-        "includes/ui/color-input.php": {
+        "src/ui/php/color-input.php": {
           "source": "components/color-input/color-input.php",
           "upstream": "a909c698d665ae2bb421a269215d06a55ef26fbf3c41d5cfebe20d735432f914",
           "written": "c5a5426a631923ccca571e281deee8613b631dbaa2993a8a6977589b2edfe3b6"
         },
-        "assets/ui/css/color-input.css": {
+        "src/ui/css/color-input.css": {
           "source": "components/color-input/color-input.css",
           "upstream": "fecdf2683e7c134e7a0e4393a0f5f11a10329124873de82da1cf186c0833078a",
           "written": "e52a5459d1e8569d2c6f003e0e80f402613c11fe28d8591156e205f466cc8fa9"
         },
-        "assets/ui/js/color-input.js": {
+        "src/ui/js/color-input.js": {
           "source": "components/color-input/color-input.js",
           "upstream": "907bea2aca23e08f1fa8b7b869ba64e8259a3beac5a01a86dd10fdf27abac37e",
           "written": "ff5c06a43965e673f0a5471700e2d616491eb65a19c4cb948a9ba912d827fc97"
@@ -271,12 +271,12 @@
     "button-group": {
       "version": "1.0.2",
       "files": {
-        "includes/ui/button-group.php": {
+        "src/ui/php/button-group.php": {
           "source": "components/button-group/button-group.php",
           "upstream": "28ea15742ee7f3e193b355f7e9dd69fae391b2b029f8fac88bebf9f1d13eabbe",
           "written": "4ea35fdb8587732d705f1eef5b4144329aca7ecf53d9be85cd075a543c041e7e"
         },
-        "assets/ui/css/button-group.css": {
+        "src/ui/css/button-group.css": {
           "source": "components/button-group/button-group.css",
           "upstream": "1cca69bd26827d59d0c8ed0afb984a5f7f4ce88344316937522c780303ef01f9",
           "written": "de1b7ea9e7370accd23f444f54a6984a5cf9616df4d080239c7bc4c8695fb5db"
@@ -286,17 +286,17 @@
     "cpt-editor": {
       "version": "3.1.0",
       "files": {
-        "includes/ui/cpt-editor.php": {
+        "src/ui/php/cpt-editor.php": {
           "source": "blocks/cpt-editor/cpt-editor.php",
           "upstream": "e0f1618161fbe59377cbb9115d2da2ca5b6006e2fbc46734e532232a4c163844",
           "written": "e2513d5ad78f2a9f701748f8f0a5f506fcbb58215d067afb71a348d188be8ded"
         },
-        "assets/ui/css/cpt-editor.css": {
+        "src/ui/css/cpt-editor.css": {
           "source": "blocks/cpt-editor/cpt-editor.css",
           "upstream": "b23dce0d44570db714e2b1d91850fd5f219438402142497047336e568718c3c6",
           "written": "ee33ee3405c5f9172057848c15923113d2217258e7dc41fd846f26b42c9bcd18"
         },
-        "assets/ui/js/cpt-editor.js": {
+        "src/ui/js/cpt-editor.js": {
           "source": "blocks/cpt-editor/cpt-editor.js",
           "upstream": "290c377b673162f96f6007c6548b42d952427de2b53da7f82afa7e422a4ff630",
           "written": "6cfe778b1b77778af5619a027dac3c04a1b90440c1da8afdbd6b0022ad31458f"
@@ -306,17 +306,17 @@
     "media-field": {
       "version": "2.1.0",
       "files": {
-        "includes/ui/media-field.php": {
+        "src/ui/php/media-field.php": {
           "source": "blocks/media-field/media-field.php",
           "upstream": "6c2b1ffaf367e47b13267b67ce6803ac0b7a37d812bf475dbd4255e44f415f49",
           "written": "1f900af02dc098b6342d2fd4ab54ced91300bbfac94e4ed9d574fc0763cb4ed2"
         },
-        "assets/ui/css/media-field.css": {
+        "src/ui/css/media-field.css": {
           "source": "blocks/media-field/media-field.css",
           "upstream": "5c0d3bf011d9ae92e75b4e177616930d92d5695922fecdda3160fdb5eb5bf110",
           "written": "46f8f70f2386791accc7d92077e30fe80dfa020cea0f800c756cfa9154380ba8"
         },
-        "assets/ui/js/media-field.js": {
+        "src/ui/js/media-field.js": {
           "source": "blocks/media-field/media-field.js",
           "upstream": "0d0e94afe5a2c06bca9373f6a2213d3b0216efd8eccb364a43f92fd739d1a9af",
           "written": "652733eaf42c58401a7ba79ee9b54e6a805dd29ac438e95e1d8ec75b5b73e10f"
@@ -326,17 +326,17 @@
     "accordion": {
       "version": "1.3.1",
       "files": {
-        "includes/ui/accordion.php": {
+        "src/ui/php/accordion.php": {
           "source": "components/accordion/accordion.php",
           "upstream": "1cdafe9f76ea11111893a58ad3a846bf96f17812bf240877baeeb74d25da722b",
           "written": "061860472e595ab1c679726d3b1bb6f6657a344141d3f12761ebc97f9472ded1"
         },
-        "assets/ui/css/accordion.css": {
+        "src/ui/css/accordion.css": {
           "source": "components/accordion/accordion.css",
           "upstream": "3c1077bb14566350afea35c8f9eb40ff9be59ff9b03f045d217dbb5e8db6f361",
           "written": "163dc47a3ff00181a7d0bace264e7db34644f890d3f5a4e33ed991ed62fbd2a7"
         },
-        "assets/ui/js/accordion.js": {
+        "src/ui/js/accordion.js": {
           "source": "components/accordion/accordion.js",
           "upstream": "d85c6d718a02bbb77ff5b2f0ac9a0b7de07e890f2a8151059cde9011dc6e4137",
           "written": "0c542f6f983ce51367e8872e6971ccc705eea42fbe51cc2954247f14edf3bad8"
@@ -346,17 +346,17 @@
     "dialog": {
       "version": "1.4.0",
       "files": {
-        "includes/ui/dialog.php": {
+        "src/ui/php/dialog.php": {
           "source": "components/dialog/dialog.php",
           "upstream": "f31e27f3e8d4847aebf1dc2d4490ebccb29f9f4b86065826371c4f2918ef4631",
           "written": "1d3ad271449074df51e7607eea49e06236cc58a0f8765852e1f64378d4c55d71"
         },
-        "assets/ui/css/dialog.css": {
+        "src/ui/css/dialog.css": {
           "source": "components/dialog/dialog.css",
           "upstream": "f567a3dcaa69bfba61e067633ea6bf2d091c764c636e2d992fd6927a43ca49af",
           "written": "3ba9998e6268586664b8461c20b5050215de6c880141d7c99ddce60319f2c72f"
         },
-        "assets/ui/js/dialog.js": {
+        "src/ui/js/dialog.js": {
           "source": "components/dialog/dialog.js",
           "upstream": "8d0c13fd147cfaddb8a98dcb5f340653526d347d34e877a24824c05bd78fdd5d",
           "written": "fc61bef26dc4a2d4bce3325a3dd85160215f6473d0845525ce296aaaa478775f"
@@ -366,12 +366,12 @@
     "textarea": {
       "version": "1.0.0",
       "files": {
-        "includes/ui/textarea.php": {
+        "src/ui/php/textarea.php": {
           "source": "components/textarea/textarea.php",
           "upstream": "48a68d11fbde8192dd0c420eefd929ea43a7f374a2c83ca8a3eff0cd613f89c8",
           "written": "ea057d69191bc545845be80a986008717cbdeeee5766931ca7366fcc03d81d06"
         },
-        "assets/ui/css/textarea.css": {
+        "src/ui/css/textarea.css": {
           "source": "components/textarea/textarea.css",
           "upstream": "7bd5ba7a7ea51464e6fa0f286f075a4444c003af08f0109656265083eed09d10",
           "written": "98096fd240a988f7e58c662cd3b98d9e0acc5d484f40ff6d93e604ebdb4f5fed"
@@ -381,17 +381,17 @@
     "repeater": {
       "version": "2.3.1",
       "files": {
-        "includes/ui/repeater.php": {
+        "src/ui/php/repeater.php": {
           "source": "blocks/repeater/repeater.php",
           "upstream": "5dd1bf4f47c83d5791cfcf308dd1ce7164a29722c471698b79fe47e151bc10a8",
           "written": "48702940baedd410911d825ed84217149dee8ffccdcf8484358a38171b6084b1"
         },
-        "assets/ui/css/repeater.css": {
+        "src/ui/css/repeater.css": {
           "source": "blocks/repeater/repeater.css",
           "upstream": "4e6b48a16454896003bb18ccd1123c54cd54c12937c4efbae124f18d35303a7c",
           "written": "30aefb668655cf015010ae5906e8de10407db554c5e69cb6101ceed5aaa413a1"
         },
-        "assets/ui/js/repeater.js": {
+        "src/ui/js/repeater.js": {
           "source": "blocks/repeater/repeater.js",
           "upstream": "fb210952013b7cdae6dd16c7e24b05b634e44477b36a6ea490f76668e50055e5",
           "written": "67a0cdd76ab4c2d7e45d361e851ecea3347c8e5d43f6299e5cb3464c67ea09f8"
@@ -401,12 +401,12 @@
     "switch": {
       "version": "1.0.3",
       "files": {
-        "includes/ui/switch.php": {
+        "src/ui/php/switch.php": {
           "source": "components/switch/switch.php",
           "upstream": "73ffcab6151d95bdcc6524f4b4775e7ac310cedeaa7bf6828cfb090a50ab56e9",
           "written": "933c06092ac425de59c25c00d37f4ca99989db190c0729a6659dd932172d8bea"
         },
-        "assets/ui/css/switch.css": {
+        "src/ui/css/switch.css": {
           "source": "components/switch/switch.css",
           "upstream": "c4712e005a8f5a70cc7265587e1a75df61b15e37a8ecddc4393f76bd84f7ad6c",
           "written": "869c7b20dc0e405fb82b29bf4dc257396bbee3037a9ef350811e5450d2a35946"
@@ -416,12 +416,12 @@
     "toggle-group": {
       "version": "1.1.0",
       "files": {
-        "includes/ui/toggle-group.php": {
+        "src/ui/php/toggle-group.php": {
           "source": "components/toggle-group/toggle-group.php",
           "upstream": "0a400a17b567e8c3cd732c603204151c28bc35f1e08d34dbe1e475500025db46",
           "written": "4381ce7a7ed77967f39079671ae5bca403c804a3b64fa26c53545ac35838d5ef"
         },
-        "assets/ui/css/toggle-group.css": {
+        "src/ui/css/toggle-group.css": {
           "source": "components/toggle-group/toggle-group.css",
           "upstream": "a6ccf6b6c27fb0f53fad0311dd9a258e290ff694efc1415bfff626fe33873482",
           "written": "12ae60cd1c77c5891991524ba9e9b9a9e72b957db7803f052ddccd00c5ac3904"
@@ -431,12 +431,12 @@
     "input-group": {
       "version": "1.1.0",
       "files": {
-        "includes/ui/input-group.php": {
+        "src/ui/php/input-group.php": {
           "source": "components/input-group/input-group.php",
           "upstream": "d082141474a2db99bb1aca946bbd8781a0ed516bf3a36035a5e9af6aa188f8a1",
           "written": "c1c5d2f699eb065b57ffadce1bbd5b10664af4749cf938e70b0c5a6b3e6126db"
         },
-        "assets/ui/css/input-group.css": {
+        "src/ui/css/input-group.css": {
           "source": "components/input-group/input-group.css",
           "upstream": "a91b314eea582ab3885d6232e846413247eb477f5893f48004ebb6cd1882740a",
           "written": "9c20d4ed2e2eb64b1412e43bd87e311b5282e133cb66a83ccd2e7a6dc00aa701"
@@ -446,12 +446,12 @@
     "item": {
       "version": "1.1.0",
       "files": {
-        "includes/ui/item.php": {
+        "src/ui/php/item.php": {
           "source": "components/item/item.php",
           "upstream": "195a05d81eb8f905e47933746f8811a089813408004081b80c0d0ff5f9adffa6",
           "written": "9b8315b75ba41046a6522c4c2c2bfa08561db10567dcfbde0a76d38c8f214c24"
         },
-        "assets/ui/css/item.css": {
+        "src/ui/css/item.css": {
           "source": "components/item/item.css",
           "upstream": "156036910588b9d112a34af23de1a8e3dc3c4e14d9b9960769ccc9f3ef97a3c8",
           "written": "3e3082c7ea17f1a05edbd15a6dc4159286575503e023c0d99f0db855d5e8d91c"
@@ -461,12 +461,12 @@
     "empty": {
       "version": "1.0.0",
       "files": {
-        "includes/ui/empty.php": {
+        "src/ui/php/empty.php": {
           "source": "components/empty/empty.php",
           "upstream": "084564e3864acdb4fb58af79aeb9cefa97d86f30305dd22b979b61074ea423ae",
           "written": "e3106c93c6b1aca13a4bc37db37c7231e733d6fefe049d30f73f61d1f3891acf"
         },
-        "assets/ui/css/empty.css": {
+        "src/ui/css/empty.css": {
           "source": "components/empty/empty.css",
           "upstream": "6652be81e58552475c043977a7bf87fbd688cb3afd2f6749f6d4271d400a0b0b",
           "written": "62697bc0edd4e89ef11190d4e7e036d9e289c762b9d70f58c7da54a957b866ea"
@@ -476,12 +476,12 @@
     "spinner": {
       "version": "1.0.0",
       "files": {
-        "includes/ui/spinner.php": {
+        "src/ui/php/spinner.php": {
           "source": "components/spinner/spinner.php",
           "upstream": "492914b78c7675c687817dfce3fd5c6b4fb61fb50106f10f6ba28462b5ecd279",
           "written": "9057a3dc7280284e24719e678fb3c84e7ac7bb1d99fd481af2bcd8e1b3cd7426"
         },
-        "assets/ui/css/spinner.css": {
+        "src/ui/css/spinner.css": {
           "source": "components/spinner/spinner.css",
           "upstream": "cb8e8f3cb063c513ae5a7bf856838a71879ee4a32015dc2806fa438a7e92711b",
           "written": "266b0b48ed3856554f60c4d660615287f154d1b0651cb44eb442536b83db7592"
@@ -491,17 +491,17 @@
     "combobox": {
       "version": "1.2.1",
       "files": {
-        "includes/ui/combobox.php": {
+        "src/ui/php/combobox.php": {
           "source": "components/combobox/combobox.php",
           "upstream": "469eac8b3756460629a2c4568aecf9cf4e6d1d6a89e6d21ea2bba9eb7f47b0b5",
           "written": "44c7cc97b22a18029f6139e097dc390b5872aa365ebab060800a4e8d11ff5945"
         },
-        "assets/ui/css/combobox.css": {
+        "src/ui/css/combobox.css": {
           "source": "components/combobox/combobox.css",
           "upstream": "dd496b8e64cd2a7eda13defc8a6a318ea4576d7e4bb513dffe133c5fa7671a52",
           "written": "a86a1cc36a4f2d8118d19ed0bb36a0e820eaa7fa012d737b624868aca5e1db89"
         },
-        "assets/ui/js/combobox.js": {
+        "src/ui/js/combobox.js": {
           "source": "components/combobox/combobox.js",
           "upstream": "70d9bf8728e3bb1bc6964fc661e9accfe0fa6e421b86ddafe7bd03fa6f0392c2",
           "written": "0d68f12dc5f5835192eb81a39a9a2f19d4da306d2b5b850c5c37ea8328f2d88c"

@@ -1,5 +1,5 @@
 <?php
-/* wpui core@1.4.0 */
+/* wpui core@1.6.0 */
 /**
  * Core helpers for kodekassa-ui.
  *
@@ -11,7 +11,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 if ( ! defined( 'VGUI_UI_VERSION' ) ) {
-	define( 'VGUI_UI_VERSION', '1.4.0' );
+	define( 'VGUI_UI_VERSION', '1.6.0' );
 }
 
 /**
@@ -167,6 +167,9 @@ function vgui_allowed_html() {
 		'aria-autocomplete'=> true,
 		'aria-activedescendant' => true,
 		'aria-haspopup'    => true,
+		'aria-checked'     => true,
+		'aria-sort'        => true,
+		'aria-pressed'     => true,
 		'aria-valuemin'  => true,
 		'aria-valuemax'  => true,
 		'aria-valuenow'  => true,
@@ -177,6 +180,20 @@ function vgui_allowed_html() {
 	$allowed = array();
 	foreach ( array( 'div', 'span', 'p', 'header', 'footer', 'main', 'nav', 'section', 'h1', 'h2', 'h3', 'h4', 'h5', 'hr', 'aside', 'ul', 'ol', 'li', 'strong', 'em', 'code', 'br', 'fieldset', 'legend', 'dialog' ) as $tag ) {
 		$allowed[ $tag ] = $common;
+	}
+
+	foreach ( array( 'table', 'caption', 'thead', 'tbody', 'tfoot', 'tr' ) as $tag ) {
+		$allowed[ $tag ] = $common;
+	}
+	foreach ( array( 'th', 'td' ) as $tag ) {
+		$allowed[ $tag ] = array_merge(
+			$common,
+			array(
+				'scope'   => true,
+				'colspan' => true,
+				'rowspan' => true,
+			)
+		);
 	}
 
 	$allowed['button'] = array_merge(
@@ -419,7 +436,21 @@ function vgui_enqueue_assets( $is_own_screen ) {
 		return;
 	}
 
-	$assets = isset( $config['assets'] ) ? trim( (string) $config['assets'], '/' ) : 'assets/ui';
+	// wpui 1.3+ writes the asset folder into the manifest (needed for the single ui/ folder).
+	// Older manifests do not have it, so fall back to wpui.json and then the old default.
+	if ( isset( $manifest['assets'] ) && is_string( $manifest['assets'] ) && '' !== $manifest['assets'] ) {
+		$assets = $manifest['assets'];
+	} elseif ( isset( $config['assets'] ) ) {
+		$assets = (string) $config['assets'];
+	} elseif ( isset( $config['ui'] ) ) {
+		$assets = (string) $config['ui'];
+	} else {
+		$assets = 'assets/ui';
+	}
+	$assets = trim( str_replace( '\\', '/', $assets ), '/' );
+	if ( '' === $assets || false !== strpos( $assets, '..' ) ) {
+		return;
+	}
 	$anchor = $root . '/wpui.json';
 
 	$css_files = isset( $manifest['css'] ) && is_array( $manifest['css'] ) ? $manifest['css'] : array();
